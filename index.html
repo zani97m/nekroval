@@ -4,10 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<title>NEKROVAHL · Mondo delle 10 Zone</title>
-  <script type="module" crossorigin src="./assets/mappa-DUwgg__i.js"></script>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Nekrovahl" />
+<meta name="theme-color" content="#0b0810" />
+<title>Nekrovahl</title>
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="./favicon.png" />
+<link rel="manifest" href="./manifest.webmanifest" />
+  <script type="module" crossorigin src="./assets/mappa-C-NmxHtY.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/carte_extra-BHxRezVB.js">
-  <link rel="stylesheet" crossorigin href="./assets/mappa-WyBQYKLi.css">
+  <link rel="stylesheet" crossorigin href="./assets/mappa-DlS6M-e1.css">
 </head>
 <body>
 <canvas id="map"></canvas>
@@ -27,7 +33,13 @@
 <canvas id="minimap" width="128" height="72" title="Minimappa (tocca per ingrandire)"></canvas>
 <div id="toast" class="hidden"></div>
 <div id="act-hint" class="hidden"></div>
-<div id="pad" role="group" aria-label="Movimento"><i class="pad-base" aria-hidden="true"></i><b data-k="up" aria-label="Su"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2 20.4 13.4c.6.8.1 1.9-.9 1.9h-3.3v4.2c0 .7-.5 1.3-1.3 1.3H9.1c-.7 0-1.3-.6-1.3-1.3v-4.2H4.5c-1 0-1.5-1.1-.9-1.9Z"/></svg></b><b data-k="left" aria-label="Sinistra"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2 20.4 13.4c.6.8.1 1.9-.9 1.9h-3.3v4.2c0 .7-.5 1.3-1.3 1.3H9.1c-.7 0-1.3-.6-1.3-1.3v-4.2H4.5c-1 0-1.5-1.1-.9-1.9Z"/></svg></b><b data-k="right" aria-label="Destra"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2 20.4 13.4c.6.8.1 1.9-.9 1.9h-3.3v4.2c0 .7-.5 1.3-1.3 1.3H9.1c-.7 0-1.3-.6-1.3-1.3v-4.2H4.5c-1 0-1.5-1.1-.9-1.9Z"/></svg></b><b data-k="down" aria-label="Giù"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2 20.4 13.4c.6.8.1 1.9-.9 1.9h-3.3v4.2c0 .7-.5 1.3-1.3 1.3H9.1c-.7 0-1.3-.6-1.3-1.3v-4.2H4.5c-1 0-1.5-1.1-.9-1.9Z"/></svg></b></div>
+<div id="pad" role="group" aria-label="Joystick di movimento">
+  <div class="joy-ring" aria-hidden="true">
+    <i class="joy-tick t-n"></i><i class="joy-tick t-s"></i><i class="joy-tick t-e"></i><i class="joy-tick t-w"></i>
+    <div class="joy-trail"></div>
+    <div class="joy-knob"><i class="joy-gem"></i></div>
+  </div>
+</div>
 <div id="ab"><b data-k="b">B</b><b data-k="a">A</b></div>
 <div id="dlg" class="hidden"><div class="nm"></div><div class="tx"></div><div class="ch"></div><i class="nx">▼</i></div>
 <div id="screen"></div>
