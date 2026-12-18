@@ -1,0 +1,146 @@
+[
+ {
+  "id": "MZ-S1-001",
+  "nome": "Vornakil",
+  "categoria": "EFFETTO",
+  "tipo": [
+   "TERRA"
+  ],
+  "occhi": 7,
+  "atk": 2400,
+  "def": 1400,
+  "effetto": "Se attacca un mostro in Guardia, infligge danni perforanti. Se ha 2 o più Reliquie, non può essere distrutto da Insidie.",
+  "rarita": "ULTRA RARA"
+ },
+ {
+  "id": "MZ-S1-002",
+  "nome": "Lacrimora",
+  "categoria": "EFFETTO",
+  "tipo": [
+   "BUIO"
+  ],
+  "occhi": 5,
+  "atk": 1700,
+  "def": 600,
+  "effetto": "1 volta per turno: bandisci 1 mostro dall'Ossario avversario; guadagna 300 Assalto fino alla fine del turno. Se viene distrutta: l'avversario scarta 1 carta a caso.",
+  "rarita": "SUPER RARA"
+ },
+ {
+  "id": "MZ-S1-006",
+  "nome": "Myrmorax",
+  "categoria": "NORMALE",
+  "tipo": [
+   "BESTIA"
+  ],
+  "occhi": 4,
+  "atk": 900,
+  "def": 1700,
+  "effetto": "Nella giungla delle felci antiche nessuno sente il primo passo di Myrmorax. Si sente solo il secondo, quello del salto.",
+  "rarita": "SUPER RARA"
+ },
+ {
+  "id": "MZ-S1-007",
+  "nome": "Serakoth",
+  "categoria": "EFFETTO",
+  "tipo": [
+   "ACQUA"
+  ],
+  "occhi": 6,
+  "atk": 1300,
+  "def": 1800,
+  "effetto": "Se Evocato: metti 1 mostro avversario in Guardia; resta Congelato (non cambia posizione) fino al suo prossimo turno. Sul Terreno «Fiordi di Brina»: +400 Guardia.",
+  "rarita": "SUPER RARA"
+ },
+ {
+  "id": "MZ-S1-010",
+  "nome": "Corazzon",
+  "categoria": "NORMALE",
+  "tipo": [
+   "TERRA",
+   "ELETTRO"
+  ],
+  "occhi": 4,
+  "atk": 700,
+  "def": 1900,
+  "effetto": "Colosso d'assedio forgiato nelle guerre antiche. Porta ancora conficcate le lance degli eserciti che ha travolto.",
+  "rarita": "RARA"
+ },
+ {
+  "id": "MZ-S1-011",
+  "nome": "Abyssarc",
+  "categoria": "EFFETTO",
+  "tipo": [
+   "ACQUA"
+  ],
+  "occhi": 7,
+  "atk": 2300,
+  "def": 1500,
+  "effetto": "Se Evocato: distruggi 1 Arcano o Insidia avversaria. Sul Terreno «Costa degli Annegati»: +500 Assalto.",
+  "rarita": "SUPER RARA"
+ },
+ {
+  "id": "MZ-S1-017",
+  "nome": "Veskara, Tessitrice di Brina",
+  "categoria": "MAGO",
+  "tipo": [
+   "ACQUA"
+  ],
+  "occhi": 4,
+  "atk": 900,
+  "def": 1200,
+  "effetto": "Mago. Canali 1. Scuola ACQUA/VENTO. Mentre un Canale è carico, questa carta non può cambiare posizione. Senza Formula attacca con questi valori.",
+  "rarita": "RARA"
+ },
+ {
+  "id": "MZ-S1-501",
+  "nome": "Lancia di Brina",
+  "categoria": "FORMULA",
+  "tipo": [
+   "ACQUA"
+  ],
+  "occhi": null,
+  "atk": null,
+  "def": null,
+  "effetto": "Formula · Dardo · Costo 1 Cristallo ACQUA · Cariche 1 · +1000 Assalto, perforante. Se la Scuola del Mago non include ACQUA: +1 Cristallo qualsiasi.",
+  "rarita": "COMUNE"
+ },
+ {
+  "id": "MZ-S1-502",
+  "nome": "Nube di Spore",
+  "categoria": "FORMULA",
+  "tipo": [
+   "BESTIA"
+  ],
+  "occhi": null,
+  "atk": null,
+  "def": null,
+  "effetto": "Formula · Velo · Costo 1 Cristallo BESTIA · Cariche 1. Nessun danno di battaglia: il bersaglio ha Veleno. Fuori Scuola: +1 Cristallo qualsiasi.",
+  "rarita": "COMUNE"
+ },
+ {
+  "id": "MZ-S1-503",
+  "nome": "Onda d'Eclisse",
+  "categoria": "FORMULA",
+  "tipo": [
+   "BUIO"
+  ],
+  "occhi": null,
+  "atk": null,
+  "def": null,
+  "effetto": "Formula · Onda · Costo 2 Cristalli BUIO · Cariche 1 · +1200 Assalto. Colpisce il bersaglio e i due mostri adiacenti. Fuori Scuola: +1 Cristallo qualsiasi.",
+  "rarita": "RARA"
+ },
+ {
+  "id": "MZ-S1-504",
+  "nome": "Raggio dell'Alba",
+  "categoria": "FORMULA",
+  "tipo": [
+   "LUCE"
+  ],
+  "occhi": null,
+  "atk": null,
+  "def": null,
+  "effetto": "Formula · Dardo · Costo 2 Cristalli LUCE · Cariche 2 · +1000 Assalto, perforante. Se distrugge un mostro, guadagni 500 Anima. Fuori Scuola: +1 Cristallo qualsiasi.",
+  "rarita": "RARA"
+ }
+]

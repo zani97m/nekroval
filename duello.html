@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>NEKROVAHL · Duello (prototipo)</title>
+  <script type="module" crossorigin src="./assets/main-CZfJolko.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/carte_extra-DY8FqI8x.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-qxuPCUaw.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+  <div id="hud">
+    <div class="plate opp" id="plate-opp"><div class="who">AVVERSARIO</div><div class="eye"></div><div class="an"><span>ANIMA</span><b id="an-opp">6000</b></div><div class="bar"><u id="chip-opp"></u><i id="bar-opp"></i></div><div class="cr" id="cr-opp"></div><div class="cnt">MAZZO <b id="deck-opp">0</b> · MANO <b id="hand-opp">0</b></div></div>
+    <div class="plate me" id="plate-me"><div class="who">TU</div><div class="eye"></div><div class="an"><span>ANIMA</span><b id="an-me">6000</b></div><div class="bar"><u id="chip-me"></u><i id="bar-me"></i></div><div class="cr" id="cr-me"></div><div class="cnt">MAZZO <b id="deck-me">0</b> · OSSARIO <b id="oss-me">0</b></div></div>
+    <div id="phase-strip"><i data-p="PESCA">PESCA</i><i data-p="PRINCIPALE">PRINCIPALE</i><i data-p="BATTAGLIA">BATTAGLIA</i><i data-p="FINE">FINE</i></div>
+    <div id="terrain-pill" class="hidden"></div>
+    <div id="phase"><div id="turn">TURNO 1</div><div id="phasebar"></div></div>
+    <div id="top-tools">
+      <button id="btn-log" type="button" title="Storico Mosse">📜</button>
+      <button id="btn-audio-duel" type="button" title="Audio on/off">🔊</button>
+      <button id="btn-reset" type="button" title="Ricomincia">↻</button>
+    </div>
+    <div id="log-drawer" class="hidden"><div class="ld-head"><span>📜 STORICO MOSSE</span><button id="btn-log-close" type="button">✕</button></div><div id="log-list"></div></div>
+    <div id="think" class="hidden"><span class="e"></span>L'avversario medita<i>.</i><i>.</i><i>.</i></div>
+    <div id="turnbanner"></div>
+    <button id="btn-end">FINE<br>TURNO</button>
+    <button id="btn-direct" class="hidden">ATTACCO DIRETTO</button>
+    <button id="btn-pos" class="hidden">CAMBIA POSIZIONE</button>
+    <button id="btn-mut" class="hidden">MUTAZIONE</button>
+    <button id="btn-play" class="hidden">GIOCA</button>
+    <button id="btn-set" class="hidden">OCCULTA</button>
+    <button id="btn-abil" class="hidden">ABILITÀ</button>
+    <button id="btn-fx">EFFETTI</button>
+    <div id="fxmenu" class="hidden"></div>
+    <div id="hint">Tocca una carta della mano</div>
+    <div id="info" class="hidden"></div>
+    <div id="hand"></div>
+    <div id="title" class="hidden"></div>
+    <div id="fx-label" class="hidden"></div>
+    <div id="floaters"></div>
+    <div id="feed"></div>
+    <div id="banner" class="hidden"></div>
+    <div id="pay" class="hidden"></div>
+    <div id="atkc" class="hidden"></div>
+    <div id="reveal" class="hidden"></div>
+    <div id="vig"></div>
+  </div>
+  <div id="skip" class="hidden"></div>
+  <div id="rotate">Ruota il telefono in orizzontale ⟳</div>
+  <div id="loading"><div class="nk"><img class="nklogo" src="./assets/logo_nekrovahl.png" alt="NEKROVAHL"></div><small>caricamento…</small></div>
+</div>
+</body>
+</html>

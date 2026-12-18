@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>NEKROVAHL · Mondo delle 10 Zone</title>
+  <script type="module" crossorigin src="./assets/mappa-DhxDED37.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/carte_extra-DY8FqI8x.js">
+  <link rel="stylesheet" crossorigin href="./assets/mappa-DNrMXDMP.css">
+</head>
+<body>
+<canvas id="map"></canvas>
+<div id="hudm">
+  <div id="hudm-l">
+    <div id="area"></div>
+    <div id="obj-strip"><i class="dot"></i><span id="obj-text"></span></div>
+  </div>
+  <div id="hudm-r">
+    <button id="btn-zaino" type="button" class="hbtn">Zaino</button>
+    <button id="btn-mercato" type="button" class="hbtn">Mercato</button>
+    <button id="btn-salva" type="button" class="hbtn" title="Salva partita">💾</button>
+    <button id="btn-audio" type="button" class="hbtn" title="Audio on/off" style="min-width:36px;min-height:36px;padding:0 8px">🔊</button>
+    <div id="oboli"></div>
+  </div>
+</div>
+<canvas id="minimap" width="128" height="72" title="Minimappa (tocca per ingrandire)"></canvas>
+<div id="toast" class="hidden"></div>
+<div id="act-hint" class="hidden"></div>
+<div id="pad"><b data-k="up">▲</b><b data-k="left">◀</b><b data-k="right">▶</b><b data-k="down">▼</b></div>
+<div id="ab"><b data-k="b">B</b><b data-k="a">A</b></div>
+<div id="dlg" class="hidden"><div class="nm"></div><div class="tx"></div><div class="ch"></div><i class="nx">▼</i></div>
+<div id="screen"></div>
+<div id="fade"></div>
+<div id="rotate">Ruota il telefono in orizzontale ⟳</div>
+</body>
+</html>

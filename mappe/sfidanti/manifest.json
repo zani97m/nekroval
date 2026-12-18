@@ -1,0 +1,122 @@
+[
+  {
+    "id": "spirito_lanterna",
+    "nome": "Vaelis della Lanterna",
+    "titolo": "Spirito Errante",
+    "zona": "radura_alba",
+    "img": "mappe/sfidanti/spirito_lanterna.webp",
+    "colore": "#e8c468",
+    "carta_premio": "Cervo dell'Alba",
+    "carta_premio_slug": "cervo_alba"
+  },
+  {
+    "id": "pellegrino_cieco",
+    "nome": "Frate Corvus",
+    "titolo": "Pellegrino Cieco",
+    "zona": "via_pellegrino",
+    "img": "mappe/sfidanti/pellegrino_cieco.webp",
+    "colore": "#c8a472",
+    "carta_premio": "Cavaliere della Lanterna",
+    "carta_premio_slug": "cavaliere_lanterna"
+  },
+  {
+    "id": "scriba_senza_volto",
+    "nome": "Magister Malakar",
+    "titolo": "Scriba Senza Volto",
+    "zona": "cripta_scribi",
+    "img": "mappe/sfidanti/scriba_senza_volto.webp",
+    "colore": "#9c6ade",
+    "carta_premio": "Divoratore di Pergamene",
+    "carta_premio_slug": "divoratore_pergamene"
+  },
+  {
+    "id": "dama_bruma",
+    "nome": "Contessa Isolde",
+    "titolo": "Spettro di Valbruma",
+    "zona": "valbruma",
+    "img": "mappe/sfidanti/dama_bruma.webp",
+    "colore": "#78c6d4",
+    "carta_premio": "Nebbia di Valbruma",
+    "carta_premio_slug": "nebbia_valbruma"
+  },
+  {
+    "id": "monaco_campane",
+    "nome": "Abate Ossario",
+    "titolo": "Monaco delle Campane",
+    "zona": "ossario_campane",
+    "img": "mappe/sfidanti/monaco_campane.webp",
+    "colore": "#b09878",
+    "carta_premio": "Colosso dell'Ossario",
+    "carta_premio_slug": "colosso_ossario"
+  },
+  {
+    "id": "inquisitore_occhio",
+    "nome": "Inquisitore Solenne",
+    "titolo": "Custode dell'Occhio",
+    "zona": "sagrato_occhio",
+    "img": "mappe/sfidanti/inquisitore_occhio.webp",
+    "colore": "#f0d46c",
+    "carta_premio": "Araldo della Folgore",
+    "carta_premio_slug": "araldo_folgore"
+  },
+  {
+    "id": "capitano_brina",
+    "nome": "Capitano Frostvahl",
+    "titolo": "Marinaio di Brina",
+    "zona": "porto_brina",
+    "img": "mappe/sfidanti/capitano_brina.webp",
+    "colore": "#52b2e8",
+    "carta_premio": "Leviatano di Brina",
+    "carta_premio_slug": "leviatano_brina"
+  },
+  {
+    "id": "medico_peste",
+    "nome": "Dottor Corvina",
+    "titolo": "Medico delle Forche",
+    "zona": "bosco_forche",
+    "img": "mappe/sfidanti/medico_peste.webp",
+    "colore": "#7ec868",
+    "carta_premio": "Strega dei Rovi",
+    "carta_premio_slug": "strega_rovi"
+  },
+  {
+    "id": "boia_rovi",
+    "nome": "Il Boia dei Rovi",
+    "titolo": "Spirito della Forca",
+    "zona": "bosco_forche",
+    "img": "mappe/sfidanti/boia_rovi.webp",
+    "colore": "#8a5296",
+    "carta_premio": "Radura delle Forche",
+    "carta_premio_slug": "radura_forche"
+  },
+  {
+    "id": "cavaliere_cenere",
+    "nome": "Ser Ignis Vahl",
+    "titolo": "Cavaliere di Cenere",
+    "zona": "cittadella_cenere",
+    "img": "mappe/sfidanti/cavaliere_cenere.webp",
+    "colore": "#f06830",
+    "carta_premio": "Drago della Fornace",
+    "carta_premio_slug": "drago_fornace"
+  },
+  {
+    "id": "sacerdotessa_eclissi",
+    "nome": "Sorella Nyxara",
+    "titolo": "Cultista dell'Eclissi",
+    "zona": "altare_eclissi",
+    "img": "mappe/sfidanti/sacerdotessa_eclissi.webp",
+    "colore": "#c04868",
+    "carta_premio": "Eclissi di Sangue",
+    "carta_premio_slug": "eclissi_sangue"
+  },
+  {
+    "id": "arconte_vuoto",
+    "nome": "Arconte Vaelmor",
+    "titolo": "Spettro dell'Abisso",
+    "zona": "altare_eclissi",
+    "img": "mappe/sfidanti/arconte_vuoto.webp",
+    "colore": "#9e68f0",
+    "carta_premio": "Sovrano dell'Eclissi",
+    "carta_premio_slug": "sovrano_eclissi"
+  }
+]
