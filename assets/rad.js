@@ -37,6 +37,7 @@ function pact(screen, companions, base) {
 
 function paintDoor(ctx,door,player,time) {
   const close = Math.hypot(player.x-door.x,player.y-door.y)<150;
+  seal(ctx,door.tipo,door.x,door.y-56,time,close);
   ctx.save();ctx.translate(door.x,door.y-12+Math.sin(time*.003)*2);
   ctx.strokeStyle='#ffda87';ctx.lineWidth=3;ctx.shadowColor='#f49525';ctx.shadowBlur=8;
   ctx.beginPath();ctx.moveTo(-8,3);ctx.lineTo(0,-4);ctx.lineTo(8,3);ctx.stroke();
@@ -941,7 +942,7 @@ const xe = () => M || k, no = () => xe() && xe().worldW || 1280, ro = () => xe()
 let he = innerWidth, pe = innerHeight, me = 1;
 function ii() {
   const e = Math.min(devicePixelRatio || 1, 2);
-  he = innerWidth, pe = innerHeight, Aa.width = Math.round(he * e), Aa.height = Math.round(pe * e), r.setTransform(e, 0, 0, e, 0, 0), me = typeof M < "u" && !!M ? Math.max(he / 1280, pe / 720) : Math.max(1.08, Math.min(1.26, Math.min(he / 730, pe / 338)));
+  he = innerWidth, pe = innerHeight, Aa.width = Math.round(he * e), Aa.height = Math.round(pe * e), r.setTransform(e, 0, 0, e, 0, 0), me = typeof M < "u" && !!M ? Math.max(he / 1280, pe / 720) : Math.max(.88, Math.min(1.22, he / 820, pe / 390));
 }
 addEventListener("resize", ii);
 ii();
@@ -1684,14 +1685,16 @@ function ci(e) {
     }
   }
   const g = ye(c.img);
+  let ground=g;
   if (g && g.complete && g.naturalWidth) {
     if(!M){
       r.fillStyle="#040614b8";r.fillRect(h-l-1,u-o-1,2*l+2,2*o+2)
     }
-    const ground=!M&&k.id==="radura_alba"?plaza(g):g; r.drawImage(ground,0,0,i,t);
+    ground=!M&&k.id==="radura_alba"?plaza(g):g; r.drawImage(ground,0,0,i,t);
     if(!M)moonlight(r,c,h,u,l,o,e)
     if(k.id==="radura_alba"){
       atmosphere(r,c,e);
+      if(!M)cloister(r,e);
       if(!M)for(const d of thresholds)paintDoor(r,d,b,e);
     }
     if (!M) {
@@ -1862,7 +1865,7 @@ function ci(e) {
     const n = [{ x: b.x, y: b.y }];
     p && n.push({ x: E.x, y: E.y });
     for (const S of k.npcs || []) n.push({ x: S.x, y: S.y });
-    const d = g.naturalWidth / i, y = g.naturalHeight / t;
+    const d = ground.width / i, y = ground.height / t;
     for (const S of c.occluders) {
       const [f, v, T, I, z] = S;
       n.some((L) => L.y < z && L.x > f - 38 && L.x < T + 38 && L.y > v - 24) && C.push({ y:z,mask:[f,v,T,I],draw:()=>{
@@ -2209,3 +2212,4 @@ function regalia(g,name,x,y){
  }
  g.restore()
 }
+import {seal,cloister} from "./vespro.js";
