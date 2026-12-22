@@ -1,10 +1,10 @@
 const fs=require('fs'),assert=require('assert/strict'),es=require('esbuild');
 const read=f=>fs.readFileSync(f,'utf8');
 let s=read('../assets/rad.js'),part=(a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
-const code=part('const story','function Ti(').split('import {')[0]+s.match(/import .*? from .*?;/)[0]+part('const Oi =','function A(')+part('const Ca =','function ai(')+part('const so =','function ni(')+'export {Ia,$e,unlocks,Ce,Ja,Xi,lo,ia,thresholds,story,He,Ya,Ta,ca,Ra,Ma};';
+const code=part('const story','function Ti(').split('import {')[0]+s.match(/import .*? from .*?;/)[0]+part('const Oi =','function A(')+part('const Ca =','function ai(')+part('const so =','function ni(')+'export {Ia,$e,unlocks,Ce,Ja,Xi,lo,ia,landAt,thresholds,story,He,Ya,Ta,ca,Ra,Ma};';
 let js=es.buildSync({stdin:{contents:code,resolveDir:require('path').resolve('../assets')},bundle:true,format:'cjs',platform:'node',write:false}).outputFiles[0].text
 const dummy=new Proxy(function(){return dummy},{get:(t,p)=>dummy,construct:()=>dummy});
-const {Ia,$e,unlocks,Ce,Ja,Xi,lo,ia,thresholds,story,He,Ya,Ta,ca,Ra,Ma}=Function('document','window','navigator','let module={};'+js+';return module.exports')(dummy,dummy,dummy);
+const {Ia,$e,unlocks,Ce,Ja,Xi,lo,ia,landAt,thresholds,story,He,Ya,Ta,ca,Ra,Ma}=Function('document','window','navigator','let module={};'+js+';return module.exports')(dummy,dummy,dummy);
 console.log(Ce.length,Object.keys(Ra).length,Ma.map(c=>[c.id,c.stadi[2].img?.length]));
 let save=Ja(); assert.equal(save.zone,'radura_alba');assert.equal(Ce.filter(z=>Ta(save,z.id)).length,1)
 let count=0,fails=0;
@@ -30,3 +30,43 @@ const sim=Function('p','Ra','Ce','Ta','Ia','He','$e','unlocks','story','localSto
  await sim();assert.equal(state.oboli,coins);assert.equal(state.vittorie,1);
  result.t++;await sim();assert.equal(state.oboli,coins+Math.round(Ra[result.sfida].oboli/2));const updated=state.oboli;state.updatedAt=result.t+1;result.t--;await sim();assert.equal(state.oboli,updated);console.log('Duel rewards OK (including stale and duplicate receipts)');
 })();
+
+// Validate the actual priority of interact(), including competing targets.
+const nearby=Function('thresholds','p',part('function ua()', 'async function Je()')+
+ ';return (zone,point)=>{k=zone;M=zone.exit?zone:null;b=point;return ua()};var k,M,b')(thresholds,Ja())
+let transitions=0
+for(const step of [4,7,9]){
+ let total=0
+ for(const z of [...Ce,...thresholds.map(d=>lo('radura_alba',d.tipo))]){
+  const targets=z.exit?[z.exit,z.chest,...z.npcs,...z.loreProps]:[...z.exits,...z.npcs,...z.lapidi,...z.scrigni,...z.inspectables||[],...z.id==='radura_alba'?thresholds:[]]
+  const missing=new Set(targets),w=z.worldW,queue=[z.spawn.y*w+z.spawn.x],seen=new Uint8Array(w*z.worldH)
+  assert(ia(z,z.spawn.x,z.spawn.y),z.id)
+  for(let j=0;j<queue.length;j++){
+    const q=queue[j]
+    missing.delete(nearby(z,{x:q%w,y:Math.floor(q/w)})?.obj)
+    for(const n of [q-step,q+step,q-w*step,q+w*step]){
+      if(seen[n])continue
+      seen[n]=1
+      if(ia(z,n%w,Math.floor(n/w)))queue.push(n)
+    }
+  }
+  for(const t of missing)console.log('unreachable',step,z.id,t.id||t.tipo||t.label)
+  total+=missing.size
+  for(const source of Ce)for(const e of source.exits.filter(e=>e.to===z.id)){
+    if(step===4)transitions++
+    if(!ia(z,e.tx,e.ty)||!queue.some(q=>Math.hypot(q%w-e.tx,Math.floor(q/w)-e.ty)<step)){
+      console.log('arrival',z.id,e.tx,e.ty);total++
+    }
+  }
+ }
+ console.log({step,total,transitions})
+ if(total)process.exitCode=1
+}
+const old=Ja(),actor={x:100,y:100}
+old.oboli=120;old.mapVer=2
+landAt(Ce[0],actor,old)
+assert.equal(old.oboli,120);assert.equal(old.mapVer,4)
+assert.deepEqual(actor,Ce[0].spawn)
+const blocked={x:1707,y:450}
+landAt(Ce[7],blocked,old)
+assert(ia(Ce[7],blocked.x,blocked.y)&&blocked.x>1600)

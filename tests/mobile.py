@@ -9,7 +9,7 @@ url=os.getenv('GAME_URL',f'http://127.0.0.1:{server.server_port}/')
 errors=[]
 with sync_playwright() as pw:
     br=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
-    p=br.new_page(viewport=dict(width=844,height=390),has_touch=True,is_mobile=True)
+    p=br.new_page(viewport=dict(width=int(os.getenv('WIDTH','844')),height=int(os.getenv('HEIGHT','390'))),has_touch=True,is_mobile=True)
     p.set_default_timeout(15000)
     p.on('pageerror',lambda e: errors.append(str(e)))
     p.on('response',lambda r: errors.append(r.url[:100]) if r.status>=400 else None)
@@ -33,13 +33,25 @@ with sync_playwright() as pw:
     p.keyboard.down('ArrowRight')
     p.wait_for_function('__M.P.x>700')
     p.keyboard.up('ArrowRight')
-    for x,y,room in [(1020,455,'accademia'),(300,455,'santuario'),(1540,455,'locanda'),(282,945,'forgia')]:
+    for x,y,room in [(1020,455,'accademia'),(300,455,'santuario'),(1540,455,'locanda'),(282,945,'forgia'),(1212,947,'archivio'),(1664,947,'serra')]:
         p.evaluate('([x,y])=>Object.assign(__M.P,{x,y})',[x,y])
         p.evaluate('()=>__M.interact()')
         assert p.evaluate('__M.interior()?.tipo')==room,room
         shot(room)
-        p.evaluate('()=>__M.exitInterior()')
+        if room in ('archivio','serra'):
+            for attempt in range(2):
+                p.evaluate('Object.assign(__M.P,{x:640,y:329})')
+                p.evaluate('()=>{__M.interact()}')
+                p.locator('#dlg:not(.hidden)').wait_for()
+                p.keyboard.press('Enter')
+                p.locator('#dlg').wait_for(state='hidden')
+            assert p.evaluate('__M.save().oboli')==(175 if room=='serra' else 150)
+        p.evaluate('Object.assign(__M.P,{x:640,y:641})')
+        p.evaluate('()=>__M.interact()')
         assert p.evaluate('[__M.P.x,__M.P.y]')==[x,y]
+    assert p.evaluate('__M.save().flags.fioreLuna')
+    p.evaluate('Object.assign(__M.P,{x:270,y:515})')
+    shot('roof')
     tap('#btn-salva')
     p.reload()
     tap('#btn-cont')
@@ -52,18 +64,18 @@ with sync_playwright() as pw:
     p.wait_for_function('typeof window.__S==="function"&&!!__S()',timeout=40000)
     assert p.evaluate('__S().hand.length')==5
     shot('duel')
-    print('Touch, 4 spirits, movement, 4 rooms, reload, WebGL duel OK',errors)
+    print('Touch, 4 spirits, movement, 6 rooms, reload, WebGL duel OK',errors)
     # Simulate the receipt only, after the actual duel has started.
     p.evaluate("""localStorage.nekrovahl_esito=JSON.stringify({
         sfida:'novizio_tutorial',esito:'vittoria',t:Date.now()})""")
     p.goto(url.split('?')[0]+'index.html?ritorno=1')
     p.wait_for_function('JSON.parse(localStorage.nekrovahl_save_v1).tutorialDone')
-    assert p.evaluate('JSON.parse(localStorage.nekrovahl_save_v1).oboli')==205
+    assert p.evaluate('JSON.parse(localStorage.nekrovahl_save_v1).oboli')==230
     assert p.evaluate('!localStorage.nekrovahl_esito')
     p.reload()
     tap('#btn-cont')
     p.wait_for_function('!!window.__M')
-    assert p.evaluate('__M.save().vittorie===1 && __M.save().oboli===205')
+    assert p.evaluate('__M.save().vittorie===1 && __M.save().oboli===230')
     print("Return and reload OK")
     assert not errors,errors
     br.close()
