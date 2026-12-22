@@ -1,0 +1,69 @@
+"""Install playwright, then run from repository root with CHROMIUM set if needed."""
+import os, threading, http.server
+from playwright.sync_api import sync_playwright
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url=os.getenv('GAME_URL',f'http://127.0.0.1:{server.server_port}/')
+errors=[]
+with sync_playwright() as pw:
+    br=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    p=br.new_page(viewport=dict(width=844,height=390),has_touch=True,is_mobile=True)
+    p.set_default_timeout(15000)
+    p.on('pageerror',lambda e: errors.append(str(e)))
+    p.on('response',lambda r: errors.append(r.url[:100]) if r.status>=400 else None)
+    p.goto(url)
+    tap=lambda selector:p.locator(selector).tap()
+    def shot(name):
+        p.wait_for_timeout(450)
+        if os.getenv('SHOTS'): p.screenshot(path=os.environ['SHOTS']+'/'+name+'.png')
+    tap('#btn-start')
+    p.locator('input[placeholder="Nome"]').fill("QA Matteo")
+    p.get_by_role('button',name='verde spettrale').tap()
+    p.get_by_role('button',name='CONFERMA').tap()
+    tap('[data-spirit=demone]')
+    p.wait_for_function('document.querySelectorAll(".spirits img").length===4 && [...document.querySelectorAll(".spirits img")].every(i=>i.naturalWidth)')
+    shot('patto')
+    tap('.oath-confirm')
+    tap('[data-dk=alba]')
+    p.wait_for_function('!!window.__M')
+    shot('radura')
+    p.evaluate('Object.assign(__M.P,{x:665,y:553,dir:"right"})')
+    p.keyboard.down('ArrowRight')
+    p.wait_for_function('__M.P.x>700')
+    p.keyboard.up('ArrowRight')
+    for x,y,room in [(1020,455,'accademia'),(300,455,'santuario'),(1540,455,'locanda'),(282,945,'forgia')]:
+        p.evaluate('([x,y])=>Object.assign(__M.P,{x,y})',[x,y])
+        p.evaluate('()=>__M.interact()')
+        assert p.evaluate('__M.interior()?.tipo')==room,room
+        shot(room)
+        p.evaluate('()=>__M.exitInterior()')
+        assert p.evaluate('[__M.P.x,__M.P.y]')==[x,y]
+    tap('#btn-salva')
+    p.reload()
+    tap('#btn-cont')
+    p.wait_for_function('!!window.__M')
+    assert p.evaluate('__M.save().pers.occhi')=='verde spettrale'
+    assert p.evaluate('__M.save().compagni.attivo')=='demone'
+    p.evaluate('Object.assign(__M.P,{x:1070,y:487})')
+    p.evaluate('()=>{__M.interact()}')
+    tap('.pk-btn-go')
+    p.wait_for_function('typeof window.__S==="function"&&!!__S()',timeout=40000)
+    assert p.evaluate('__S().hand.length')==5
+    shot('duel')
+    print('Touch, 4 spirits, movement, 4 rooms, reload, WebGL duel OK',errors)
+    # Simulate the receipt only, after the actual duel has started.
+    p.evaluate("""localStorage.nekrovahl_esito=JSON.stringify({
+        sfida:'novizio_tutorial',esito:'vittoria',t:Date.now()})""")
+    p.goto(url.split('?')[0]+'index.html?ritorno=1')
+    p.wait_for_function('JSON.parse(localStorage.nekrovahl_save_v1).tutorialDone')
+    assert p.evaluate('JSON.parse(localStorage.nekrovahl_save_v1).oboli')==205
+    assert p.evaluate('!localStorage.nekrovahl_esito')
+    p.reload()
+    tap('#btn-cont')
+    p.wait_for_function('!!window.__M')
+    assert p.evaluate('__M.save().vittorie===1 && __M.save().oboli===205')
+    print("Return and reload OK")
+    assert not errors,errors
+    br.close()
