@@ -70,3 +70,13 @@ assert.deepEqual(actor,Ce[0].spawn)
 const blocked={x:1707,y:450}
 landAt(Ce[7],blocked,old)
 assert(ia(Ce[7],blocked.x,blocked.y)&&blocked.x>1600)
+// Sweep both ways through the southern junctions and onto the timber landing.
+const walk=[[770,960],[770,1430],[286,1430],[286,1290],[286,1430],[1220,1430],[1220,1285],[1220,1430],[1690,1430],[1690,970],[770,970]]
+for(let j=1;j<walk.length;j++){
+ const [x,y]=walk[j-1],[u,v]=walk[j],length=Math.hypot(u-x,v-y)
+ for(let i=0;i<=length;i++)assert(ia(Ce[0],x+i*(u-x)/length,y+i*(v-y)/length),'path '+j)
+}
+const write=Function('localStorage','Xa','const xa="test";'+part('function Yi(','function Ji(')+'return Yi')({setItem(){throw Error('quota')}},()=>1)
+const original={updatedAt:345,zone:'radura_alba'}
+assert(!write(original))
+assert.equal(original.updatedAt,345)
