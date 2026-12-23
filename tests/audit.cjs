@@ -63,15 +63,15 @@ for(const step of [4,7,9]){
  if(total)process.exitCode=1
 }
 const old=Ja(),actor={x:100,y:100}
-old.oboli=120;old.mapVer=2
+old.oboli=120;old.mapVer=4
 landAt(Ce[0],actor,old)
-assert.equal(old.oboli,120);assert.equal(old.mapVer,4)
+assert.equal(old.oboli,120);assert.equal(old.mapVer,5)
 assert.deepEqual(actor,Ce[0].spawn)
 const blocked={x:1707,y:450}
 landAt(Ce[7],blocked,old)
 assert(ia(Ce[7],blocked.x,blocked.y)&&blocked.x>1600)
 // Sweep both ways through the southern junctions and onto the timber landing.
-const walk=[[770,960],[770,1430],[286,1430],[286,1290],[286,1430],[1220,1430],[1220,1285],[1220,1430],[1690,1430],[1690,970],[770,970]]
+const walk=[[417,423],[417,612],[205,612],[205,540],[205,612],[417,612],[417,420],[728,420],[728,536],[728,420],[932,420],[930,275],[928,260],[921,257],[920,246],[910,239],[910,228]].map(pair=>pair.map(v=>3*v))
 for(let j=1;j<walk.length;j++){
  const [x,y]=walk[j-1],[u,v]=walk[j],length=Math.hypot(u-x,v-y)
  for(let i=0;i<=length;i++)assert(ia(Ce[0],x+i*(u-x)/length,y+i*(v-y)/length),'path '+j)
@@ -80,3 +80,19 @@ const write=Function('localStorage','Xa','const xa="test";'+part('function Yi(',
 const original={updatedAt:345,zone:'radura_alba'}
 assert(!write(original))
 assert.equal(original.updatedAt,345)
+
+// Every atlas route must end with the right interaction, even around residents.
+const {route}=Function('let module={};'+es.buildSync({entryPoints:['../assets/atlante.js'],bundle:true,format:'cjs',write:false}).outputFiles[0].text+';return module.exports')()
+const town=Ce[0],places=[...thresholds,...town.inspectables.filter(t=>['rad_molo','rad_memoria','insp_rad_fontana'].includes(t.id)),...town.exits]
+for(const start of [town.spawn,...places])for(const goal of places){
+ if(start===goal)continue
+ const line=route(town,start,goal,ia)
+ assert(line.length,goal.id||goal.tipo)
+ let prev=start
+ for(const pt of line){
+  for(let t=0;t<=1;t+=.125)assert(ia(town,prev.x+(pt.x-prev.x)*t,prev.y+(pt.y-prev.y)*t),'segment '+JSON.stringify(pt))
+  prev=pt
+ }
+ assert.equal(nearby(town,prev)?.obj,goal)
+}
+console.log('100 atlas paths OK')

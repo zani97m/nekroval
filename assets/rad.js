@@ -37,7 +37,7 @@ function pact(screen, companions, base) {
 
 function paintDoor(ctx,door,player,time) {
   const close = Math.hypot(player.x-door.x,player.y-door.y)<95;
-  seal(ctx,door.tipo,door.x,door.y-56,time,close);
+  if(!close)return;
   ctx.save();ctx.translate(door.x,door.y-12+Math.sin(time*.003)*2);
   ctx.strokeStyle='#ffda87';ctx.lineWidth=3;ctx.shadowColor='#f49525';ctx.shadowBlur=8;
   ctx.beginPath();ctx.moveTo(-8,3);ctx.lineTo(0,-4);ctx.lineTo(8,3);ctx.stroke();
@@ -50,7 +50,7 @@ function paintDoor(ctx,door,player,time) {
   ctx.restore();
 }
 
-const thresholds=[[300,455,'santuario'],[1020,455,'accademia'],[1540,455,'locanda'],[282,945,'forgia'],[1212,947,'archivio'],[1664,947,'serra']].map(([x,y,tipo])=>({x,y,tipo,label:tipo[0].toUpperCase()+tipo.slice(1)}));
+const thresholds=[[564,663,'santuario'],[1434,663,'accademia'],[2256,663,'locanda'],[729,1245,'forgia'],[1908,1245,'archivio'],[2478,1245,'serra']].map(([x,y,tipo])=>({x,y,tipo,label:tipo[0].toUpperCase()+tipo.slice(1)}));
 const locals={novizio_tutorial:32,custode_radura:36,sorella_veglia:33,rad_merc:21,duel_radura:18,oste:20,academy:34,priest:11,smith:35,collection:13};
 function actor(n){
  const id=({"Viola":21,"Sorella Miria":33,"Garzone Pietro":32})[n.nome]??locals[n.id]??locals[n.role]??(n.role==='lore'?(n.id.endsWith('_app')?32:18):null);
@@ -68,7 +68,7 @@ function atmosphere(ctx,z,time){
    g.fillStyle=light;g.fillRect(0,0,192,192);glowCache[hue]=canvas;
  }
  ctx.globalCompositeOperation='screen';
- const points=room?z.lamps:[[585,340],[1355,340],[585,905],[950,895],[301,350],[1020,300],[1540,320],[282,793],[1207,793],[1663,793]];
+ const points=z.lamps||[];
  for(const [x,y] of points){
    const radius=room?86:66;
    ctx.globalAlpha=.6+.08*Math.sin(time*.004+x)+.04*Math.sin(time*.013+y);
@@ -395,16 +395,41 @@ function wi({ save: e, db: a, idx: i, baseUrl: t = "./", onSave: l, onOpenDeck: 
     }else d()
   });
 }
-const Oi = { worldW: 1920, worldH: 1600, tileSize: 32, spawn: { x: 890, y: 485 }, exits: { to_via: { x: 1820, y: 485 } }, npcs: { novizio_tutorial: { x: 1100, y: 475, patrol: null }, custode_radura: { x: 1620, y: 485, patrol: [{x:1740,y:510},{x:1620,y:485}] }, sorella_veglia: { x: 430, y: 485, patrol: [{x:510,y:512},{x:407,y:485}] }, rad_merc: { x: 760, y: 810, patrol: [{ x: 670, y: 810 }, { x: 870, y: 810 }] }, duel_radura: { x: 648, y: 790 } }, lapidi: { lapide_radura: { x: 655, y: 1005 } }, scrigni: { scrigno_radura_1: { x: 672, y: 102 } }, lamps: [[585, 340], [1355, 340], [585, 905], [950, 895]], solid: [[0, 0, 625, 435], [720, 0, 1920, 435], [0, 555, 575, 920], [0,1008,575,1272],[0,1280,235,1600],[235,1504,1920,1600],[346,1280,575,1380],[575,1070,708,1380],[828,1050,1174,1380],[1174,1050,1266,1268],[1266,1050,1640,1380],[1760,995,1920,1504], [960,555,1920,914],[975,995,1640,1050],[828,995,975,1050],[1444,914,1475,947], [708, 608, 842, 704], [570,928,598,963], [925,885,975,947]], occluders: [[180, 505, 365, 566, 555], [1120, 510, 1300, 566, 555], [1560, 510, 1745, 566, 555]], fountains: [{ x: 775, y: 656, rx: 52, ry: 34 }], inspectables: [
-    {id:"rad_molo",kind:"sign",x:1220,y:1288,label:"Molo delle falene",lines:["A ovest, il giardino della memoria. A est, la scala per la Serra."]},
-    {id:"rad_memoria",kind:"board",x:287,y:1290,label:"Registro degli assenti",lines:["I nomi scritti qui tornano leggibili quando la fontana si illumina.","Una pagina reca la stessa firma della carta conservata in Archivio."]},
-    { id: "insp_rad_fontana", kind: "fountain", label: "Fontana dell'Alba", x: 775, y: 726, oboliBonus: 15, lines: ["Acqua sorgiva che riflette le nubi pallide della Radura. I viandanti gettano qui un obolo prima del primo duello."], afterLines: ["L'acqua scorre calma attorno alla pietra muschiata. Il tuo riflesso sembra gi\xE0 pi\xF9 sicuro di prima."] }, { id: "insp_rad_cartello", kind: "sign", label: "Cartello della Radura", x: 1460, y: 465, lines: ["\xABEST \u2192 Via del Pellegrino \xB7 Cripta degli Scribi \xB7 Citt\xE0 di Valbruma\xBB", "Consiglio tattico: i mostri 1\u20134 Occhi si evocano gratis; usa la Guardia per proteggere i tuoi LP!"] }, { id: "insp_rad_cimitero", kind: "epitaph", label: "Stele del Piccolo Cimitero", x: 720, y: 1005, lines: ["\xABQui riposano i primi Sognati della Radura. Che le loro carte veglino sui viandanti.\xBB"] }] }, Pi = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 200, y: 450 }, exits: { back_radura: { x: 85, y: 450 }, to_cripta: { x: 1835, y: 450 } }, npcs: { sevrin_strada: { x: 560, y: 450, patrol: null }, pellegrino_viandante: { x: 1450, y: 450, patrol: null }, via_pell: { x: 1100, y: 450, patrol: null }, via_loc: { x: 345, y: 470, patrol: null }, via_cap: { x: 1640, y: 470, patrol: null }, duel_via: { x: 1025, y: 456 } }, lapidi: { lapide_via: { x: 1260, y: 418 } }, scrigni: { scrigno_via_1: { x: 1396, y: 484 } }, lamps: [[700, 380], [1e3, 380], [700, 560], [1e3, 560]], solid: [[0, 0, 775, 392], [965, 0, 1920, 392], [795, 0, 960, 405], [0, 520, 775, 1080], [775, 520, 965, 1080], [965, 520, 1920, 1080]], occluders: [[1336, 380, 1464, 526, 520], [275, 478, 398, 528, 520], [1162, 484, 1282, 528, 520], [1608, 484, 1722, 528, 520]], fountains: [], inspectables: [{ id: "insp_via_cartello", kind: "sign", label: "Pietra Miliare del Pellegrino", x: 740, y: 458, lines: ["\xABOVEST \u2190 Radura dell'Alba \xB7 EST \u2192 Cripta degli Scribi\xBB", "Sotto la pietra \xE8 inciso: \xABLe Insidie coperte si attivano solo dal turno successivo.\xBB"] }, { id: "insp_via_bacheca", kind: "board", label: "Bacheca della Strada", x: 1320, y: 458, lines: ["Avviso dei Custodi: duellanti erranti pattugliano la via. Incrociare il loro sguardo scatena subito una sfida!"] }] }, Ni = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 200, y: 450 }, exits: { back_via: { x: 85, y: 450 }, to_valbruma: { x: 1835, y: 450 } }, npcs: { scriba_cripta: { x: 945, y: 300, patrol: null }, ragazza_cripta: { x: 560, y: 450, patrol: null }, cri_bec: { x: 945, y: 850, patrol: null }, cri_stud: { x: 1300, y: 450, patrol: null }, cri_bib: { x: 750, y: 450, patrol: null }, duel_cripta: { x: 965, y: 945 } }, lapidi: { lapide_cripta: { x: 1640, y: 965 } }, scrigni: { scrigno_cripta_1: { x: 148, y: 958 } }, lamps: [[770, 300], [1120, 300]], solid: [[0, 0, 785, 392], [1100, 0, 1920, 392], [0, 512, 715, 906], [0, 1012, 795, 1080], [795, 1012, 1135, 1080], [1185, 512, 1920, 906], [1185, 1012, 1920, 1080], [1700, 906, 1920, 1080], [898, 588, 1042, 690]], occluders: [[310, 442, 425, 518, 512], [1595, 442, 1710, 518, 512], [912, 505, 1028, 594, 588]], fountains: [{ x: 970, y: 639, rx: 56, ry: 36 }], inspectables: [{ id: "insp_cri_fontana", kind: "fountain", label: "Fonte d'Inchiostro", x: 970, y: 716, oboliBonus: 15, lines: ["Una vasca di pietra scura alimentata da una vena sotterranea. L'acqua brilla di riflessi violacei."], afterLines: ["La fonte sussurra nomi di antichi Arcani. Le sue increspature non si fermano mai."] }, { id: "insp_cri_stele", kind: "board", label: "Tavola degli Amanuensi", x: 1135, y: 455, lines: ["\xABRegola d'oro dei Maghi: un Mago \xE8 una tela pura, ma un Equipaggiamento ne risveglia il vero potere.\xBB"] }, { id: "insp_cri_cimitero", kind: "epitaph", label: "Nicchia delle Ossa", x: 1560, y: 965, lines: ["L'angolo cimiteriale della Cripta. Candele consumate segnano la veglia degli antichi scribi."] }] }, Bi = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 850, y: 470 }, exits: { back_cripta: { x: 95, y: 465 }, to_ossario: { x: 1825, y: 465 } }, npcs: { mercante_valbruma: { x: 410, y: 455, patrol: null }, archivista_valbruma: { x: 1355, y: 455, patrol: null }, campione_valbruma: { x: 810, y: 780, patrol: null }, altare_valbruma: { x: 1150, y: 760, patrol: null }, val_band: { x: 880, y: 260, patrol: [{ x: 880, y: 180 }, { x: 880, y: 370 }] }, duel_valbruma_1: { x: 878, y: 310 }, duel_valbruma_2: { x: 1215, y: 650 } }, lapidi: { lapide_valbruma: { x: 760, y: 995 } }, scrigni: { scrigno_valbruma_1: { x: 880, y: 108 }, scrigno_valbruma_2: { x: 1085, y: 1008 } }, lamps: [[736, 260], [704, 915], [1254, 915]], solid: [[0, 0, 785, 395], [975, 0, 1920, 395], [0, 518, 675, 1080], [1275, 518, 1920, 1080], [910, 592, 1060, 698], [680, 915, 730, 1030], [1130, 915, 1280, 1055]], occluders: [[285, 474, 392, 526, 518], [1605, 486, 1715, 526, 518], [928, 505, 1042, 598, 592]], fountains: [{ x: 985, y: 645, rx: 58, ry: 38 }], inspectables: [{ id: "insp_val_fontana", kind: "fountain", label: "Fontana di Valbruma", x: 985, y: 724, oboliBonus: 15, lines: ["Il cuore della piazza di Valbruma. Mercanti e duellanti affidano i loro auspici alle acque della fontana."], afterLines: ["Le onde argentate della fontana illuminano la piazza. A ovest il Mercato Nero, a est l'Archivio."] }, { id: "insp_val_bacheca", kind: "board", label: "Bacheca della Gilda", x: 640, y: 455, lines: ["\xABBando di Valbruma: 1) Apri buste al Mercato Nero per potenziare il mazzo. 2) Esplora i vicoli per gli scrigni nascosti. 3) Rispetta il silenzio dell'angolo cimiteriale a sud-ovest.\xBB"] }, { id: "insp_val_cimitero", kind: "epitaph", label: "Cimitero di Valbruma", x: 830, y: 995, lines: ["Un angolo raccolto ai margini della citt\xE0, cinto di foschia violetta. Le vecchie lapidi di Valbruma riposano qui lontano dal brusio della piazza."] }] }, Di = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 200, y: 450 }, exits: { back_valbruma: { x: 85, y: 450 }, to_sagrato: { x: 1645, y: 450 } }, npcs: { campanaro_ossario: { x: 1250, y: 450, patrol: null }, oss_suor: { x: 975, y: 800, patrol: null }, oss_gild: { x: 560, y: 450, patrol: null }, oss_torre: { x: 445, y: 250, patrol: null }, oss_camp2: { x: 1425, y: 300, patrol: null }, duel_ossario: { x: 962, y: 878 } }, lapidi: { lapide_ossario: { x: 1820, y: 990 } }, scrigni: { scrigno_ossario_1: { x: 168, y: 992 } }, lamps: [[506, 385], [1196, 385], [1648, 505], [688, 650]], solid: [[0, 0, 400, 398], [490, 0, 905, 398], [1025, 0, 1372, 398], [1478, 0, 1920, 398], [0, 512, 400, 945], [490, 515, 848, 945], [1076, 560, 1372, 945], [1478, 512, 1920, 945], [1735, 398, 1920, 512], [0, 1040, 1920, 1080], [928, 550, 998, 608]], occluders: [[218, 386, 332, 520, 512], [1552, 386, 1666, 520, 512], [910, 495, 1018, 556, 550]], fountains: [{ x: 963, y: 579, rx: 34, ry: 24 }], inspectables: [{ id: "insp_oss_fontana", kind: "fountain", label: "Fontana dei Rintocchi", x: 963, y: 634, oboliBonus: 15, lines: ["Ogni goccia che cade nella vasca risuona come una campana lontana. L'acqua \xE8 limpida e gelida."], afterLines: ["I rintocchi dell'acqua accompagnano il passo dei pellegrini diretti al Sagrato."] }, { id: "insp_oss_bacheca", kind: "board", label: "Avviso dei Campanari", x: 760, y: 455, lines: ["\xABChi sfida i duellanti dell'Ossario impari a dosare i Cristalli: ogni mostro che cade all'Ossario ne genera uno del suo Tipo.\xBB"] }, { id: "insp_oss_cimitero", kind: "epitaph", label: "Recinto dell'Ossario", x: 1740, y: 990, lines: ["Il piccolo cimitero orientale dell'Ossario delle Campane. Qui il vento porta cenere e preghiere."] }] }, Vi = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 200, y: 450 }, exits: { back_ossario: { x: 85, y: 450 }, to_porto: { x: 1835, y: 450 } }, npcs: { veggente_sagrato: { x: 960, y: 440, patrol: null }, sag_rag: { x: 960, y: 930, patrol: null }, sag_ch: { x: 600, y: 300, patrol: null }, sag_pel: { x: 1300, y: 300, patrol: null }, sag_mon: { x: 1300, y: 900, patrol: null }, duel_sagrato: { x: 695, y: 690 } }, lapidi: { lapide_sagrato: { x: 595, y: 95 } }, scrigni: { scrigno_sagrato_1: { x: 1295, y: 112 } }, lamps: [[724, 255], [1188, 255], [622, 625], [1290, 625]], solid: [[0, 0, 545, 398], [655, 0, 1245, 385], [1345, 0, 1920, 398], [0, 522, 525, 935], [545, 960, 905, 1080], [1015, 960, 1245, 1080], [1360, 522, 1920, 935], [0, 960, 525, 1080], [1360, 960, 1920, 1080]], occluders: [[225, 492, 330, 534, 525], [1595, 492, 1700, 534, 525], [285, 932, 420, 968, 960], [690, 932, 815, 968, 960], [1100, 932, 1215, 968, 960]], fountains: [], inspectables: [{ id: "insp_sag_altare", kind: "statue", label: "Bassorilievo dell'Occhio", x: 960, y: 560, lines: ["Un'incisione antica raffigura cinque Cristalli in cerchio attorno a un'Eclissi.", "\xABQuando un avversario scende sotto un terzo dell'Anima, scatena il colpo decisivo!\xBB"] }, { id: "insp_sag_cimitero", kind: "epitaph", label: "Cimitero del Sagrato", x: 595, y: 175, lines: ["L'angolo cimiteriale a nord-ovest del Sagrato, riparato dalle mura del tempio."] }] }, Fi = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 880, y: 415 }, exits: { back_sagrato: { x: 85, y: 415 }, to_forche: { x: 1820, y: 415 } }, npcs: { contrabbandiere_porto: { x: 520, y: 845, patrol: null }, speziale_porto: { x: 520, y: 415, patrol: null }, faro_porto: { x: 1580, y: 415, patrol: null }, por_mar1: { x: 930, y: 630, patrol: [{ x: 860, y: 530 }, { x: 1020, y: 680 }] }, duel_porto: { x: 1480, y: 846 } }, lapidi: { lapide_porto: { x: 155, y: 845 } }, scrigni: { scrigno_porto_1: { x: 156, y: 118 } }, lamps: [[790, 290], [775, 725], [1110, 725], [1780, 120]], solid: [[0, 0, 100, 375], [215, 0, 795, 375], [965, 0, 1920, 375], [0, 450, 100, 1080], [215, 455, 795, 810], [1115, 455, 1920, 810], [0, 885, 1920, 1080]], occluders: [[448, 410, 552, 464, 455], [1368, 410, 1468, 464, 455]], fountains: [], inspectables: [{ id: "insp_por_cartello", kind: "sign", label: "Bacheca del Molo", x: 960, y: 415, lines: ["\xABPorto di Brina \xB7 Rotta del Nord\xBB", "I marinai dicono che i mazzi ACQUA e GHIACCIO gelano gli attaccanti troppo avventati."] }, { id: "insp_por_cimitero", kind: "epitaph", label: "Cimitero dei Marinai", x: 235, y: 845, lines: ["Sul margine sud-ovest del porto riposano i capitani perduti nella nebbia di Brina."] }] }, qi = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 200, y: 450 }, exits: { back_porto: { x: 85, y: 450 }, to_cenere: { x: 1835, y: 450 } }, npcs: { eremita_forche: { x: 1250, y: 450, patrol: null }, bos_cac: { x: 560, y: 450, patrol: null }, bos_grd: { x: 1700, y: 460, patrol: null }, bos_vil: { x: 730, y: 600, patrol: null }, bos_pont: { x: 1100, y: 450, patrol: null }, duel_forche: { x: 1150, y: 862 } }, lapidi: { lapide_forche: { x: 1700, y: 1005 } }, scrigni: { scrigno_forche_1: { x: 730, y: 106 } }, lamps: [[700, 420], [1196, 420], [1660, 415], [662, 650], [1222, 650]], solid: [[0, 0, 665, 398], [795, 0, 1655, 398], [1745, 0, 1920, 398], [0, 505, 665, 875], [790, 505, 1655, 735], [985, 735, 1655, 775], [745, 640, 800, 760], [800, 838, 1e3, 1080], [1e3, 880, 1080, 1080], [1080, 930, 1200, 1080], [1210, 935, 1655, 1080], [1605, 505, 1655, 1080], [1755, 505, 1920, 1080], [1655, 0, 1745, 408], [1200, 775, 1655, 820]], occluders: [[255, 476, 365, 518, 508], [1295, 476, 1405, 518, 508]], fountains: [], inspectables: [{ id: "insp_bos_cartello", kind: "sign", label: "Cartello Logoro", x: 880, y: 452, lines: ["\xABATTENZIONE: Bosco delle Forche. Solo i mazzi forgiati con Terreni e Reliquie raggiungono la Cittadella di Cenere.\xBB"] }, { id: "insp_bos_cimitero", kind: "epitaph", label: "Radura delle Lapidi", x: 1680, y: 925, lines: ["Un angolo silenzioso ai margini orientali del bosco, dove le lucciole danzano attorno alla pietra."] }] }, Ui = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 940, y: 545 }, exits: { back_forche: { x: 95, y: 545 }, to_eclissi: { x: 1825, y: 545 } }, npcs: { fabbro_cenere: { x: 510, y: 545, patrol: null }, campione_cenere: { x: 1350, y: 545, patrol: null }, cit_vet: { x: 940, y: 330, patrol: [{ x: 940, y: 240 }, { x: 940, y: 430 }] }, cit_suo: { x: 940, y: 760, patrol: [{ x: 940, y: 690 }, { x: 940, y: 920 }] }, duel_cenere: { x: 940, y: 245 } }, lapidi: { lapide_cenere: { x: 895, y: 985 } }, scrigni: { scrigno_cenere_1: { x: 990, y: 1012 } }, lamps: [[822, 370], [1040, 370], [822, 680], [1050, 680], [822, 885], [1050, 885]], solid: [[0, 0, 855, 480], [1025, 0, 1920, 480], [855, 0, 1025, 175], [0, 610, 855, 1080], [1025, 610, 1920, 1080]], occluders: [[450, 546, 560, 620, 610], [1235, 552, 1345, 620, 610], [1450, 552, 1560, 620, 610]], fountains: [], inspectables: [{ id: "insp_cit_statua", kind: "statue", label: "Monumento della Forgia", x: 740, y: 545, lines: ["\xABAlla Guardia di Cenere, che resse l'assedio dell'Eclissi per sette notti.\xBB", "Suggerimento: i mostri 5\u20136 Occhi possono essere evocati con 1 Offerta oppure 2 Cristalli dello stesso Tipo."] }, { id: "insp_cit_cimitero", kind: "epitaph", label: "Cimitero della Cittadella", x: 940, y: 910, lines: ["L'angolo cimiteriale a sud della Cittadella, dove la brace si posa piano sulle lapidi dei campioni caduti."] }] }, $i = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 200, y: 460 }, exits: { back_cenere: { x: 85, y: 460 } }, npcs: { arcimago_eclissi: { x: 960, y: 300, patrol: null }, alt_eco: { x: 960, y: 620, patrol: null }, ecl_nob: { x: 560, y: 460, patrol: null }, ecl_grd: { x: 1360, y: 460, patrol: null }, ecl_sac: { x: 960, y: 900, patrol: null }, duel_eclissi: { x: 960, y: 745 } }, lapidi: { lapide_eclissi: { x: 810, y: 1005 } }, scrigni: { scrigno_eclissi_1: { x: 146, y: 1006 } }, lamps: [[686, 650], [1058, 600], [1144, 425], [1248, 625], [1682, 625]], solid: [[0, 0, 790, 398], [1130, 0, 1920, 398], [845, 0, 1075, 245], [0, 525, 775, 975], [1120, 525, 1920, 975], [0, 1045, 775, 1080], [1120, 1045, 1920, 1080]], occluders: [[104, 470, 232, 536, 525], [1284, 478, 1400, 536, 525]], fountains: [], inspectables: [{ id: "insp_ecl_altare", kind: "statue", label: "Stele dell'Ultima Eclissi", x: 960, y: 460, lines: ["\xABOltre questa soglia attende l'Arcimago dell'Eclissi. Controlla il tuo mazzo nello Zaino prima dello scontro finale.\xBB"] }, { id: "insp_ecl_cimitero", kind: "epitaph", label: "Sepolcro dell'Eclissi", x: 880, y: 1005, lines: ["L'ultimo angolo cimiteriale di Nekrovahl, avvolto nella foschia viola dell'Altare."] }] }, Gi = { radura_alba: Oi, via_pellegrino: Pi, cripta_scribi: Ni, valbruma: Bi, ossario_campane: Di, sagrato_occhio: Vi, porto_brina: Fi, bosco_forche: qi, cittadella_cenere: Ui, altare_eclissi: $i }, Hi = { radura_alba: { kind: "mist", fog: "rgba(170,180,210,0.08)", crows: 2, count: 24 }, via_pellegrino: { kind: "mist", fog: "rgba(160,150,190,0.10)", crows: 3, count: 26 }, cripta_scribi: { kind: "spores", fog: "rgba(120,100,180,0.10)", crows: 1, count: 24 }, valbruma: { kind: "mist", fog: "rgba(150,145,185,0.08)", crows: 2, count: 22 }, ossario_campane: { kind: "ash", fog: "rgba(170,160,155,0.10)", crows: 3, count: 26 }, sagrato_occhio: { kind: "spores", fog: "rgba(150,110,210,0.10)", crows: 1, count: 26 }, porto_brina: { kind: "snow", fog: "rgba(160,195,225,0.10)", crows: 2, count: 30 }, bosco_forche: { kind: "fireflies", fog: "rgba(110,160,120,0.09)", crows: 2, count: 26 }, cittadella_cenere: { kind: "embers", fog: "rgba(210,100,60,0.09)", crows: 2, count: 28 }, altare_eclissi: { kind: "spores", fog: "rgba(170,90,230,0.12)", crows: 1, count: 30 } }, Zi = { radura_alba: [{ id: "duel_radura", nome: "Sentinella del Crepuscolo", titolo: "Duellante della Radura", spr: "g_catene", challenger: "duel_radura", optional: true, bark: "Chi osa attraversare la piazza al crepuscolo?", lines: ["Ferma il passo, Sognato! Prima di lasciare la Radura, metti alla prova il tuo mazzo contro la mia guardia del crepuscolo!"], afterLines: ["Bravissimo! La tua tecnica brilla pi\xF9 della lanterna della Cappella. Risfidami quando vuoi."] }, { id: "rad_merc", nome: "Venditrice di Ceri", spr: "g_ragazza", bark: "Ceri benedetti e inchiostro d'argento!", lines: ["Al Mercato Nero puoi spendere i tuoi Oboli in 4 buste gotiche sigillate. Le carte che trovi restano per sempre nel tuo Zaino!"] }], via_pellegrino: [{ id: "duel_via", nome: "Viandante delle Ceneri", titolo: "Duellante Errante", spr: "g_becchino2", challenger: "duel_via", optional: true, bark: "Un duello sul ponte prima che cali la nebbia?", lines: ["Ho raccolto carte da cento rovine lungo questa strada. Vediamo se il tuo mazzo regge il passo di un vero viandante!"], afterLines: ["Colpo da maestro! Ti meriti il passo libero sul ponte delle Ceneri."] }, { id: "via_pell", nome: "Pellegrino Silente", spr: "g_monaco", bark: "La strada per la Cripta \xE8 piena d'insidie...", lines: ["Cammino verso Valbruma da tre notti. Tieni pronti i tuoi Arcani contro il Trascrittore Errante!"] }, { id: "via_loc", nome: "Locandiere della Via", spr: "g_grembiule", bark: "Un letto caldo e una candela per i viandanti.", lines: ["La locanda \xE8 chiusa da tempo, ma le strade di questa citt\xE0 sono ancora sicure di giorno."] }, { id: "via_cap", nome: "Guardia del Borgo", spr: "g_catene", bark: "Il borgo del Pellegrino veglia sui viaggiatori.", lines: ["Resta sulle strade lastricate: tra le case si nascondono gli agguati dei Trascrittori."] }], cripta_scribi: [{ id: "duel_cripta", nome: "Incisore d'Ossa", titolo: "Custode delle Lapidi", spr: "g_monaco_s", challenger: "duel_cripta", optional: true, bark: "Ogni duello qui incide un nome nuovo nella pietra...", lines: ["I miei mazzi d'inchiostro e ossa non perdonano gli inesperti. Sguaina le tue carte, Sognato!"], afterLines: ["Il tuo nome merita di essere inciso tra i grandi duellanti della Cripta."] }, { id: "cri_bec", nome: "Guardiano delle Nicchie", spr: "g_lanterna", bark: "La cera dei candelabri non si consuma mai.", lines: ["Lo Scriba del Sepolcro usa carte d'Ombra e Insidie: attacca con prudenza!"] }, { id: "cri_stud", nome: "Studiosa degli Scribi", spr: "g_ragazza", bark: "Ogni lapide qui \xE8 un libro mai finito.", lines: ["Gli Scribi copiavano gli Arcani sulle pietre. Leggi le lapidi con attenzione!"] }, { id: "cri_bib", nome: "Bibliotecario Cieco", spr: "g_monaco2", bark: "Sento le pagine voltarsi da sole...", lines: ["Nella Cripta degli Scribi il sapere costa caro: porta con te qualche cristallo."] }], valbruma: [{ id: "duel_valbruma_1", nome: "Araldo della Bruma", titolo: "Duellante di Piazza", spr: "g_catene_s", challenger: "duel_valbruma_1", optional: true, bark: "Valbruma acclama solo i veri strateghi!", lines: ["Tutti i duellanti di Valbruma parlano di te. Dimostrami sul campo che non sei solo fortuna!"], afterLines: ["Le voci avevano ragione: hai davvero la stoffa del campione di Valbruma!"] }, { id: "duel_valbruma_2", nome: "Dama dei Ceri", titolo: "Fiamma di Valbruma", spr: "g_suora2", challenger: "duel_valbruma_2", optional: true, bark: "Ogni cero acceso \xE8 una sfida vinta...", lines: ["Le mie carte bruciano lente ma implacabili. Accetti un duello sotto le lanterne di Valbruma?"], afterLines: ["Hai spento i miei ceri con grazia e astuzia. Splendido duello!"] }, { id: "val_band", nome: "Banditore di Valbruma", spr: "g_lanterna", bark: "Buste fresche al Mercato Nero! Solo oggi!", lines: ["Valbruma \xE8 il cuore di Nekrovahl: a Nord-Ovest trovi il Mercato Nero, a Nord-Est l'Archivio, a Sud-Ovest l'Arena e a Sud-Est l'Altare!"] }], ossario_campane: [{ id: "duel_ossario", nome: "Suonatore del Vespro", titolo: "Duellante del Campanile", spr: "g_becchino", challenger: "duel_ossario", optional: true, bark: "Al terzo rintocco comincia il duello!", lines: ["Le campane dell'Ossario risvegliano i miei colossi d'ossa. Riuscirai a resistere fino al rintocco finale?"], afterLines: ["Il campanile tace in tuo onore. Una vittoria limpida!"] }, { id: "oss_suor", nome: "Suora del Rintocco", spr: "g_suora", bark: "Ogni rintocco chiama una carta dall'Ossario.", lines: ["Le creature mandate all'Ossario durante il duello ti donano Cristalli elementali: sfruttali per evocare mostri potenti!"] }, { id: "oss_gild", nome: "Fonditore di Campane", spr: "g_grembiule", bark: "Il bronzo ricorda ogni rintocco.", lines: ["Ho fuso le campane di questa citt\xE0 con le ossa dei caduti. Suonano ancora."] }, { id: "oss_torre", nome: "Vedetta del Campanile", spr: "g_lanterna_s", bark: "Dalla torre vedo tutta la citt\xE0.", lines: ["Le strade dell'Ossario sono un labirinto: segui le lanterne per non perderti."] }, { id: "oss_camp2", nome: "Chierico delle Campane", spr: "g_monaco_s", bark: "Ascolta... il rintocco chiama.", lines: ["Quando la campana suona, le lapidi dei duellanti si risvegliano."] }], sagrato_occhio: [{ id: "duel_sagrato", nome: "Inquisitore del Mosaico", titolo: "Occhio della Folgore", spr: "g_catene", challenger: "duel_sagrato", optional: true, bark: "L'Occhio osserva ogni tua pescata...", lines: ["Sul mosaico del Sagrato i miei fulmini colpiscono senza preavviso. Mostrami la tua disciplina!"], afterLines: ["L'Occhio approva la tua strategia. Avanza pure verso Porto di Brina."] }, { id: "sag_rag", nome: "Pellegrina delle Stelle", spr: "g_ragazza2", bark: "Sotto questo cielo gli Arcani brillano il doppio.", lines: ["Il Custode dell'Occhio controlla il passaggio per Porto di Brina. Prepara il tuo miglior compagno!"] }, { id: "sag_ch", nome: "Accolita del Sagrato", spr: "g_suora_s", bark: "L'Occhio sul selciato vede ogni passo.", lines: ["Non temere il grande Occhio della piazza: \xE8 un mosaico sacro, veglia sui pellegrini."] }, { id: "sag_pel", nome: "Pellegrino Incappucciato", spr: "g_monaco", bark: "Ho camminato fino a qui per una risposta.", lines: ["Il Sagrato dell'Occhio \xE8 il cuore spirituale della citt\xE0. Parla con la Veggente."] }, { id: "sag_mon", nome: "Monaco delle Candele", spr: "g_lanterna", bark: "Le candele viola non si spengono mai.", lines: ["Accendo le candele ogni notte perch\xE9 i viandanti trovino la strada."] }], porto_brina: [{ id: "duel_porto", nome: "Corsaro della Brina", titolo: "Predone dei Moli", spr: "g_lanterna_s", challenger: "duel_porto", optional: true, bark: "Sui moli di Brina si paga in Oboli o in duello!", lines: ["Le mie carte di ghiaccio hanno affondato mazzi ben pi\xF9 temuti del tuo. Pronto a gelare sul molo?"], afterLines: ["Per tutti i fiordi! Hai spezzato il mio ghiaccio al primo assalto."] }, { id: "por_mar1", nome: "Mozzo della Nebbia", spr: "g_becchino2", bark: "La marea porta relitti da oltre il Muro di Ghiaccio...", lines: ["Porto di Brina non dorme mai: le navi attraccano al buio guidate solo dal Faro d'Ossidiana a Est."] }], bosco_forche: [{ id: "duel_forche", nome: "Cacciatore dei Rovi", titolo: "Ombra del Bosco", spr: "g_becchino_s", challenger: "duel_forche", optional: true, bark: "I rovi intrappolano chi cammina distratto...", lines: ["Nel Bosco delle Forche la mia muta di lupi e spine caccia solo i migliori. Difenditi!"], afterLines: ["Sei sfuggito alla mia trappola di spine. Un duellante temibile!"] }, { id: "bos_cac", nome: "Boscaiolo della Nebbia", spr: "g_becchino", bark: "Le lanterne appese ai rami non le abbiamo messe noi...", lines: ["Nel Bosco delle Forche le lucciole guidano i viandanti verso la Cittadella di Cenere."] }, { id: "bos_vil", nome: "Villica delle Forche", spr: "g_ragazza2", bark: "Il villaggio \xE8 piccolo, ma le case sono calde.", lines: ["Qui al Bosco delle Forche viviamo tra gli alberi e il fiume. Attento al ponte!"] }, { id: "bos_grd", nome: "Guardiano del Borgo", spr: "g_becchino_s", bark: "Nessuno esce dal borgo dopo il tramonto.", lines: ["La torre a Est segnala la strada per la Cittadella di Cenere."] }, { id: "bos_pont", nome: "Pescatore del Ponte", spr: "g_grembiule", bark: "Il fiume porta via le foglie e i segreti.", lines: ["Sotto il ponte passano le ombre. Io pesco lo stesso."] }], cittadella_cenere: [{ id: "duel_cenere", nome: "Campione della Fornace", titolo: "Martello di Cenere", spr: "g_catene_s", challenger: "duel_cenere", optional: true, bark: "Solo l'acciaio temprato sopravvive qui!", lines: ["Prima dell'Arena finale devi superare il fuoco della mia Fornace. Mostra il meglio del tuo mazzo!"], afterLines: ["Temprato dalle fiamme! Sei pronto per qualunque avversario di Nekrovahl."] }, { id: "cit_vet", nome: "Veterano dell'Arena", spr: "g_catene", bark: "Solo i mazzi con vere sinergie sopravvivono qui.", lines: ["Qui nell'Arena dell'Eclissi i duellanti usano Divinit\xE0 da 3 offerte e Amalgami. Prepara rimozioni e Scudi!"] }, { id: "cit_suo", nome: "Sacerdotessa della Brace", spr: "g_suora2", bark: "Le ceneri non spengono il tuo compagno: lo temprano.", lines: ["A questo punto del viaggio il tuo compagno mostruoso dovrebbe essere vicino allo Stadio 3!"] }], altare_eclissi: [{ id: "duel_eclissi", nome: "Araldo dell'Eclissi", titolo: "Guardiano della Scalinata", spr: "g_monaco2", challenger: "duel_eclissi", optional: true, bark: "L'Eclissi mette alla prova chi sale la scalinata...", lines: ["Nessuno giunge all'Arcimago senza prima misurarsi con l'Araldo dell'Eclissi. Preparati al tuo duello pi\xF9 intenso!"], afterLines: ["Magnifico! L'ombra dell'Eclissi si inchina davanti alla tua maestria."] }, { id: "alt_eco", nome: "Eco dei Trascrittori", spr: "g_suora", bark: "Sei giunto alla fine del pellegrinaggio, Sognato.", lines: ["L'Arcimago dell'Eclissi schiera le carte pi\xF9 leggendarie di Nekrovahl. Usa tutto ci\xF2 che hai imparato!"] }, { id: "ecl_nob", nome: "Nobile dell'Eclissi", spr: "g_catene_s", bark: "La citt\xE0 dell'Eclissi non perdona i deboli.", lines: ["Solo chi ha sconfitto tutti i duellanti pu\xF2 avvicinarsi all'Arcimago."] }, { id: "ecl_grd", nome: "Guardia dell'Altare", spr: "g_lanterna_s", bark: "L'Altare \xE8 sorvegliato.", lines: ["Le fiamme rosse lungo la via indicano il cammino verso l'Eclissi."] }, { id: "ecl_sac", nome: "Sacerdote dell'Eclissi", spr: "g_monaco2", bark: "L'eclissi sopra di noi non finisce mai.", lines: ["Prega, viandante: l'ultimo duello ti attende in cima alla scalinata."] }] };
+const Oi = (() => {
+ // Reference art 960 × 640. Keep the collision plan in the same units.
+ const pt=(x,y)=>({x:x*3,y:y*3})
+ const resident=(x,y,end)=>({...pt(x,y),patrol:end?[pt(...end),pt(x,y)]:null})
+ return {worldW:2880,worldH:1920,tileSize:32,spawn:pt(424,236),
+ exits:{to_via:pt(907,224)},
+ npcs:{novizio_tutorial:resident(501,239),custode_radura:resident(805,242,[841,232]),
+ sorella_veglia:resident(142,239,[98,246]),rad_merc:resident(560,436,[610,431]),duel_radura:resident(313,384)},
+ lapidi:{lapide_radura:pt(286,520)},scrigni:{scrigno_radura_1:pt(104,550)},
+ lamps:[[160,184],[215,184],[448,184],[508,184],[731,192],[774,192],[298,262],[529,262],[342,317],[489,317],[374,389],[459,389],[689,510],[773,510],[174,572],[238,572],[802,375],[850,375],[635,201],[721,263],[322,201],[612,375],[662,375],[156,375],[211,375],[875,192],[939,192]].map(pair=>pair.map(v=>v*3)),
+ solid:[[0,0,885,214],[885,0,927,193],[934,0,960,250],
+ [0,0,30,640],[30,0,72,228],[30,228,48,250],[30,250,38,423],[913,268,918,283],[936,252,945,285],[918,385,923,410],[945,250,960,640],
+ [64,264,295,409],[296,265,302,284],[293,392,300,413],
+ [363,304,472,390],[345,317,488,376],[375,390,458,405],[338,337,495,367],
+ [542,263,913,409],[529,266,542,302],[913,285,919,400],
+ [0,449,375,478],[372,478,385,586],[0,478,61,640],[61,478,326,518],[326,478,372,598],
+ [61,518,92,596],[123,526,137,544],[262,521,275,543],[296,536,309,557],[94,558,186,601],[225,555,326,601],[61,629,491,640],
+ [436,450,704,581],[401,284,434,305],[436,581,482,592],[482,581,704,640],[704,450,711,518],
+ [747,450,960,518],[760,518,960,640],[704,543,760,640],
+ [908,441,960,450],[30,441,82,449]].map(rect=>rect.map(n=>n*3)),
+ occluders:[],fountains:[{...pt(417,351),rx:163,ry:77}],inspectables:[
+ {id:"rad_molo",kind:"sign",...pt(711,532),label:"Molo delle falene",lines:["Alla prima campana si accendono i lumi del molo. Alla seconda, sotto il pelo dell’acqua, si accendono quelli della città sommersa."]},
+ {id:"rad_memoria",kind:"board",...pt(168,547),label:"Registro degli assenti",lines:["Le date di nascita sono tutte diverse. La data di scomparsa è sempre domani.","Sull’ultima riga riconosci la firma della carta conservata in Archivio."]},
+ {id:"insp_rad_fontana",kind:"fountain",label:"Fontana dell’Alba",...pt(417,409),oboliBonus:15,lines:["Tra le pietre del fondo brilla una manciata di oboli. Sul bordo si legge «Per il primo viaggio». "],afterLines:["Nell’acqua, per un istante, vedi due lune."]},
+ {id:"insp_rad_cartello",kind:"sign",...pt(869,226),label:"Porta del Pellegrino",lines:["Oltre l’arco · Via del Pellegrino, Cripta degli Scribi e Valbruma.","Il Novizio delle Veglie aspetta i nuovi arrivati davanti all’Accademia."]},
+ {id:"insp_rad_cimitero",kind:"epitaph",label:"Stele del Piccolo Cimitero",...pt(314,550),lines:["Qui riposano i primi Sognati della Radura. Che le loro carte veglino sui viandanti."]}
+ ]}
+})(), Pi = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 200, y: 450 }, exits: { back_radura: { x: 85, y: 450 }, to_cripta: { x: 1835, y: 450 } }, npcs: { sevrin_strada: { x: 560, y: 450, patrol: null }, pellegrino_viandante: { x: 1450, y: 450, patrol: null }, via_pell: { x: 1100, y: 450, patrol: null }, via_loc: { x: 345, y: 470, patrol: null }, via_cap: { x: 1640, y: 470, patrol: null }, duel_via: { x: 1025, y: 456 } }, lapidi: { lapide_via: { x: 1260, y: 418 } }, scrigni: { scrigno_via_1: { x: 1396, y: 484 } }, lamps: [[700, 380], [1e3, 380], [700, 560], [1e3, 560]], solid: [[0, 0, 775, 392], [965, 0, 1920, 392], [795, 0, 960, 405], [0, 520, 775, 1080], [775, 520, 965, 1080], [965, 520, 1920, 1080]], occluders: [[1336, 380, 1464, 526, 520], [275, 478, 398, 528, 520], [1162, 484, 1282, 528, 520], [1608, 484, 1722, 528, 520]], fountains: [], inspectables: [{ id: "insp_via_cartello", kind: "sign", label: "Pietra Miliare del Pellegrino", x: 740, y: 458, lines: ["\xABOVEST \u2190 Radura dell'Alba \xB7 EST \u2192 Cripta degli Scribi\xBB", "Sotto la pietra \xE8 inciso: \xABLe Insidie coperte si attivano solo dal turno successivo.\xBB"] }, { id: "insp_via_bacheca", kind: "board", label: "Bacheca della Strada", x: 1320, y: 458, lines: ["Avviso dei Custodi: duellanti erranti pattugliano la via. Incrociare il loro sguardo scatena subito una sfida!"] }] }, Ni = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 200, y: 450 }, exits: { back_via: { x: 85, y: 450 }, to_valbruma: { x: 1835, y: 450 } }, npcs: { scriba_cripta: { x: 945, y: 300, patrol: null }, ragazza_cripta: { x: 560, y: 450, patrol: null }, cri_bec: { x: 945, y: 850, patrol: null }, cri_stud: { x: 1300, y: 450, patrol: null }, cri_bib: { x: 750, y: 450, patrol: null }, duel_cripta: { x: 965, y: 945 } }, lapidi: { lapide_cripta: { x: 1640, y: 965 } }, scrigni: { scrigno_cripta_1: { x: 148, y: 958 } }, lamps: [[770, 300], [1120, 300]], solid: [[0, 0, 785, 392], [1100, 0, 1920, 392], [0, 512, 715, 906], [0, 1012, 795, 1080], [795, 1012, 1135, 1080], [1185, 512, 1920, 906], [1185, 1012, 1920, 1080], [1700, 906, 1920, 1080], [898, 588, 1042, 690]], occluders: [[310, 442, 425, 518, 512], [1595, 442, 1710, 518, 512], [912, 505, 1028, 594, 588]], fountains: [{ x: 970, y: 639, rx: 56, ry: 36 }], inspectables: [{ id: "insp_cri_fontana", kind: "fountain", label: "Fonte d'Inchiostro", x: 970, y: 716, oboliBonus: 15, lines: ["Una vasca di pietra scura alimentata da una vena sotterranea. L'acqua brilla di riflessi violacei."], afterLines: ["La fonte sussurra nomi di antichi Arcani. Le sue increspature non si fermano mai."] }, { id: "insp_cri_stele", kind: "board", label: "Tavola degli Amanuensi", x: 1135, y: 455, lines: ["\xABRegola d'oro dei Maghi: un Mago \xE8 una tela pura, ma un Equipaggiamento ne risveglia il vero potere.\xBB"] }, { id: "insp_cri_cimitero", kind: "epitaph", label: "Nicchia delle Ossa", x: 1560, y: 965, lines: ["L'angolo cimiteriale della Cripta. Candele consumate segnano la veglia degli antichi scribi."] }] }, Bi = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 850, y: 470 }, exits: { back_cripta: { x: 95, y: 465 }, to_ossario: { x: 1825, y: 465 } }, npcs: { mercante_valbruma: { x: 410, y: 455, patrol: null }, archivista_valbruma: { x: 1355, y: 455, patrol: null }, campione_valbruma: { x: 810, y: 780, patrol: null }, altare_valbruma: { x: 1150, y: 760, patrol: null }, val_band: { x: 880, y: 260, patrol: [{ x: 880, y: 180 }, { x: 880, y: 370 }] }, duel_valbruma_1: { x: 878, y: 310 }, duel_valbruma_2: { x: 1215, y: 650 } }, lapidi: { lapide_valbruma: { x: 760, y: 995 } }, scrigni: { scrigno_valbruma_1: { x: 880, y: 108 }, scrigno_valbruma_2: { x: 1085, y: 1008 } }, lamps: [[736, 260], [704, 915], [1254, 915]], solid: [[0, 0, 785, 395], [975, 0, 1920, 395], [0, 518, 675, 1080], [1275, 518, 1920, 1080], [910, 592, 1060, 698], [680, 915, 730, 1030], [1130, 915, 1280, 1055]], occluders: [[285, 474, 392, 526, 518], [1605, 486, 1715, 526, 518], [928, 505, 1042, 598, 592]], fountains: [{ x: 985, y: 645, rx: 58, ry: 38 }], inspectables: [{ id: "insp_val_fontana", kind: "fountain", label: "Fontana di Valbruma", x: 985, y: 724, oboliBonus: 15, lines: ["Il cuore della piazza di Valbruma. Mercanti e duellanti affidano i loro auspici alle acque della fontana."], afterLines: ["Le onde argentate della fontana illuminano la piazza. A ovest il Mercato Nero, a est l'Archivio."] }, { id: "insp_val_bacheca", kind: "board", label: "Bacheca della Gilda", x: 640, y: 455, lines: ["\xABBando di Valbruma: 1) Apri buste al Mercato Nero per potenziare il mazzo. 2) Esplora i vicoli per gli scrigni nascosti. 3) Rispetta il silenzio dell'angolo cimiteriale a sud-ovest.\xBB"] }, { id: "insp_val_cimitero", kind: "epitaph", label: "Cimitero di Valbruma", x: 830, y: 995, lines: ["Un angolo raccolto ai margini della citt\xE0, cinto di foschia violetta. Le vecchie lapidi di Valbruma riposano qui lontano dal brusio della piazza."] }] }, Di = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 200, y: 450 }, exits: { back_valbruma: { x: 85, y: 450 }, to_sagrato: { x: 1645, y: 450 } }, npcs: { campanaro_ossario: { x: 1250, y: 450, patrol: null }, oss_suor: { x: 975, y: 800, patrol: null }, oss_gild: { x: 560, y: 450, patrol: null }, oss_torre: { x: 445, y: 250, patrol: null }, oss_camp2: { x: 1425, y: 300, patrol: null }, duel_ossario: { x: 962, y: 878 } }, lapidi: { lapide_ossario: { x: 1820, y: 990 } }, scrigni: { scrigno_ossario_1: { x: 168, y: 992 } }, lamps: [[506, 385], [1196, 385], [1648, 505], [688, 650]], solid: [[0, 0, 400, 398], [490, 0, 905, 398], [1025, 0, 1372, 398], [1478, 0, 1920, 398], [0, 512, 400, 945], [490, 515, 848, 945], [1076, 560, 1372, 945], [1478, 512, 1920, 945], [1735, 398, 1920, 512], [0, 1040, 1920, 1080], [928, 550, 998, 608]], occluders: [[218, 386, 332, 520, 512], [1552, 386, 1666, 520, 512], [910, 495, 1018, 556, 550]], fountains: [{ x: 963, y: 579, rx: 34, ry: 24 }], inspectables: [{ id: "insp_oss_fontana", kind: "fountain", label: "Fontana dei Rintocchi", x: 963, y: 634, oboliBonus: 15, lines: ["Ogni goccia che cade nella vasca risuona come una campana lontana. L'acqua \xE8 limpida e gelida."], afterLines: ["I rintocchi dell'acqua accompagnano il passo dei pellegrini diretti al Sagrato."] }, { id: "insp_oss_bacheca", kind: "board", label: "Avviso dei Campanari", x: 760, y: 455, lines: ["\xABChi sfida i duellanti dell'Ossario impari a dosare i Cristalli: ogni mostro che cade all'Ossario ne genera uno del suo Tipo.\xBB"] }, { id: "insp_oss_cimitero", kind: "epitaph", label: "Recinto dell'Ossario", x: 1740, y: 990, lines: ["Il piccolo cimitero orientale dell'Ossario delle Campane. Qui il vento porta cenere e preghiere."] }] }, Vi = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 200, y: 450 }, exits: { back_ossario: { x: 85, y: 450 }, to_porto: { x: 1835, y: 450 } }, npcs: { veggente_sagrato: { x: 960, y: 440, patrol: null }, sag_rag: { x: 960, y: 930, patrol: null }, sag_ch: { x: 600, y: 300, patrol: null }, sag_pel: { x: 1300, y: 300, patrol: null }, sag_mon: { x: 1300, y: 900, patrol: null }, duel_sagrato: { x: 695, y: 690 } }, lapidi: { lapide_sagrato: { x: 595, y: 95 } }, scrigni: { scrigno_sagrato_1: { x: 1295, y: 112 } }, lamps: [[724, 255], [1188, 255], [622, 625], [1290, 625]], solid: [[0, 0, 545, 398], [655, 0, 1245, 385], [1345, 0, 1920, 398], [0, 522, 525, 935], [545, 960, 905, 1080], [1015, 960, 1245, 1080], [1360, 522, 1920, 935], [0, 960, 525, 1080], [1360, 960, 1920, 1080]], occluders: [[225, 492, 330, 534, 525], [1595, 492, 1700, 534, 525], [285, 932, 420, 968, 960], [690, 932, 815, 968, 960], [1100, 932, 1215, 968, 960]], fountains: [], inspectables: [{ id: "insp_sag_altare", kind: "statue", label: "Bassorilievo dell'Occhio", x: 960, y: 560, lines: ["Un'incisione antica raffigura cinque Cristalli in cerchio attorno a un'Eclissi.", "\xABQuando un avversario scende sotto un terzo dell'Anima, scatena il colpo decisivo!\xBB"] }, { id: "insp_sag_cimitero", kind: "epitaph", label: "Cimitero del Sagrato", x: 595, y: 175, lines: ["L'angolo cimiteriale a nord-ovest del Sagrato, riparato dalle mura del tempio."] }] }, Fi = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 880, y: 415 }, exits: { back_sagrato: { x: 85, y: 415 }, to_forche: { x: 1820, y: 415 } }, npcs: { contrabbandiere_porto: { x: 520, y: 845, patrol: null }, speziale_porto: { x: 520, y: 415, patrol: null }, faro_porto: { x: 1580, y: 415, patrol: null }, por_mar1: { x: 930, y: 630, patrol: [{ x: 860, y: 530 }, { x: 1020, y: 680 }] }, duel_porto: { x: 1480, y: 846 } }, lapidi: { lapide_porto: { x: 155, y: 845 } }, scrigni: { scrigno_porto_1: { x: 156, y: 118 } }, lamps: [[790, 290], [775, 725], [1110, 725], [1780, 120]], solid: [[0, 0, 100, 375], [215, 0, 795, 375], [965, 0, 1920, 375], [0, 450, 100, 1080], [215, 455, 795, 810], [1115, 455, 1920, 810], [0, 885, 1920, 1080]], occluders: [[448, 410, 552, 464, 455], [1368, 410, 1468, 464, 455]], fountains: [], inspectables: [{ id: "insp_por_cartello", kind: "sign", label: "Bacheca del Molo", x: 960, y: 415, lines: ["\xABPorto di Brina \xB7 Rotta del Nord\xBB", "I marinai dicono che i mazzi ACQUA e GHIACCIO gelano gli attaccanti troppo avventati."] }, { id: "insp_por_cimitero", kind: "epitaph", label: "Cimitero dei Marinai", x: 235, y: 845, lines: ["Sul margine sud-ovest del porto riposano i capitani perduti nella nebbia di Brina."] }] }, qi = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 200, y: 450 }, exits: { back_porto: { x: 85, y: 450 }, to_cenere: { x: 1835, y: 450 } }, npcs: { eremita_forche: { x: 1250, y: 450, patrol: null }, bos_cac: { x: 560, y: 450, patrol: null }, bos_grd: { x: 1700, y: 460, patrol: null }, bos_vil: { x: 730, y: 600, patrol: null }, bos_pont: { x: 1100, y: 450, patrol: null }, duel_forche: { x: 1150, y: 862 } }, lapidi: { lapide_forche: { x: 1700, y: 1005 } }, scrigni: { scrigno_forche_1: { x: 730, y: 106 } }, lamps: [[700, 420], [1196, 420], [1660, 415], [662, 650], [1222, 650]], solid: [[0, 0, 665, 398], [795, 0, 1655, 398], [1745, 0, 1920, 398], [0, 505, 665, 875], [790, 505, 1655, 735], [985, 735, 1655, 775], [745, 640, 800, 760], [800, 838, 1e3, 1080], [1e3, 880, 1080, 1080], [1080, 930, 1200, 1080], [1210, 935, 1655, 1080], [1605, 505, 1655, 1080], [1755, 505, 1920, 1080], [1655, 0, 1745, 408], [1200, 775, 1655, 820]], occluders: [[255, 476, 365, 518, 508], [1295, 476, 1405, 518, 508]], fountains: [], inspectables: [{ id: "insp_bos_cartello", kind: "sign", label: "Cartello Logoro", x: 880, y: 452, lines: ["\xABATTENZIONE: Bosco delle Forche. Solo i mazzi forgiati con Terreni e Reliquie raggiungono la Cittadella di Cenere.\xBB"] }, { id: "insp_bos_cimitero", kind: "epitaph", label: "Radura delle Lapidi", x: 1680, y: 925, lines: ["Un angolo silenzioso ai margini orientali del bosco, dove le lucciole danzano attorno alla pietra."] }] }, Ui = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 940, y: 545 }, exits: { back_forche: { x: 95, y: 545 }, to_eclissi: { x: 1825, y: 545 } }, npcs: { fabbro_cenere: { x: 510, y: 545, patrol: null }, campione_cenere: { x: 1350, y: 545, patrol: null }, cit_vet: { x: 940, y: 330, patrol: [{ x: 940, y: 240 }, { x: 940, y: 430 }] }, cit_suo: { x: 940, y: 760, patrol: [{ x: 940, y: 690 }, { x: 940, y: 920 }] }, duel_cenere: { x: 940, y: 245 } }, lapidi: { lapide_cenere: { x: 895, y: 985 } }, scrigni: { scrigno_cenere_1: { x: 990, y: 1012 } }, lamps: [[822, 370], [1040, 370], [822, 680], [1050, 680], [822, 885], [1050, 885]], solid: [[0, 0, 855, 480], [1025, 0, 1920, 480], [855, 0, 1025, 175], [0, 610, 855, 1080], [1025, 610, 1920, 1080]], occluders: [[450, 546, 560, 620, 610], [1235, 552, 1345, 620, 610], [1450, 552, 1560, 620, 610]], fountains: [], inspectables: [{ id: "insp_cit_statua", kind: "statue", label: "Monumento della Forgia", x: 740, y: 545, lines: ["\xABAlla Guardia di Cenere, che resse l'assedio dell'Eclissi per sette notti.\xBB", "Suggerimento: i mostri 5\u20136 Occhi possono essere evocati con 1 Offerta oppure 2 Cristalli dello stesso Tipo."] }, { id: "insp_cit_cimitero", kind: "epitaph", label: "Cimitero della Cittadella", x: 940, y: 910, lines: ["L'angolo cimiteriale a sud della Cittadella, dove la brace si posa piano sulle lapidi dei campioni caduti."] }] }, $i = { worldW: 1920, worldH: 1080, tileSize: 32, spawn: { x: 200, y: 460 }, exits: { back_cenere: { x: 85, y: 460 } }, npcs: { arcimago_eclissi: { x: 960, y: 300, patrol: null }, alt_eco: { x: 960, y: 620, patrol: null }, ecl_nob: { x: 560, y: 460, patrol: null }, ecl_grd: { x: 1360, y: 460, patrol: null }, ecl_sac: { x: 960, y: 900, patrol: null }, duel_eclissi: { x: 960, y: 745 } }, lapidi: { lapide_eclissi: { x: 810, y: 1005 } }, scrigni: { scrigno_eclissi_1: { x: 146, y: 1006 } }, lamps: [[686, 650], [1058, 600], [1144, 425], [1248, 625], [1682, 625]], solid: [[0, 0, 790, 398], [1130, 0, 1920, 398], [845, 0, 1075, 245], [0, 525, 775, 975], [1120, 525, 1920, 975], [0, 1045, 775, 1080], [1120, 1045, 1920, 1080]], occluders: [[104, 470, 232, 536, 525], [1284, 478, 1400, 536, 525]], fountains: [], inspectables: [{ id: "insp_ecl_altare", kind: "statue", label: "Stele dell'Ultima Eclissi", x: 960, y: 460, lines: ["\xABOltre questa soglia attende l'Arcimago dell'Eclissi. Controlla il tuo mazzo nello Zaino prima dello scontro finale.\xBB"] }, { id: "insp_ecl_cimitero", kind: "epitaph", label: "Sepolcro dell'Eclissi", x: 880, y: 1005, lines: ["L'ultimo angolo cimiteriale di Nekrovahl, avvolto nella foschia viola dell'Altare."] }] }, Gi = { radura_alba: Oi, via_pellegrino: Pi, cripta_scribi: Ni, valbruma: Bi, ossario_campane: Di, sagrato_occhio: Vi, porto_brina: Fi, bosco_forche: qi, cittadella_cenere: Ui, altare_eclissi: $i }, Hi = { radura_alba: { kind: "mist", fog: "rgba(170,180,210,0.08)", crows: 2, count: 24 }, via_pellegrino: { kind: "mist", fog: "rgba(160,150,190,0.10)", crows: 3, count: 26 }, cripta_scribi: { kind: "spores", fog: "rgba(120,100,180,0.10)", crows: 1, count: 24 }, valbruma: { kind: "mist", fog: "rgba(150,145,185,0.08)", crows: 2, count: 22 }, ossario_campane: { kind: "ash", fog: "rgba(170,160,155,0.10)", crows: 3, count: 26 }, sagrato_occhio: { kind: "spores", fog: "rgba(150,110,210,0.10)", crows: 1, count: 26 }, porto_brina: { kind: "snow", fog: "rgba(160,195,225,0.10)", crows: 2, count: 30 }, bosco_forche: { kind: "fireflies", fog: "rgba(110,160,120,0.09)", crows: 2, count: 26 }, cittadella_cenere: { kind: "embers", fog: "rgba(210,100,60,0.09)", crows: 2, count: 28 }, altare_eclissi: { kind: "spores", fog: "rgba(170,90,230,0.12)", crows: 1, count: 30 } }, Zi = { radura_alba: [{ id: "duel_radura", nome: "Sentinella del Crepuscolo", titolo: "Duellante della Radura", spr: "g_catene", challenger: "duel_radura", optional: true, bark: "Chi osa attraversare la piazza al crepuscolo?", lines: ["Ferma il passo, Sognato! Prima di lasciare la Radura, metti alla prova il tuo mazzo contro la mia guardia del crepuscolo!"], afterLines: ["Bravissimo! La tua tecnica brilla pi\xF9 della lanterna della Cappella. Risfidami quando vuoi."] }, { id: "rad_merc", nome: "Venditrice di Ceri", spr: "g_ragazza", bark: "Ceri benedetti e inchiostro d'argento!", lines: ["Al Mercato Nero puoi spendere i tuoi Oboli in 4 buste gotiche sigillate. Le carte che trovi restano per sempre nel tuo Zaino!"] }], via_pellegrino: [{ id: "duel_via", nome: "Viandante delle Ceneri", titolo: "Duellante Errante", spr: "g_becchino2", challenger: "duel_via", optional: true, bark: "Un duello sul ponte prima che cali la nebbia?", lines: ["Ho raccolto carte da cento rovine lungo questa strada. Vediamo se il tuo mazzo regge il passo di un vero viandante!"], afterLines: ["Colpo da maestro! Ti meriti il passo libero sul ponte delle Ceneri."] }, { id: "via_pell", nome: "Pellegrino Silente", spr: "g_monaco", bark: "La strada per la Cripta \xE8 piena d'insidie...", lines: ["Cammino verso Valbruma da tre notti. Tieni pronti i tuoi Arcani contro il Trascrittore Errante!"] }, { id: "via_loc", nome: "Locandiere della Via", spr: "g_grembiule", bark: "Un letto caldo e una candela per i viandanti.", lines: ["La locanda \xE8 chiusa da tempo, ma le strade di questa citt\xE0 sono ancora sicure di giorno."] }, { id: "via_cap", nome: "Guardia del Borgo", spr: "g_catene", bark: "Il borgo del Pellegrino veglia sui viaggiatori.", lines: ["Resta sulle strade lastricate: tra le case si nascondono gli agguati dei Trascrittori."] }], cripta_scribi: [{ id: "duel_cripta", nome: "Incisore d'Ossa", titolo: "Custode delle Lapidi", spr: "g_monaco_s", challenger: "duel_cripta", optional: true, bark: "Ogni duello qui incide un nome nuovo nella pietra...", lines: ["I miei mazzi d'inchiostro e ossa non perdonano gli inesperti. Sguaina le tue carte, Sognato!"], afterLines: ["Il tuo nome merita di essere inciso tra i grandi duellanti della Cripta."] }, { id: "cri_bec", nome: "Guardiano delle Nicchie", spr: "g_lanterna", bark: "La cera dei candelabri non si consuma mai.", lines: ["Lo Scriba del Sepolcro usa carte d'Ombra e Insidie: attacca con prudenza!"] }, { id: "cri_stud", nome: "Studiosa degli Scribi", spr: "g_ragazza", bark: "Ogni lapide qui \xE8 un libro mai finito.", lines: ["Gli Scribi copiavano gli Arcani sulle pietre. Leggi le lapidi con attenzione!"] }, { id: "cri_bib", nome: "Bibliotecario Cieco", spr: "g_monaco2", bark: "Sento le pagine voltarsi da sole...", lines: ["Nella Cripta degli Scribi il sapere costa caro: porta con te qualche cristallo."] }], valbruma: [{ id: "duel_valbruma_1", nome: "Araldo della Bruma", titolo: "Duellante di Piazza", spr: "g_catene_s", challenger: "duel_valbruma_1", optional: true, bark: "Valbruma acclama solo i veri strateghi!", lines: ["Tutti i duellanti di Valbruma parlano di te. Dimostrami sul campo che non sei solo fortuna!"], afterLines: ["Le voci avevano ragione: hai davvero la stoffa del campione di Valbruma!"] }, { id: "duel_valbruma_2", nome: "Dama dei Ceri", titolo: "Fiamma di Valbruma", spr: "g_suora2", challenger: "duel_valbruma_2", optional: true, bark: "Ogni cero acceso \xE8 una sfida vinta...", lines: ["Le mie carte bruciano lente ma implacabili. Accetti un duello sotto le lanterne di Valbruma?"], afterLines: ["Hai spento i miei ceri con grazia e astuzia. Splendido duello!"] }, { id: "val_band", nome: "Banditore di Valbruma", spr: "g_lanterna", bark: "Buste fresche al Mercato Nero! Solo oggi!", lines: ["Valbruma \xE8 il cuore di Nekrovahl: a Nord-Ovest trovi il Mercato Nero, a Nord-Est l'Archivio, a Sud-Ovest l'Arena e a Sud-Est l'Altare!"] }], ossario_campane: [{ id: "duel_ossario", nome: "Suonatore del Vespro", titolo: "Duellante del Campanile", spr: "g_becchino", challenger: "duel_ossario", optional: true, bark: "Al terzo rintocco comincia il duello!", lines: ["Le campane dell'Ossario risvegliano i miei colossi d'ossa. Riuscirai a resistere fino al rintocco finale?"], afterLines: ["Il campanile tace in tuo onore. Una vittoria limpida!"] }, { id: "oss_suor", nome: "Suora del Rintocco", spr: "g_suora", bark: "Ogni rintocco chiama una carta dall'Ossario.", lines: ["Le creature mandate all'Ossario durante il duello ti donano Cristalli elementali: sfruttali per evocare mostri potenti!"] }, { id: "oss_gild", nome: "Fonditore di Campane", spr: "g_grembiule", bark: "Il bronzo ricorda ogni rintocco.", lines: ["Ho fuso le campane di questa citt\xE0 con le ossa dei caduti. Suonano ancora."] }, { id: "oss_torre", nome: "Vedetta del Campanile", spr: "g_lanterna_s", bark: "Dalla torre vedo tutta la citt\xE0.", lines: ["Le strade dell'Ossario sono un labirinto: segui le lanterne per non perderti."] }, { id: "oss_camp2", nome: "Chierico delle Campane", spr: "g_monaco_s", bark: "Ascolta... il rintocco chiama.", lines: ["Quando la campana suona, le lapidi dei duellanti si risvegliano."] }], sagrato_occhio: [{ id: "duel_sagrato", nome: "Inquisitore del Mosaico", titolo: "Occhio della Folgore", spr: "g_catene", challenger: "duel_sagrato", optional: true, bark: "L'Occhio osserva ogni tua pescata...", lines: ["Sul mosaico del Sagrato i miei fulmini colpiscono senza preavviso. Mostrami la tua disciplina!"], afterLines: ["L'Occhio approva la tua strategia. Avanza pure verso Porto di Brina."] }, { id: "sag_rag", nome: "Pellegrina delle Stelle", spr: "g_ragazza2", bark: "Sotto questo cielo gli Arcani brillano il doppio.", lines: ["Il Custode dell'Occhio controlla il passaggio per Porto di Brina. Prepara il tuo miglior compagno!"] }, { id: "sag_ch", nome: "Accolita del Sagrato", spr: "g_suora_s", bark: "L'Occhio sul selciato vede ogni passo.", lines: ["Non temere il grande Occhio della piazza: \xE8 un mosaico sacro, veglia sui pellegrini."] }, { id: "sag_pel", nome: "Pellegrino Incappucciato", spr: "g_monaco", bark: "Ho camminato fino a qui per una risposta.", lines: ["Il Sagrato dell'Occhio \xE8 il cuore spirituale della citt\xE0. Parla con la Veggente."] }, { id: "sag_mon", nome: "Monaco delle Candele", spr: "g_lanterna", bark: "Le candele viola non si spengono mai.", lines: ["Accendo le candele ogni notte perch\xE9 i viandanti trovino la strada."] }], porto_brina: [{ id: "duel_porto", nome: "Corsaro della Brina", titolo: "Predone dei Moli", spr: "g_lanterna_s", challenger: "duel_porto", optional: true, bark: "Sui moli di Brina si paga in Oboli o in duello!", lines: ["Le mie carte di ghiaccio hanno affondato mazzi ben pi\xF9 temuti del tuo. Pronto a gelare sul molo?"], afterLines: ["Per tutti i fiordi! Hai spezzato il mio ghiaccio al primo assalto."] }, { id: "por_mar1", nome: "Mozzo della Nebbia", spr: "g_becchino2", bark: "La marea porta relitti da oltre il Muro di Ghiaccio...", lines: ["Porto di Brina non dorme mai: le navi attraccano al buio guidate solo dal Faro d'Ossidiana a Est."] }], bosco_forche: [{ id: "duel_forche", nome: "Cacciatore dei Rovi", titolo: "Ombra del Bosco", spr: "g_becchino_s", challenger: "duel_forche", optional: true, bark: "I rovi intrappolano chi cammina distratto...", lines: ["Nel Bosco delle Forche la mia muta di lupi e spine caccia solo i migliori. Difenditi!"], afterLines: ["Sei sfuggito alla mia trappola di spine. Un duellante temibile!"] }, { id: "bos_cac", nome: "Boscaiolo della Nebbia", spr: "g_becchino", bark: "Le lanterne appese ai rami non le abbiamo messe noi...", lines: ["Nel Bosco delle Forche le lucciole guidano i viandanti verso la Cittadella di Cenere."] }, { id: "bos_vil", nome: "Villica delle Forche", spr: "g_ragazza2", bark: "Il villaggio \xE8 piccolo, ma le case sono calde.", lines: ["Qui al Bosco delle Forche viviamo tra gli alberi e il fiume. Attento al ponte!"] }, { id: "bos_grd", nome: "Guardiano del Borgo", spr: "g_becchino_s", bark: "Nessuno esce dal borgo dopo il tramonto.", lines: ["La torre a Est segnala la strada per la Cittadella di Cenere."] }, { id: "bos_pont", nome: "Pescatore del Ponte", spr: "g_grembiule", bark: "Il fiume porta via le foglie e i segreti.", lines: ["Sotto il ponte passano le ombre. Io pesco lo stesso."] }], cittadella_cenere: [{ id: "duel_cenere", nome: "Campione della Fornace", titolo: "Martello di Cenere", spr: "g_catene_s", challenger: "duel_cenere", optional: true, bark: "Solo l'acciaio temprato sopravvive qui!", lines: ["Prima dell'Arena finale devi superare il fuoco della mia Fornace. Mostra il meglio del tuo mazzo!"], afterLines: ["Temprato dalle fiamme! Sei pronto per qualunque avversario di Nekrovahl."] }, { id: "cit_vet", nome: "Veterano dell'Arena", spr: "g_catene", bark: "Solo i mazzi con vere sinergie sopravvivono qui.", lines: ["Qui nell'Arena dell'Eclissi i duellanti usano Divinit\xE0 da 3 offerte e Amalgami. Prepara rimozioni e Scudi!"] }, { id: "cit_suo", nome: "Sacerdotessa della Brace", spr: "g_suora2", bark: "Le ceneri non spengono il tuo compagno: lo temprano.", lines: ["A questo punto del viaggio il tuo compagno mostruoso dovrebbe essere vicino allo Stadio 3!"] }], altare_eclissi: [{ id: "duel_eclissi", nome: "Araldo dell'Eclissi", titolo: "Guardiano della Scalinata", spr: "g_monaco2", challenger: "duel_eclissi", optional: true, bark: "L'Eclissi mette alla prova chi sale la scalinata...", lines: ["Nessuno giunge all'Arcimago senza prima misurarsi con l'Araldo dell'Eclissi. Preparati al tuo duello pi\xF9 intenso!"], afterLines: ["Magnifico! L'ombra dell'Eclissi si inchina davanti alla tua maestria."] }, { id: "alt_eco", nome: "Eco dei Trascrittori", spr: "g_suora", bark: "Sei giunto alla fine del pellegrinaggio, Sognato.", lines: ["L'Arcimago dell'Eclissi schiera le carte pi\xF9 leggendarie di Nekrovahl. Usa tutto ci\xF2 che hai imparato!"] }, { id: "ecl_nob", nome: "Nobile dell'Eclissi", spr: "g_catene_s", bark: "La citt\xE0 dell'Eclissi non perdona i deboli.", lines: ["Solo chi ha sconfitto tutti i duellanti pu\xF2 avvicinarsi all'Arcimago."] }, { id: "ecl_grd", nome: "Guardia dell'Altare", spr: "g_lanterna_s", bark: "L'Altare \xE8 sorvegliato.", lines: ["Le fiamme rosse lungo la via indicano il cammino verso l'Eclissi."] }, { id: "ecl_sac", nome: "Sacerdote dell'Eclissi", spr: "g_monaco2", bark: "L'eclissi sopra di noi non finisce mai.", lines: ["Prega, viandante: l'ultimo duello ti attende in cima alla scalinata."] }] };
 function Wi(e) {
   for (const i of e) {
     if (i._enriched) continue;
     i._enriched = true;
     const t = Gi[i.id];
     if (t) {
+      if(i.id==="radura_alba")i.img="mappe/radura_vespro.webp";
       i.worldScale = 1, i.worldW = t.worldW, i.worldH = t.worldH, i.tileSize = t.tileSize || 32, i.isPixelMap = true, i.spawn = { x: t.spawn.x, y: t.spawn.y }, i.solid = t.solid.map((l) => [...l]), i.occluders = (t.occluders || []).map((l) => [...l]), i.lamps = (t.lamps || []).map(([l, o]) => [l, o]), i.weather = Hi[i.id] || { kind: "mist", fog: "rgba(150,150,180,0.08)", crows: 2, count: 24 }, i.props = [], i.exits = (i.exits || []).map((l) => {
         const o = t.exits && t.exits[l.id];
         return { ...l, x: o ? o.x : l.x, y: o ? o.y : l.y, r: 58 };
@@ -438,6 +463,7 @@ function Wi(e) {
     if (o) {
       let s = o.x, m = o.y;
       s < 220 ? s += 128 : s > l.worldW - 220 && (s -= 128), m < 220 ? m += 128 : m > l.worldH - 220 && (m -= 128), t.tx = l.id==="bosco_forche" && s===1707 ? 1642 : s, t.ty = m;
+      if(l.id==="radura_alba"){t.tx=2544;t.ty=741}
     } else t.tx = l.spawn.x, t.ty = l.spawn.y;
   }
 }
@@ -904,7 +930,7 @@ function oo(e, a, i, t, l, o) {
   const s = e.getContext("2d"), m = e.width, h = e.height, u = a.worldW || 1280, c = a.worldH || 720, g = m / u, _ = h / c;
   s.clearRect(0, 0, m, h), s.fillStyle = "rgba(12, 8, 18, 0.92)", s.fillRect(0, 0, m, h), s.strokeStyle = "rgba(212, 176, 106, 0.25)", s.lineWidth = 1, s.strokeRect(1, 1, m - 2, h - 2), s.fillStyle = "rgba(95, 82, 115, 0.55)";
   for (const [C, q, n, d] of a.solid || []) s.fillRect(C * g, q * _, Math.max(2, (n - C) * g), Math.max(2, (d - q) * _));
-  if(a.id==="radura_alba"){s.fillStyle="#8ad9ff";for(const door of thresholds)s.fillRect(door.x*g-1.6,door.y*_-1.6,3.2,3.2)}
+  if(a.id==="radura_alba"){const img=ye(a.img);if(img?.naturalWidth){s.globalAlpha=.72;s.drawImage(img,0,0,m,h);s.globalAlpha=1}s.fillStyle="#8ad9ff";for(const door of thresholds)s.fillRect(door.x*g-1.6,door.y*_-1.6,3.2,3.2)}
   s.fillStyle = "#5ee39a";
   for (const C of a.exits || []) s.beginPath(), s.arc(C.x * g, C.y * _, 3, 0, Math.PI * 2), s.fill();
   s.fillStyle = "#f2c95e";
@@ -971,10 +997,12 @@ if (La.get("safe")) {
 const Aa = Y("map"), r = Aa.getContext("2d"), Fe = Y("minimap");
 let M = null, ke = null;
 const xe = () => M || k, no = () => xe() && xe().worldW || 1280, ro = () => xe() && xe().worldH || 720;
+let panorama=false
 let he = innerWidth, pe = innerHeight, me = 1;
 function ii() {
   const e = Math.min(devicePixelRatio || 1, 2);
-  he = innerWidth, pe = innerHeight, Aa.width = Math.round(he * e), Aa.height = Math.round(pe * e), r.setTransform(e, 0, 0, e, 0, 0), me = typeof M < "u" && !!M ? Math.max(he / 1280, pe / 720) : Math.max(.76, Math.min(1.14, he / 970, pe / 458));
+  he = innerWidth, pe = innerHeight, Aa.width = Math.round(he * e), Aa.height = Math.round(pe * e), r.setTransform(e, 0, 0, e, 0, 0), me = typeof M < "u" && !!M ? Math.max(he / 1280, pe / 720) : document.body.classList.contains("radura") ?
+    Math.max(he/2880,pe/1920,panorama ? .38 : .54,Math.min(panorama ? .65 : 1.04,he/(panorama?1850:1440),pe/(panorama?914:670))) : Math.max(.76, Math.min(1.14, he / 970, pe / 458));
 }
 addEventListener("resize", ii);
 ii();
@@ -1056,8 +1084,8 @@ function ia(e, a, i) {
   return true;
 }
 function landAt(zone,actor,save){
-  if(save && (save.mapVer||0)<3)Object.assign(actor,zone.spawn)
-  if(save)save.mapVer=4
+  if(save && (save.mapVer||0)<(zone.id==="radura_alba"?5:3))Object.assign(actor,zone.spawn)
+  if(save)save.mapVer=5
   if(ia(zone,actor.x,actor.y))return
   for(let radius=4;radius<=96;radius+=4)for(let i=0;i<24;i++){
     const x=Math.round(actor.x+radius*Math.cos(i*Math.PI/12))
@@ -1105,8 +1133,9 @@ function co(e, a) {
   return e && ia(t, b.x + e, b.y) && (b.x += e, i = true), a && ia(t, b.x, b.y + a) && (b.y += a, i = true), i;
 }
 async function we(e, a, i, t = false, deferSave = false) {
+  clearPath();document.body.classList.toggle("radura",e==="radura_alba");
   const l = fe[e] || Ce[0], o = Y("fade");
-  !t && o && (o.classList.add("on"), await Oe(180)), M = null, ke = null, k = l, _e.setTheme(_e.themeForZone(l.id)), await aa(l.img);
+  !t && o && (o.classList.add("on"), await Oe(180)), M = null, ke = null, k = l, ii(), _e.setTheme(_e.themeForZone(l.id)), await aa(l.img);
   for (const s of l.lapidi || []) ye(s.img);
   const keep=new Set([l.img,...l.exits.map(exit=>fe[exit.to]?.img)])
   for(const name of Object.keys(va))if(/^mappe\/(interni\/)?[a-z_]+\.webp$/.test(name)&&!keep.has(name))delete va[name]
@@ -1126,6 +1155,7 @@ function doorCue(){
 }
 document.addEventListener("visibilitychange",()=>{ if(document.hidden) doorSound.pause() })
 async function Ye(e, a) {
+  clearPath()
   doorCue()
   const i = e || k && k.id || "radura_alba", t = Y("fade");
   Z = true, t && (t.classList.add("on"), await Oe(180)), M || (ke = { zoneId: k.id, x: b.x, y: b.y, dir: b.dir }), M = lo(i, a),ii(), await aa(M.img), b.x = M.spawn.x, b.y = M.spawn.y, b.dir = "up", E.x = b.x - 42, E.y = b.y + 12, ge.x = b.x, ge.y = b.y, _e.setTheme("interno"), ce(), t && (await Oe(80), t.classList.remove("on")), Z = false, Me(M.nome);
@@ -1650,7 +1680,10 @@ function ho() {
       _e.toggleMute(), s(), Me(_e.isMuted() ? "\u{1F507} Audio disattivato" : "\u{1F50A} Audio attivo", 1400);
     });
   }
-  t(Fe, () => Fe.classList.toggle("big"));
+  t(Fe, () => {
+    if(k?.id!=="radura_alba")return Fe.classList.toggle("big")
+    if(Le&&!Z&&!M){Z=true;atlas(k,thresholds,b,ye(k.img),()=>{Z=false},panorama,()=>{panorama=!panorama;ii()})}
+  });
   const o = { ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right" };
   addEventListener("keydown", (s) => {
     Z || !Le || (o[s.code] ? (qe[o[s.code]] = true, s.preventDefault()) : s.code === "Enter" || s.code === "Space" || s.code === "KeyE" ? (s.preventDefault(), Je()) : (s.code === "KeyI" || s.code === "KeyM") && (s.preventDefault(), Ee("mazzo")));
@@ -1767,16 +1800,19 @@ function ci(e) {
   }
   const g = ye(c.img);
   const visible=(x,y,pad=110)=>Math.abs(x-h)<=l+pad && Math.abs(y-u)<=o+pad
-  let ground=g;
+  const ground=g;
   if (g && g.complete && g.naturalWidth) {
     if(!M){
       r.fillStyle="#040614b8";r.fillRect(h-l-1,u-o-1,2*l+2,2*o+2)
     }
-    ground=!M&&k.id==="radura_alba"?plaza(g):g; r.drawImage(ground,0,0,i,t);
-    if(!M)moonlight(r,c,h,u,l,o,e)
+    r.drawImage(g,0,0,i,t);
+    if(!M&&k.id!=="radura_alba")moonlight(r,c,h,u,l,o,e)
     if(k.id==="radura_alba"){
       atmosphere(r,c,e);
-      if(!M&&p?.flags?.fioreLuna)gardens(r,e,true)
+      if(!M){
+        drawPath(r,k,b,e,ia)
+        dusk(r,e,!!p?.flags?.fioreLuna)
+      }
       else if(M)interiorLight(r,M.tipo,e,p?.flags?.fioreLuna);
       if(!M)for(const d of thresholds)if(visible(d.x,d.y,160))paintDoor(r,d,b,e);
     }
@@ -1800,7 +1836,6 @@ function ci(e) {
   }
   if (!M) {
     for (const n of k.fountains || []) {
-      if(k.id==="radura_alba"){wellWater(r,e);continue}
       r.save();
       for (let d = 0; d < 3; d++) {
         const y = (e * 55e-5 + d * 0.333) % 1, S = n.rx * (0.28 + y * 0.64), f = n.ry * (0.28 + y * 0.64);
@@ -1880,7 +1915,6 @@ function ci(e) {
       const id=kind==="board"?3:4
       C.push({x,y,draw:()=>relicProp(r,id,x,y,kind==="board"?60:52,e)})
     }
-    if(k.id==="radura_alba")for(const [id,x,y,size] of [[1,946,449,44],[1,1069,449,44],[1,1170,1381,46],[1,1270,1381,46]])C.push({x,y,draw:()=>relicProp(r,id,x,y,size,e)})
   }
   const q = M ? M.chest ? [M.chest] : [] : k.scrigni || [];
   for (const n of q) {
@@ -1913,17 +1947,14 @@ function ci(e) {
       const size=alt?67:69,I=d.naturalWidth/d.naturalHeight*size;
       r.save(), r.translate(n.x, n.y-size+(alt?1:6)+y), n._face === -1 && r.scale(-1, 1), r.drawImage(d, -I / 2, 0,I,size),r.restore();
     }
-    r.font = "bold 11px Marcellus, Georgia, serif", r.textAlign = "center";
-    const S = n.challenger && p && !p.sconfitti[n.challenger] ? "\u2694 " + n.nome : n.nome, f = r.measureText(S).width + 12;
-    let v = n.x;
-    {
-      const T = he / (2 * me), I = (n.x - h) * me + he / 2;
-      if (I > -30 && I < he + 30) {
-        const z = 6 / me, w = h - T + z + f / 2, L = h + T - z - f / 2;
-        w <= L && (v = Math.max(w, Math.min(L, v)));
-      }
-    }
-    r.fillStyle = "rgba(12,8,18,0.82)", r.fillRect(v - f / 2, n.y-87, f, 16), r.fillStyle = n.challenger && p && !p.sconfitti[n.challenger] ? "#ff9ea8" : "#efe2c8", r.fillText(S, v, n.y-75), r.restore();
+    const labelScale=!M&&alt?Math.max(1,1/me):1
+    if(!M&&alt&&Math.hypot(n.x-b.x,n.y-b.y)>420){r.restore();return}
+    r.translate(n.x,n.y-72);r.scale(labelScale,labelScale)
+    r.font="bold 11px Georgia, serif";r.textAlign="center"
+    const rival=n.challenger&&p&&!p.sconfitti[n.challenger]
+    const tag=(rival?"⚔ ":"")+n.nome,width=r.measureText(tag).width+14
+    r.fillStyle="#100d1de3";r.beginPath();r.roundRect(-width/2,-17,width,17,5);r.fill()
+    r.fillStyle=rival?"#ffb3af":"#efe2c8";r.fillText(tag,0,-5);r.restore()
   } });
   if (p) {
     const n = He(p, p.compagni.attivo), d = n.id === "drago" || n.id === "demone";
@@ -1970,8 +2001,13 @@ function ci(e) {
   }
   C.sort((n, d) => n.y - d.y);
   function drawActor(a){
-    if(!M&&k.id==="radura_alba"&&(a.player||a.companion)&&a.y>493&&a.y<690&&a.x>630&&a.x<914){
-      r.save();behindWell(r);a.draw();r.restore()
+    if(!M&&k.id==="radura_alba"&&(a.player||a.companion)){
+      // Preserve the silhouette behind the arch or the moon.
+      const behind=(a.y<1740&&a.y>1600&&Math.abs(a.x-615)<76)||
+        (a.y<910&&a.y>743&&Math.abs(a.x-1250)<74)
+      r.save()
+      if(behind)r.globalAlpha*=.74
+      a.draw();r.restore()
     }else a.draw()
   }
   for (const n of C) if(n.x==null || visible(n.x,n.y,160))drawActor(n);
@@ -2000,13 +2036,12 @@ function ci(e) {
   if (p && !M) {
     const n = ca(p, k.id);
     if (n && n.target && n.target.kind !== "done") {
-      const d = n.target.x, y = n.target.y - (n.target.kind==="challenger"?112:86) + Math.sin(e * 6e-3) * 5;
+      const d = n.target.x, y = n.target.y - (n.target.kind==="challenger"?(!M&&k.id==="radura_alba"?72+36/me:112):86) + Math.sin(e * 6e-3) * 5;
       r.save(), r.translate(d, y), r.fillStyle = n.target.kind === "challenger" ? "#e83a4e" : "#f2c45a", r.strokeStyle = "#fff5d8", r.lineWidth = 2, r.beginPath(), r.moveTo(0, -11), r.lineTo(9, 0), r.lineTo(0, 11), r.lineTo(-9, 0), r.closePath(), r.fill(), r.stroke(), r.restore();
     }
   }
   if (Le) {
     const n = ua(), d = n && vo(n);
-    if(d&&n.kind==="inspect"&&n.obj.id==="insp_rad_fontana")d.y=626;
      if(d && (n.kind==="npc"||n.kind==="int_npc")){d.y-=12;if(!M&&p&&ca(p,k.id)?.target?.label===n.obj.nome)d.x+=24;}
     if (d) {
       const y = Math.sin(e * 5e-3) * 2;
@@ -2022,7 +2057,7 @@ function ci(e) {
 (async () => {
   ho();
   const [e, a] = await Promise.all([Ai(se), ki(se)]);
-  if (oi = e.list, li = e.byName, wa = e.idx, pa = a, await Promise.all([aa("mappe/radura_alba.webp"), ...["g_monaco", "g_monaco2", "g_becchino", "g_becchino2", "g_ragazza", "g_ragazza2", "g_suora", "g_suora2", "g_lanterna", "g_catene", "g_grembiule", "s_lanterna", "s_sposa", "s_braccia", "s_falce", "s_catene"].map((t) => aa("mappa/spr/" + t + ".png"))]), requestAnimationFrame(ci), (La.has("ritorno") || pendingDuel()) && Sa()) p = Sa(), sa(), await we(p.zone, p.x, p.y, true, true), Le = true, document.body.classList.add("playing"), ce(), history.replaceState(null, "", location.pathname), await po();
+  if (oi = e.list, li = e.byName, wa = e.idx, pa = a, await Promise.all([aa("mappe/radura_vespro.webp"), ...["g_monaco", "g_monaco2", "g_becchino", "g_becchino2", "g_ragazza", "g_ragazza2", "g_suora", "g_suora2", "g_lanterna", "g_catene", "g_grembiule", "s_lanterna", "s_sposa", "s_braccia", "s_falce", "s_catene"].map((t) => aa("mappa/spr/" + t + ".png"))]), requestAnimationFrame(ci), (La.has("ritorno") || pendingDuel()) && Sa()) p = Sa(), sa(), await we(p.zone, p.x, p.y, true, true), Le = true, document.body.classList.add("playing"), ce(), history.replaceState(null, "", location.pathname), await po();
   else {
     const t = await fo();
     if (t.mode === "continue") p = t.save, sa(), await we(p.zone, p.x, p.y, true), Le = true, document.body.classList.add("playing"), ce(), Me(`Bentornato, ${p.nome}!`);
@@ -2161,134 +2196,6 @@ function moonlight(ctx,zone,x,y,w,h,t){
  ctx.restore()
 }
 
-// World coordinates traced on radura_alba.webp, excluding the paving and shadow.
-let outsideWell, square
-function behindWell(r){
- if(!outsideWell){
-  outsideWell=new Path2D('M763 505H770V514L775 520L774 524L782 529L785 536L795 544L793 551L804 557L813 567L811 582L807 590V595Q847 611 851 645Q857 687 815 711Q766 736 717 704Q691 685 691 645Q693 613 732 595L726 582L724 573L726 565L731 560L742 552L739 545L747 539L753 533L753 526L758 520L764 516Z')
-  outsideWell.rect(0,0,1920,1080)
- }
- r.clip(outsideWell,'evenodd')
-}
-function plaza(img){
- if(square)return square
- square=document.createElement('canvas');square.width=1920;square.height=1600
- const g=square.getContext('2d')
- let seed=137
- const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
- function dot(x,y,w,h,color){g.fillStyle=color;g.fillRect(Math.round(x),Math.round(y),w,h)}
- function glow(x,y,w,h,color){
-  g.save();g.translate(x,y);g.scale(w,h)
-  const l=g.createRadialGradient(0,0,0,0,0,1)
-  l.addColorStop(0,color);l.addColorStop(1,color.slice(0,7)+'00')
-  g.fillStyle=l;g.fillRect(-1,-1,2,2);g.restore()
- }
- g.filter='contrast(116%) saturate(123%)';g.drawImage(img,0,0,1920,1080);g.filter='none'
- dot(0,0,1920,1080,'#07154134')
- // The southern loop shares the same coordinates as the walkable lanes.
- const stone=document.createElement("canvas")
- stone.width=80;stone.height=48
- stone.getContext("2d").drawImage(square,356,474,80,48,0,0,80,48)
- const paving=g.createPattern(stone,"repeat")
- const road=(x,y,w,h)=>{g.fillStyle=paving;g.fillRect(x,y,w,h)}
- const pine=(x,y)=>{
-   const scale=.74+rand()*.32
-   g.save();g.translate(Math.round(x),Math.round(y));g.scale(scale,scale)
-   dot(-6,-24,12,24,"#231b26")
-   for(let j=0;j<3;j++){
-     for(let row=0;row<14;row++){
-       const w=4+row*2.7-j*3
-       if(w<=0)continue
-       const v=-71-j*24+row*4
-       dot(-w,v,w*2,5,"#0a1a22")
-       dot(-w+3,v,w-2,4,"#21433c")
-       dot(0,v,w-2,4,"#16332f")
-       for(let n=0;n<5;n++)dot((rand()-.5)*w*1.72,v+rand()*3,3,4,n%2?"#2c5146":"#132729")
-     }
-   }
-   g.restore()
- }
- g.fillStyle="#182e2d";g.fillRect(0,1046,1920,554)
- for(let i=0;i<3200;i++)dot(rand()*1920,1046+rand()*554,5,3,i%2?"#293f39":"#112528")
- // Bypass the old fence and tree across the southern street.
- road(708,922,120,546);road(1640,918,120,550)
- road(235,1380,1525,124);road(235,1280,111,125)
- road(42,940,666,56);road(828,948,932,42)
- for(let i=0;i<4;i++)for(let x=28;x<1910;x+=65){
-   if(x<195||x>1800||x>390&&x<660)pine(x+rand()*14,1150+i*70)
- }
- for(let x=15;x<1900;x+=65)pine(x,1616+rand()*24)
- for(let x=865;x<1620;x+=61)pine(x,1145+rand()*17)
- for(let x=28;x<1900;x+=65)if(x<193||x>1795)pine(x,1460)
- // Dark water, stone embankment and a short timber landing.
- dot(857,1170,753,206,"#586061");dot(861,1174,745,198,"#142c41")
- for(let j=0;j<375;j++)dot(864+rand()*706,1177+rand()*189,6+rand()*26,2,j%3?"#20435a":"#385872")
- for(let j=0;j<11;j++){
-   dot(1174,1268+j*10,92,9,j%2?"#64483d":"#795844")
-   dot(1175,1268+j*10,90,2,"#a57d54")
- }
- for(const x of [1173,1258])for(const y of [1250,1331]){
-   dot(x,y,10,37,"#332636");dot(x,y,10,4,"#cb9764")
- }
- for(const x of [235,337])for(let y=1160;y<=1240;y+=40){
-   dot(x,y,20,32,"#4c4655");dot(x+4,y-6,12,8,"#75667a")
-   dot(x+8,y+5,4,16,"#292837");dot(x+4,y+9,12,4,"#292837")
- }
- for(let x=10;x<1900;x+=48)if(x<690||x>837&&x<1620||x>1780){
-   dot(x,1030,48,16,"#2f2939");dot(x,1028,48,4,"#665968");dot(x,1024,6,22,"#544c59")
- }
- // Split swallowtail standards at the academy.
- for(const x of [761,903,1140,1302]){
-  const y=396
-  dot(x-12,y,24,3,'#211625');dot(x-12,y,24,1,'#ebbc6a')
-  for(let i=-9;i<=9;i++){
-   const h=35+Math.abs(i)
-   dot(x+i+2,y+4,1,h,'#070618aa')
-   dot(x+i,y+3,1,h,['#4a0e29','#822439','#a33242','#731832','#420e24'][Math.floor((i+9)/4)])
-   dot(x+i,y+h,1,2,'#c69551')
-   if(Math.abs(i)===8)dot(x+i,y+4,1,h-3,'#b5864c')
-  }
-  for(let a=-7;a<=7;a++){
-   const w=Math.round(5-Math.abs(a)*.7)
-   for(let s of [-1,1])dot(x+s*w-1,y+21+a,2,1,'#f3c878')
-  }
-  for(let h=3;h<40;h+=3)dot(x-9,y+h,19,1,'#14071639')
-  for(const s of [-1,1]){
-   dot(x+s*12-1,y-2,3,5,'#86603b');dot(x+s*12-1,y-2,2,2,'#ffe395')
-   dot(x+s*8-1,y+44,2,4,'#886035')
-  }
-  dot(x,y+9,1,24,'#edc484');dot(x-1,y+20,3,3,'#ffefbf')
- }
- g.globalCompositeOperation='screen'
- for(const [x,y] of [[252,333],[349,333],[957,320],[1083,320],[1507,284],[1576,284],[227,795],[331,795],[1166,795],[1261,795],[1616,795],[1713,795],[585,340],[1355,340],[582,902],[948,902],[1456,902]]){
-  glow(x,y,53,66,'#ff6c216e');glow(x,y,17,21,'#ffd05fa6')
- }
- for(const [x,y] of [[175,277],[300,277],[417,277],[820,216],[910,239],[1136,239],[1019,176],[1212,214],[1435,256],[1541,233],[153,755],[403,755],[280,718],[1212,718],[1665,718]])glow(x,y,56,85,'#ff924b44')
- glow(769,657,87,56,'#299acb77')
- return square
-}
-function wellWater(g,t){
- g.save();g.globalCompositeOperation='screen'
- for(const s of [-1,1]){
-  const x=770+52*s
-  for(let i=0;i<3;i++){
-   const a=(t*.00071+i/3)%1
-   g.strokeStyle='rgba(139,236,255,'+.8*(1-a)+')';g.lineWidth=1
-   g.beginPath();g.ellipse(x,652,2+10*a,1+6*a,0,0,7);g.stroke()
-  }
-  for(let i=0;i<43;i++){
-   const a=(t*.0016+i/43)%1
-   g.fillStyle=i%4?'#55a9ce77':'#a3eeffdc'
-   g.fillRect(Math.round(770+s*(33+19*a)+Math.sin(i*31)),Math.round(611+41*a*a),2,2)
-  }
- }
- for(let i=0;i<38;i++){
-  const a=i*2.4
-  g.fillStyle='rgba(152,236,255,'+(.35+.33*Math.sin(t*.004+a))+')'
-  g.fillRect(771+Math.cos(a)*57,645+Math.sin(a)*39,2+i%4,1.3)
- }
- g.restore()
-}
 function regalia(g,name,x,y){
  g.save();g.translate(x,y)
  function line(c,w,...pts){
@@ -2326,4 +2233,25 @@ function regalia(g,name,x,y){
  }
  g.restore()
 }
-import {seal,gardens,interiorLight} from "./vespro.js?v=4";
+import {seal,interiorLight} from "./vespro.js?v=4";
+
+import {atlas,drawPath,clearPath} from "./atlante.js";
+function dusk(ctx,time,bloom){
+ ctx.save()
+ ctx.globalCompositeOperation="screen"
+ for(let j=0;j<52;j++){
+   const x=1470+(j*127)%1360, y=1520+j*79%280
+   if(x>2070&&x<2320)continue
+   ctx.globalAlpha=.22+.2*Math.sin(time*.002+j)
+   ctx.fillStyle="#82ffff"
+   ctx.fillRect(x+12*Math.sin(time*.001+j),y,6+j%19,2)
+ }
+ if(bloom){
+   ctx.fillStyle="#dafffa";ctx.shadowColor="#4ff";ctx.shadowBlur=9
+   for(let j=0;j<26;j++){
+     ctx.globalAlpha=.5+.46*Math.cos(j+time*.003)
+     ctx.fillRect(2210+j*20%510,1200-(time*.026+j*47)%180,4,4)
+   }
+ }
+ ctx.restore()
+}

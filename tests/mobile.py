@@ -38,11 +38,11 @@ with sync_playwright() as pw:
     if p.locator('#btn-audio').get_attribute('aria-pressed')=='true':
         tap('#btn-audio')
     assert p.evaluate('__M.music.isMuted()')
-    p.evaluate('Object.assign(__M.P,{x:665,y:553,dir:"right"})')
+    p.evaluate('Object.assign(__M.P,{x:1020,y:705,dir:"right"})')
     p.keyboard.down('ArrowRight')
-    p.wait_for_function('__M.P.x>700')
+    p.wait_for_function('__M.P.x>1060')
     p.keyboard.up('ArrowRight')
-    for x,y,room in [(1020,455,'accademia'),(300,455,'santuario'),(1540,455,'locanda'),(282,945,'forgia'),(1212,947,'archivio'),(1664,947,'serra')]:
+    for x,y,room in [(1434,663,'accademia'),(564,663,'santuario'),(2256,663,'locanda'),(729,1245,'forgia'),(1908,1245,'archivio'),(2478,1245,'serra')]:
         p.evaluate('([x,y])=>Object.assign(__M.P,{x,y})',[x,y])
         p.evaluate('()=>__M.interact()')
         assert p.evaluate('__M.interior()?.tipo')==room,room
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
         p.evaluate('()=>__M.interact()')
         assert p.evaluate('[__M.P.x,__M.P.y]')==[x,y]
     assert p.evaluate('__M.save().flags.fioreLuna')
-    p.evaluate('Object.assign(__M.P,{x:270,y:515})')
+    p.evaluate('Object.assign(__M.P,{x:564,y:706})')
     shot('roof')
     tap('#btn-salva')
     p.reload()
@@ -73,7 +73,7 @@ with sync_playwright() as pw:
     p.wait_for_function('!!window.__M')
     assert p.evaluate('__M.save().pers.occhi')=='verde spettrale'
     assert p.evaluate('__M.save().compagni.attivo')=='demone'
-    p.evaluate('Object.assign(__M.P,{x:1070,y:487})')
+    p.evaluate('Object.assign(__M.P,{x:1466,y:725})')
     p.evaluate('()=>{__M.interact()}')
     tap('.pk-btn-go')
     p.wait_for_function('typeof window.__S==="function"&&!!__S()',timeout=40000)
