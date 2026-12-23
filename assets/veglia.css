@@ -1,0 +1,19 @@
+.prologue :is(#hudm,#pad,#ab,#minimap,#act-hint,#toast){display:none!important}
+#veglia{position:fixed;inset:0;z-index:800;background:linear-gradient(#08061f77,transparent 28%,transparent 55%,#09051bc9);color:#fff4d9;font:clamp(14px,1.9vw,20px)/1.35 Georgia,serif}
+#veglia article{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);width:min(88%,960px);box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px 18px;border:1px solid #c29957;border-radius:12px;background:linear-gradient(115deg,#231927fc,#0a0c1dfc);box-shadow:0 6px 24px #08051acc,inset 0 0 0 4px #0f0b18,inset 0 0 0 5px #90683855}
+#veglia article div{flex:1}
+#veglia strong{color:#f5c376;font-family:Georgia,serif}
+#veglia p{margin:4px 0 0}
+#veglia img{width:clamp(52px,9vw,100px);height:24dvh;object-fit:contain}
+#veglia button{font:inherit;font-size:.88em;color:#ffe1a3;background:#171023ed;border:1px solid #967346;border-radius:7px;min-height:36px;padding:4px 12px;cursor:pointer}
+#veglia .skip{position:absolute;top:5%;right:5%}
+#veglia footer{display:grid;gap:5px}
+#veglia .next,#veglia [aria-pressed=true]{background:#f5ce89;color:#271627;font-weight:bold}
+#veglia button:disabled{opacity:.42}
+#veglia [data-spirit]{position:absolute;transform:translateX(-50%);min-width:76px}
+#veglia [data-spirit]:before{content:'';position:absolute;inset:-80px 0 0}
+@media(max-height:360px){#veglia article{padding:8px 12px;bottom:2%;width:95%}#veglia{font-size:13px}#veglia button{min-height:31px}}
+#veglia .oath-confirm{width:auto;min-width:0;margin:0}
+#veglia.review{z-index:2147483645;background:#080615d9}
+#veglia.review article{bottom:50%;transform:translate(-50%,50%)}
+#veglia footer{max-width:23vw}

@@ -28,8 +28,9 @@ with sync_playwright() as pw:
     p.locator('input[placeholder="Nome"]').fill("QA Matteo")
     p.get_by_role('button',name='verde spettrale').tap()
     p.get_by_role('button',name='CONFERMA').tap()
+    p.locator('#veglia .skip').tap()
     tap('[data-spirit=demone]')
-    p.wait_for_function('document.querySelectorAll(".spirits img").length===4 && [...document.querySelectorAll(".spirits img")].every(i=>i.naturalWidth)')
+    assert p.locator('#veglia [data-spirit]').count()==4
     shot('patto')
     tap('.oath-confirm')
     tap('[data-dk=alba]')

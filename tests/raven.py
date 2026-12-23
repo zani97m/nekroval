@@ -28,8 +28,16 @@ with sync_playwright() as pw:
     p.locator('input[placeholder="Nome"]').fill("QA Matteo")
     p.get_by_role('button',name='verde spettrale').tap()
     p.get_by_role('button',name='CONFERMA').tap()
+    for i in range(8):
+        if i in (0,5):shot("story"+str(i))
+        if i>=5:p.wait_for_function('document.querySelector("#veglia img").naturalWidth>0')
+        tap("#veglia .next")
+    assert p.locator("#veglia .next").is_disabled()
+    for key in ("drago","lupo","demone"):
+        tap("[data-spirit="+key+"]")
+        assert p.locator("[data-spirit="+key+"]").get_attribute("aria-pressed")=="true"
     tap('[data-spirit=corvo]')
-    p.wait_for_function('document.querySelectorAll(".spirits img").length===4 && [...document.querySelectorAll(".spirits img")].every(i=>i.naturalWidth)')
+    assert p.locator('#veglia [data-spirit]').count()==4
     shot('patto')
     tap('.oath-confirm')
     tap('[data-dk=alba]')
@@ -57,6 +65,9 @@ with sync_playwright() as pw:
     assert c['attivo']=='corvo' and c['stati']['corvo']['xp']==275 and c['stati']['lupo']['xp']==106
     shot('crown')
     tap('#btn-zaino')
+    p.locator('.z-tab').nth(2).tap()
+    tap('#replay-prologue')
+    tap('#veglia .skip')
     p.locator('.z-tab').last.tap()
     p.locator('.z-comp-card.active').filter(has_text='Corvo dell’Eclissi').wait_for()
     p.wait_for_function('[...document.querySelectorAll(".z-comp-img")].every(i=>i.naturalWidth)')

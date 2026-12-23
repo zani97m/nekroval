@@ -55,6 +55,7 @@ with sync_playwright() as pw:
     p.locator('#btn-start').tap()
     p.locator('input[placeholder="Nome"]').fill('Prova')
     p.get_by_role('button',name='CONFERMA').tap()
+    p.locator('#veglia .skip').tap()
     p.locator('[data-spirit=demone]').tap()
     p.locator('.oath-confirm').tap()
     p.locator('[data-dk=alba]').tap()
