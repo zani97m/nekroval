@@ -57,3 +57,11 @@ Commit f09d9fad7e1cdceafa79b473117a5d1cbb1c81b7 su base 532bd5d. L’autorizzazi
 - npm test superato, incluse 12 migrazioni con soglie XP e percorsi di andata e ritorno dei quattro compagni a 20 e 60 aggiornamenti al secondo con residenti fermi. Superati anche i test sui 157 punti, 18 transizioni, 100 itinerari, carte e duelli.
 - Chromium touch con Playwright e CHROMIUM impostato. tests/raven.py a 844×390 per scelta, decollo, atterraggio, salvataggio pregresso con 275 XP e cambio al Lupo. tests/mobile.py a 667×375 per sei stanze, audio, salvataggio e avvio duello con ritorno simulato. Superati tests/depth.py e tests/market.py a 844×390.
 - Fase 4 in corso. Le pose laterali vengono specchiate, mancano serie dedicate per ogni direzione, gesti ambientali e revisione dei personaggi umani. Da verificare Safari fisico, inversioni vicino alle strettoie e pattuglie mobili durante camminate lunghe. Il volo usa le collisioni a terra per evitare attraversamenti degli edifici.
+
+## 23 dicembre 2026 · Fase 4, il patto nella Radura
+Commit 45b5066e3dcb721ecdda35119287ecb779d0343e, base 56bda56.
+
+- Nuova partita dopo la personalizzazione. Il Novizio racconta la pagina strappata e il nome cancellato, spiega le condizioni degli effetti con Solvyr, Bagliore dell’Alba e Valanga. Si può saltare al patto. I quattro compagni sono mostrati in piazza dal renderer di gioco. Toccare uno spirito rivela un ricordo e mostra il movimento prima della conferma. Scelta del mazzo indipendente. Eroe portato da 66 a 74 unità, collisioni invariate.
+- Partite esistenti. Zaino > Diario & Mappa > Rileggi il prologo e le carte permette la lettura senza sostituire il compagno. La prima sfida conserva il tutorial. Corretto il riferimento a Brinalupo nella descrizione del mazzo Alba.
+- npm test superato. Chromium touch, tests/raven.py 667×375 con dialoghi, caricamento delle carte, quattro anteprime, scelta del Corvo, recupero salvataggio, rilettura e cambio al Lupo. Nel ciclo di sviluppo superati anche mobile.py, depth.py e market.py con apertura abbreviata. Corretti taglio del Demone e chiusura del Diario.
+- Restano da verificare su Safari fisico le aree sicure e la leggibilità. L’incontro è una scena interattiva a inquadratura guidata. I ricordi sono narrativi, senza modifiche alle statistiche. Restano aperti gli altri interventi di fase 4.
