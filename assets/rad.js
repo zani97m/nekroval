@@ -42,7 +42,7 @@ function paintDoor(ctx,door,player,time) {
   ctx.strokeStyle='#ffda87';ctx.lineWidth=3;ctx.shadowColor='#f49525';ctx.shadowBlur=8;
   ctx.beginPath();ctx.moveTo(-8,3);ctx.lineTo(0,-4);ctx.lineTo(8,3);ctx.stroke();
   if (close) {
-    ctx.shadowBlur=0;ctx.fillStyle='#160f20eb';ctx.font='bold 14px Georgia';ctx.textAlign='center';
+    ctx.translate(0,-153);ctx.scale(1.05,1.05);ctx.translate(0,105);ctx.shadowBlur=0;ctx.fillStyle='#160f20eb';ctx.font='bold 14px Georgia';ctx.textAlign='center';
     ctx.strokeStyle='#b18651';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(-58,-117,116,24,5);ctx.fill();ctx.stroke();
     ctx.fillStyle='#ffcb73';for(const side of [-50,50]){ctx.save();ctx.translate(side,-105);ctx.rotate(.785);ctx.fillRect(-2,-2,4,4);ctx.restore()}
     ctx.fillStyle='#ffe0a2';ctx.fillText(door.label,0,-99);
@@ -1156,7 +1156,10 @@ function doorCue(){
 document.addEventListener("visibilitychange",()=>{ if(document.hidden) doorSound.pause() })
 async function Ye(e, a) {
   clearPath()
+  Z=true
+  const delay=!M&&k?.id==="radura_alba"?openDoor(a):0
   doorCue()
+  if(delay)await Oe(delay)
   const i = e || k && k.id || "radura_alba", t = Y("fade");
   Z = true, t && (t.classList.add("on"), await Oe(180)), M || (ke = { zoneId: k.id, x: b.x, y: b.y, dir: b.dir }), M = lo(i, a),ii(), await aa(M.img), b.x = M.spawn.x, b.y = M.spawn.y, b.dir = "up", E.x = b.x - 42, E.y = b.y + 12, ge.x = b.x, ge.y = b.y, _e.setTheme("interno"), ce(), t && (await Oe(80), t.classList.remove("on")), Z = false, Me(M.nome);
 }
@@ -1800,21 +1803,23 @@ function ci(e) {
   }
   const g = ye(c.img);
   const visible=(x,y,pad=110)=>Math.abs(x-h)<=l+pad && Math.abs(y-u)<=o+pad
-  const ground=g;
+  const ground=g, town=!M&&k.id==="radura_alba"
+  const C=[]
   if (g && g.complete && g.naturalWidth) {
     if(!M){
       r.fillStyle="#040614b8";r.fillRect(h-l-1,u-o-1,2*l+2,2*o+2)
     }
-    r.drawImage(g,0,0,i,t);
+    if(town)relief(r,g,C,visible,e)
+    else r.drawImage(g,0,0,i,t);
     if(!M&&k.id!=="radura_alba")moonlight(r,c,h,u,l,o,e)
     if(k.id==="radura_alba"){
-      atmosphere(r,c,e);
+      if(M)atmosphere(r,c,e);
       if(!M){
         drawPath(r,k,b,e,ia)
         dusk(r,e,!!p?.flags?.fioreLuna)
       }
       else if(M)interiorLight(r,M.tipo,e,p?.flags?.fioreLuna);
-      if(!M)for(const d of thresholds)if(visible(d.x,d.y,160))paintDoor(r,d,b,e);
+
     }
     if (!M) {
       const d = r.createLinearGradient(0, 0, 22, 0);
@@ -1835,7 +1840,7 @@ function ci(e) {
     r.fillRect(n.x - S / 2, n.y - 30, S, 18), r.fillStyle = d ? "#ff9ea6" : "#f7dfa0", r.fillText((d ? "\u{1F512} " : "") + n.label, n.x, n.y - 17), r.restore();
   }
   if (!M) {
-    for (const n of k.fountains || []) {
+    for (const n of town?[]:k.fountains || []) {
       r.save();
       for (let d = 0; d < 3; d++) {
         const y = (e * 55e-5 + d * 0.333) % 1, S = n.rx * (0.28 + y * 0.64), f = n.ry * (0.28 + y * 0.64);
@@ -1881,7 +1886,6 @@ function ci(e) {
       r.save(), r.globalAlpha = 1 - y, r.fillStyle = d.col, r.beginPath(), r.arc(S, f, d.r * (0.7 + y * 0.8), 0, Math.PI * 2), r.fill(), r.restore();
     }
   }
-  const C = [];
   for (const n of M ? [] : k.lapidi || []) C.push({ x: n.x, y: n.y, draw: () => {
     const d = ye(n.img), y = p && p.sconfitti[n.challenger];
     if (r.save(), r.fillStyle = "rgba(0,0,0,0.48)", r.beginPath(), r.ellipse(n.x, n.y + 4, 28, 11, 0, 0, Math.PI * 2), r.fill(), d && d.complete && d.naturalWidth) {
@@ -1945,9 +1949,11 @@ function ci(e) {
     const y = n._moving ? Math.abs(Math.sin(e * 9e-3 + n.x * 0.05)) * -3.5 : Math.sin(e * 3e-3 + n.x * 0.04) * 1.2;
     if (d && d.complete && d.naturalWidth) {
       const size=alt?67:69,I=d.naturalWidth/d.naturalHeight*size;
+      if(town)cast(r,d,n.x,n.y,I,size,k.lamps,n._face===-1)
       r.save(), r.translate(n.x, n.y-size+(alt?1:6)+y), n._face === -1 && r.scale(-1, 1), r.drawImage(d, -I / 2, 0,I,size),r.restore();
     }
     const labelScale=!M&&alt?Math.max(1,1/me):1
+    if(town&&thresholds.some(d=>Math.hypot(d.x-b.x,d.y-b.y)<95&&Math.hypot(d.x-n.x,d.y-n.y)<160)){r.restore();return}
     if(!M&&alt&&Math.hypot(n.x-b.x,n.y-b.y)>420){r.restore();return}
     r.translate(n.x,n.y-72);r.scale(labelScale,labelScale)
     r.font="bold 11px Georgia, serif";r.textAlign="center"
@@ -1980,6 +1986,7 @@ function ci(e) {
       const v = S && S.c;
       if (v && v.width && v.height) {
         const unitScale=66/(S.oh||v.height),I=v.width*unitScale, z = b.moving ? -Math.abs(Math.sin(b.walk * Math.PI * 0.5)) * 3.5 : 0, w = b.moving && (b.dir === "down" || b.dir === "up") ? Math.sin(b.walk * Math.PI * 0.5) * 1.4 : 0;
+        if(town)cast(r,v,b.x,b.y+2,I,v.height*unitScale,k.lamps,f)
         r.translate(b.x+w,b.y+2+z);if(f)r.scale(-1,1)
         r.imageSmoothingEnabled=true;
         const top=-((S.padT||0)+(S.oh||v.height))*unitScale
@@ -2000,18 +2007,13 @@ function ci(e) {
     }
   }
   C.sort((n, d) => n.y - d.y);
-  function drawActor(a){
-    if(!M&&k.id==="radura_alba"&&(a.player||a.companion)){
-      // Preserve the silhouette behind the arch or the moon.
-      const behind=(a.y<1740&&a.y>1600&&Math.abs(a.x-615)<76)||
-        (a.y<910&&a.y>743&&Math.abs(a.x-1250)<74)
-      r.save()
-      if(behind)r.globalAlpha*=.74
-      a.draw();r.restore()
-    }else a.draw()
-  }
-  for (const n of C) if(n.x==null || visible(n.x,n.y,160))drawActor(n);
-  {
+  for(const n of C)if(n.x==null||visible(n.x,n.y,160))n.draw()
+  if(town){
+    atmosphere(r,c,e)
+    atmosphere3D(r,e,visible)
+    petals(r,e,visible)
+    for(const d of thresholds)if(visible(d.x,d.y,160))paintDoor(r,d,b,e)
+  }else{
     for(const subject of C.filter(o=>o.player||o.companion)){
       const covered=C.some(o=>{
         if(o.y<=subject.y||o.player||o.companion)return false
@@ -2021,7 +2023,7 @@ function ci(e) {
         }
         return o.y-subject.y<90&&Math.abs(o.x-subject.x)<39
       })
-      if(covered){r.save();r.globalAlpha=.79;drawActor(subject);r.restore()}
+      if(covered){r.save();r.globalAlpha=.79;subject.draw();r.restore()}
     }
   }
   for (const [n, d] of c.lamps || []) {
@@ -2043,7 +2045,7 @@ function ci(e) {
   if (Le) {
     const n = ua(), d = n && vo(n);
      if(d && (n.kind==="npc"||n.kind==="int_npc")){d.y-=12;if(!M&&p&&ca(p,k.id)?.target?.label===n.obj.nome)d.x+=24;}
-    if (d) {
+    if (d&&n.kind!=="door") {
       const y = Math.sin(e * 5e-3) * 2;
       r.save(), r.globalAlpha = 0.9, r.fillStyle = "#f6d68a", r.strokeStyle = "rgba(20,10,16,0.85)", r.lineWidth = 1.5, r.beginPath(), r.arc(d.x, d.y + y, 7.5, 0, Math.PI * 2), r.fill(), r.stroke(), r.fillStyle = "#2a0c10", r.font = "bold 11px Georgia, serif", r.textAlign = "center", r.fillText("!", d.x, d.y + y + 4), r.restore();
     }
@@ -2255,3 +2257,5 @@ function dusk(ctx,time,bloom){
  }
  ctx.restore()
 }
+
+import {relief,atmosphere3D,openDoor,cast,petals} from "./rilievo.js";
