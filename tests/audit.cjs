@@ -96,3 +96,40 @@ for(const start of [town.spawn,...places])for(const goal of places){
  assert.equal(nearby(town,prev)?.obj,goal)
 }
 console.log('100 atlas paths OK')
+
+// Companion replacement must be idempotent and preserve inactive ownership too.
+assert.equal(unlocks.scriba_cripta,'corvo')
+assert.deepEqual(Ma.map(c=>c.id),['drago','lupo','corvo','demone'])
+for(const xp of [0,99,100,249,250,493])for(const active of ['nonmorto','lupo']){
+ const prev=Ja()
+ prev.compagni={attivo:active,sbloccati:['nonmorto','lupo'],stati:{nonmorto:{xp},lupo:{xp:81}}}
+ const migrated=Xi(prev),c=migrated.compagni
+ assert.equal(c.attivo,active==='lupo'?'lupo':'corvo')
+ assert.deepEqual(c.sbloccati,['corvo','lupo'])
+ assert.equal(c.stati.lupo.xp,81);assert.equal(c.stati.corvo.xp,xp)
+ assert.equal(He(migrated,'corvo').stage,xp>=250?3:xp>=100?2:1)
+ assert.deepEqual(Xi(migrated).compagni,c)
+}
+const {place,follow}=Function('let module={};'+es.buildSync({entryPoints:['../assets/seguito.js'],bundle:true,format:'cjs',write:false}).outputFiles[0].text+';return module.exports')()
+for(const {id} of Ma)for(const hz of [20,60]){
+ const zone=Ce[0],free=(x,y)=>ia(zone,x,y)
+ const hero={x:1251,y:1269},pet={}
+ place(pet,hero,free)
+ const advance=()=>{
+   const before={...pet}
+   follow(pet,hero,id,1/hz,free)
+   assert(free(pet.x,pet.y),id+' clipped '+pet.x+','+pet.y)
+   assert(Math.hypot(before.x-pet.x,before.y-pet.y)<=341/hz,id+' jumped')
+ }
+ for(const [x,y] of [...walk,...walk.slice().reverse()]){
+   const u=hero.x,v=hero.y,n=Math.ceil(Math.hypot(x-u,y-v)*hz/205)
+   for(let j=1;j<=n;j++){
+     hero.x=u+(x-u)*j/n;hero.y=v+(y-v)*j/n;advance()
+   }
+   for(let j=0;j<hz*3;j++)advance()
+   const d=Math.hypot(hero.x-pet.x,hero.y-pet.y)
+   assert(d<78&&d>=34,id+' gap '+d+' at '+x+','+y)
+   assert.equal(pet.altitude,0)
+ }
+}
+console.log('Legacy companions and return journeys at 20/60 Hz OK')
