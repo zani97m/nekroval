@@ -15827,7 +15827,7 @@ class dh {
   tick(t) {
     this.u.time.value = t, this.u.flash.value *= 0.9, this.u.alpha.value += (this.alphaT - this.u.alpha.value) * 0.2;
     const i = this.u.alpha.value * (1 - this.u.dissolve.value);
-    this.shadow.scale.set(Math.min(1.45,Math.max(.85,this.w/1.35))*this.scale,.82*this.scale,1);this.shadow.position.y=.17-this.offset.y;this.glow.position.y=.175-this.offset.y;this.glow.scale.setScalar(this.scale);this.shadow.material.opacity=.96*i, this.glow.material.opacity = (this.eqAuraOn ? 0.42 : 0.18) * i, this.eqAuraOn && (this.eqAura.rotation.z = t * 1.4, this.eqAura.material.opacity = (0.58 + 0.24 * Math.sin(t * 4)) * i), this.root.position.copy(this.base).add(this.offset).add(this.stage), this.root.position.z += 0.3, this.mesh.quaternion.copy(Xe.quaternion), this.mesh.scale.y = this.scale * this.sy * (1+(this.spring||0)), this.mesh.scale.x = (this.mesh.scale.x < 0 ? -1 : 1) * this.scale * this.sx * (1-(this.spring||0)*.52), this.mesh.renderOrder = 10 + Math.round((this.root.position.z + 5) * 2);
+    this.shadow.scale.set(Math.min(1.45,Math.max(.85,this.w/1.35))*this.scale,.82*this.scale,1);this.shadow.position.y=.17-this.offset.y;this.glow.position.y=.175-this.offset.y;this.glow.scale.setScalar(this.scale);this.shadow.material.opacity=.96*i, this.glow.material.opacity = (this.eqAuraOn ? 0.42 : 0.18) * i, this.eqAuraOn && (this.eqAura.rotation.z = t * 1.4, this.eqAura.material.opacity = (0.58 + 0.24 * Math.sin(t * 4)) * i), this.root.position.copy(this.base).add(this.offset).add(this.stage), this.root.position.z += 0.3, this.mesh.quaternion.copy(Xe.quaternion), this.mesh.scale.y = this.scale * this.sy * (1+(this.spring||0)), this.mesh.scale.x = (this.mesh.scale.x < 0 ? -1 : 1) * this.scale * this.sx * (1-(this.spring||0)*.52), this.mesh.renderOrder = this.inFocus ? 80-Math.round(this.root.position.distanceTo(Xe.position)*2) : 10+Math.round((this.root.position.z+5)*2);
   }
   chest() {
     return this.root.position.clone().add(new P(0, this.h * 0.5 * this.scale, 0));
@@ -15983,7 +15983,7 @@ async function vh(n, t, e, i = "A", s = fd(n, e)) {
   for (const a of s.offer) mt(a.fig.chest(), "OFFERTA", "small"), await Zn(a);
   if (_.field[n][t] && (t = _.field[n].findIndex((a) => !a)), t < 0) return null;
   const r = Ln(n, t, e, i);
-  return r.offered = (s.offer || []).length, pa((n === "me" ? "Evocato: " : "Avv evoca: ") + e.nome.split(",")[0] + " (" + (i === "A" ? "Assalto" : "Guardia") + ")", n === "me" ? "good" : "warn"), await Nr(r), !_.over && (e.occhi || 0) >= 5 && (n === "me" ? Nc("Un'evocazione possente\u2026 vediamo se regge il mio gioco!", "info") : Nc("Ammira il vero cuore del mio mazzo: " + e.nome.split(",")[0] + "!", "boss")), await lo(r), _.over || await fo(r), r;
+  return r.offered = (s.offer || []).length, pa((n === "me" ? "Evocato: " : "Avv evoca: ") + e.nome.split(",")[0] + " (" + (i === "A" ? "Assalto" : "Guardia") + ")", n === "me" ? "good" : "warn"), await Nr(r), !_.over && (e.occhi || 0) >= 5 && (n === "me" ? Nc("Un'evocazione possente\u2026 vediamo se regge il mio gioco!", "info") : Nc("Ammira il vero cuore del mio mazzo: " + e.nome.split(",")[0] + "!", "boss")), await resolveSummon(r,true), r;
 }
 async function xh(n) {
   const t = _.trap[n].findIndex(Boolean);
@@ -15993,7 +15993,7 @@ async function xh(n) {
   const i = e.mesh;
   return await fn(0.5, (s) => {
     i.material.opacity = 1 - s, i.material.transparent = true, i.position.y = 0.012 + s * 0.5, i.rotation.x = -Math.PI / 2 + s * 0.8;
-  }), ae.remove(i), true;
+  }), ae.remove(i), Qn(n,e.card), true;
 }
 async function lo(n) {
   const first=(n.card.effetto||"").split(".")[0];
@@ -16030,11 +16030,30 @@ async function lo(n) {
     const e = Ye(n.side);
     if (_.an[e] -= +t[1], pt.fx_damage(n.fig.chest(), 16732192), mt(n.fig.chest(), "-" + t[1]), Bt(), Bn()) return;
   }
-  if (/^Se Evocato: [^.]*?distruggi 1 Arcano o Insidia avversaria/.test(n.card.effetto) && (await xh(Ye(n.side)) || mt(n.fig.chest(), "NESSUN BERSAGLIO", "small"), await Ve(0.25)), /Se Evocato: metti 1 mostro avversario in Guardia/.test(n.card.effetto)) {
-    const e = _.field[Ye(n.side)].filter((i) => i && i.pos === "A").sort((i, s) => he(s) - he(i))[0];
-    e && (e.pos = "D", e.frozen = true, await fn(0.3, (i) => {
-      e.fig.u.guard.value = i, e.cardMesh.rotation.z = (e.side === "opp" ? Math.PI : 0) + i * Math.PI / 2;
-    }), pt.flash(e.fig.chest(), 9429247, 2), mt(e.fig.chest(), "GUARDIA \xB7 CONGELATO", "small"), Ge(e, "\u2744 CONGELATO", "fz"));
+  const text=n.card.effetto||""
+  if(/^Se Evocato: [^.]*?distruggi 1 Arcano o Insidia avversaria/.test(text)){
+    if(await xh(Ye(n.side))){
+      if(text.includes("Se ci riesci, guadagna 300 Assalto"))n.atkMod=(n.atkMod||0)+300
+    }else mt(n.fig.chest(),"NESSUN BERSAGLIO","small")
+    await Ve(.25)
+  }
+  if(text.includes("Se Evocato: metti 1 mostro avversario in Guardia")){
+    const foe=_.field[Ye(n.side)].filter(u=>u?.pos==="A").sort((a,b)=>he(b)-he(a))[0]
+    if(foe){
+      foe.pos="D"
+      await fn(.3,q=>{
+        foe.fig.u.guard.value=q
+        foe.cardMesh.rotation.z=(foe.side==="opp"?Math.PI:0)+q*Math.PI/2
+      })
+      if(text.includes("resta Congelato")){
+        foe.frozen=true
+        Ge(foe,"CONGELATO","fz")
+      }
+      if(text.includes("distruggi 1 Reliquia")){
+        const relic=foe.relics?.find(item=>item.card.categoria==="RELIQUIA")
+        if(relic)Ed(foe,relic)
+      }
+    }
   }
   Bt();
 }
@@ -16151,7 +16170,8 @@ function ke(n, t, e) {
 function pd() {
   const n = _t("hand");
   n.innerHTML = "";
-  const t = _.hand.length, e = Math.min(window.innerWidth * 0.092, 86);
+  const t = _.hand.length, e = Math.min(innerWidth*.083,innerHeight*.224,85)
+  const stride=Math.min(e+3,(innerWidth*.60-e)/Math.max(1,t-1))
   _.hand.forEach((i, s) => {
     const r = document.createElement("div");
     r.className = "card";r.style.setProperty("--aura",ys(ve[i.tipo?.[0]]??0xffbd66));r.ariaLabel=i.nome;
@@ -16162,7 +16182,7 @@ function pd() {
       stats.className="duelStats";guard.textContent=i.def;stats.append(String(i.atk),guard);r.append(stats)
     }
     const o = s - (t - 1) / 2, l = _.sel && _.sel.kind === "hand" && _.sel.i === s;
-    if (r.style.left = o * e * (Mn ? 0.8 : 0.9) - e / 2 + (Mn ? 22 : 0) + "px", r.style.transform = l ? "translateY(-54%) scale(1.38)" : `rotate(${o * 4}deg) translateY(${Math.abs(o) * 3}px)`, r.style.zIndex = l ? 60 : 10 + s, l && r.classList.add("sel"), Mn && _.active === "me" && !_.busy) {
+    if (r.style.left = o * stride - e / 2 + "px", r.style.transform = l ? "translateY(-54%) scale(1.38)" : `rotate(0deg)`, r.style.zIndex = l ? 60 : 10 + s, l && r.classList.add("sel"), Mn && _.active === "me" && !_.busy) {
       const c = $i(i);
       c && (r.classList.add("off"), r.title = c);
     }
@@ -16338,7 +16358,12 @@ function G_() {
 }
 const fn = (n, t) => pt.job(n, t), ge = (n, t, e) => new P(n, t, e), md = () => Math.tan(as.degToRad(Xe.fov) / 2);
 function gd(n) {
-  for (const t of cr) t.alphaT = !n || n.has(t) ? 1 : 0;
+  for(const t of cr){
+    t.alphaT=!n||n.has(t)?1:0
+    t.inFocus=!!n&&n.has(t)
+    t.mat.depthTest=!t.inFocus
+    t.mesh.frustumCulled=!t.inFocus
+  }
 }
 function vd(n) {
   Kn = 1, _t("hud").classList.add("action"), _t("skip").classList.remove("hidden"), gd(n), _.focus = [...n], ke(null);
@@ -16370,7 +16395,7 @@ function H_(n, t, e) {
   const i = t.clone().sub(n).setY(0), s = i.length();
   i.normalize();
   const a = ge(i.z, 0, -i.x).clone().negate(), o = i.clone().negate(), l = as.degToRad(e === "Onda" ? 58 : 28), c = n.clone().add(t).multiplyScalar(0.5), h = md() * Xe.aspect, f = s * Math.cos(l) + 3.4, u = Math.max(4.8, f / (2 * h) * 1.04 + s * Math.sin(l) * 0.45), p = a.multiplyScalar(Math.cos(l)).add(o.multiplyScalar(Math.sin(l))).normalize();
-  hn.tpos.copy(c).addScaledVector(p, u), hn.tpos.y = 2.15, hn.tlook.copy(c).setY(1.2);hn.tpos.addScaledVector(p,.4);
+  hn.tpos.copy(c).addScaledVector(p, u), hn.tpos.y = 3.65, hn.tlook.copy(c).setY(1.05);hn.tpos.addScaledVector(p,1.35);
 }
 function yh(n) {
   Hc = Math.max(Hc, performance.now() + n * 1e3);
@@ -16464,7 +16489,7 @@ async function yd(n, t, e, i = []) {
   vd(c);
   const h = 0.8, f = a.clone().addScaledVector(l, -h), u = o.clone().addScaledVector(l, h);
   H_(f, u, e.shape);
-  const p = t.map((M) => M.fig), g = 1.6;
+  const p = t.map((M) => M.fig), g = 1.32;
   await fn(0.42, (M) => {
     const y = Vi(M);
     n.fig.stage.copy(l).multiplyScalar(-h * y), n.fig.scale = 1 + (g - 1) * y, p.forEach((I) => {
@@ -16531,7 +16556,15 @@ async function yd(n, t, e, i = []) {
   })
   n.fig.spring=0;n.fig.offset.set(0,0,0);n.fig.u.lunge.value=n.fig.lean
 }
-async function To(n, t) {
+async function To(n,t){
+  try{await executeAttack(n,t)}
+  finally{
+    if(_.focus?.length)await Eo()
+    _.busy=false
+    Bt()
+  }
+}
+async function executeAttack(n, t) {
   if (pa((n.side === "me" ? "Tu: " : "Avv: ") + n.card.nome.split(",")[0] + (t ? " attacca " + t.card.nome.split(",")[0] : " ATTACCO DIRETTO!"), t ? "warn" : "dmg"), !t || he(n) >= 1800) {
     const o = xs.clone().lerp(lr, 0.14);
     hn.tpos.copy(o), setTimeout(() => {
@@ -16545,6 +16578,7 @@ async function To(n, t) {
     n.attacked = true, await Eo(), _.busy = false, Bt(), Bn();
     return;
   }
+  Object.assign(e,ua(n));
   if (await yd(n, s, e), !t) {
     const o = n.fig.chest().add(ge(0, 0, i === "me" ? 2.5 : -2.5));
     _.an[i] -= e.atk, pt.fx_damage(o, 16721976), mt(o, "-" + e.atk);
@@ -16558,7 +16592,7 @@ async function To(n, t) {
       return;
     }
     c.bonus && mt(n.fig.chest(), "+" + c.bonus + " CICLO", "small good"), c.destroyDef && r.add(o), c.destroyAtt && r.add(n), c.dmgDefOwner && (_.an[o.side] -= c.dmgDefOwner, pt.fx_damage(o.fig.chest(), 16721976), mt(o.fig.chest(), "-" + c.dmgDefOwner)), c.dmgAttOwner && (_.an[n.side] -= c.dmgAttOwner, pt.fx_damage(n.fig.chest(), 16721976), mt(n.fig.chest(), "-" + c.dmgAttOwner)), c.shieldAbsorbDef && (o.shield = false, o.dawnShield=false, pt.flash(o.fig.chest(), 16769136, 2.6), Ge(o, "\u2726 SCUDO ASSORBE", "sh")), c.shieldAbsorbAtt && (n.shield = false, n.dawnShield=false, pt.flash(n.fig.chest(), 16769136, 2.6), Ge(n, "\u2726 SCUDO ASSORBE", "sh")), !c.dmgDefOwner && !c.dmgAttOwner && !c.destroyDef && !c.shieldAbsorbDef && mt(o.fig.chest(), "RESPINTO", "small"), c.destroyDef && e.formula && /guadagni 500 Anima/.test(e.formula.effetto) && (a += 500);
-  }), t2(n, s, r), a && (_.an[n.side] += a, pt.fx_heal(n.fig.chest()), mt(n.fig.chest(), "+" + a, "good")), n.extraAtk ? (n.extraAtk = false, n.attacked = false, mt(n.fig.chest(), "2\xB0 ATTACCO \xB7 FOLGORE", "small good")) : n.attacked = true, n.atkTemp = n.atkTemp || 0, n.formula && (n.formula.charges--, n.formula.charges <= 0)) {
+  }), await t2(n, s, r), a && (_.an[n.side] += a, pt.fx_heal(n.fig.chest()), mt(n.fig.chest(), "+" + a, "good")), n.extraAtk ? (n.extraAtk = false, n.attacked = false, mt(n.fig.chest(), "2\xB0 ATTACCO \xB7 FOLGORE", "small good")) : n.attacked = true, n.atkTemp = n.atkTemp || 0, n.formula && (n.formula.charges--, n.formula.charges <= 0)) {
     const o = n.formula;
     n.formula = null, _.occ[n.side][o.slot] = null, _.oss[n.side].push(o.card), bo(n.side, o.card.tipo[0]), pt.flash(o.mesh.position, 10186239, 1), ae.remove(o.mesh), ae.remove(o.link);
   }
@@ -16736,6 +16770,7 @@ async function bh(n, t, e = null) {
     return /guadagni anche 200 Anima/i.test(i) && _.oss[n].some(Be) && (_.an[n] += 200, pt.fx_heal(r), mt(r, "+200", "good")), s(t.nome + ": peschi 2 carte"), true;
   }
   if (/Scegli 1 tuo mostro LUCE/.test(i)) {
+    if(e&&(!_.field[n].includes(e)||!bn(e).includes("LUCE")))return false;
     const l = e || _.field[n].filter((c) => c && bn(c).includes("LUCE")).sort((c, h) => he(h) - he(c))[0];
     return l ? (await o(l.fig.chest()), l.protect = true, _.an[n] += 500, pt.fx_heal(l.fig.chest()), mt(l.fig.chest(), "+500", "good"), mt(l.fig.chest(), "INDISTRUTTIBILE \xB7 +500 ANIMA", "small good"), Bt(), await Ve(0.3), true) : (s("Serve un tuo mostro LUCE sul Terreno"), false);
   }
@@ -16744,7 +16779,7 @@ async function bh(n, t, e = null) {
     if (l < 0 || !h) return s(l < 0 ? "Nessuna Tana libera" : "Nessun mostro valido nel tuo Ossario"), false;
     await o(Ze(n, l)), _.oss[n].splice(h[1], 1);
     const f = Ln(n, l, h[0], "D");
-    return await Nr(f), true;
+    return await Nr(f), await resolveSummon(f), true;
   }
   if (t.slug === "altare_triplice_sacrificio" || /Offri 3 mostri che controlli/.test(i)) {
     if (_.altareUsed) return s("Puoi attivare 1 solo Altare del Triplice Sacrificio per turno"), false;
@@ -16759,7 +16794,7 @@ async function bh(n, t, e = null) {
     if (g < 0) return false;
     await pt.fx_ritual(Ze(n, g), ve[p.tipo[0]] || 16769680);
     const x = Ln(n, g, p, "A");
-    return x.offered = 3, await Nr(x), await lo(x), _.over || await fo(x), s(p.nome.split(",")[0] + " evocato tramite Altare del Triplice Sacrificio!"), true;
+    return x.offered = 3, await Nr(x), await resolveSummon(x), s(p.nome.split(",")[0] + " evocato tramite Altare del Triplice Sacrificio!"), true;
   }
   if (t.sottotipo === "RITUALE" || t.slug === "patto_sangue_rituale") {
     const l = rn(n), c = l.findIndex((S) => Be(S) && (S.categoria === "RITO" || (S.occhi || 0) >= 7));
@@ -16779,7 +16814,7 @@ async function bh(n, t, e = null) {
     if (m < 0) return false;
     await pt.fx_ritual(Ze(n, m), ve[h.tipo[0]] || 14262527);
     const d = Ln(n, m, h, "A");
-    return d.offered = g.length, await Nr(d), await lo(d), _.over || await fo(d), s(h.nome.split(",")[0] + " evocato tramite RITO!"), true;
+    return d.offered = g.length, await Nr(d), await resolveSummon(d), s(h.nome.split(",")[0] + " evocato tramite RITO!"), true;
   }
   if (t.sottotipo === "AMALGAMA" || t.slug === "amalgama_anime") {
     const l = rn(n), c = _.field[n].filter(Boolean), h = l.filter((m) => Be(m));
@@ -16800,7 +16835,7 @@ async function bh(n, t, e = null) {
     if (g < 0) return false;
     await pt.fx_fusion(p[0].pos, p[1].pos, Ze(n, g), ve[u.tipo[0]] || 11555071);
     const x = Ln(n, g, u, "A");
-    return await Nr(x), await lo(x), _.over || await fo(x), s(u.nome.split(",")[0] + " fuso tramite AMALGAMA!"), true;
+    return await Nr(x), await resolveSummon(x), s(u.nome.split(",")[0] + " fuso tramite AMALGAMA!"), true;
   }
   if (t.slug === "campana_vespro" || /Rintocco del Vespro/.test(i)) {
     const l = Ye(n);
@@ -16930,9 +16965,25 @@ async function K_(n, t) {
   const e = mn(n, /richiudi 1 Occhio aperto/);
   return e < 0 || !t || t.occhiAperti <= 0 ? false : (await gn(n, e, 6955184), t.occhiAperti = Math.max(0, t.occhiAperti - 1), mt(t.mesh.position.clone().setY(0.6), "SIGILLO DEL SONNO \xB7 -1 OCCHIO", "small"), pt.flash(t.mesh.position.clone().setY(0.3), 6955184, 2.2), Bt(), true);
 }
-async function fo(n) {
+async function resolveSummon(unit, normal=false){
+  if(_.over||!_.field[unit.side].includes(unit))return
+  const other=Ye(unit.side)
+  const seal=mn(other,/Sigilla quel mostro/i,unit)
+  if(seal>=0){
+    await gn(other,seal,10178047)
+    unit.locked=true
+    _.an[unit.side]-=300
+    Ge(unit,"SIGILLATO","lk")
+    mt(unit.fig.chest(),"-300")
+    Bt();Bn()
+    return
+  }
+  await lo(unit)
+  if(!_.over&&_.field[unit.side].includes(unit))await fo(unit,normal)
+}
+async function fo(n,normal) {
   const t = n.side, e = Ye(t), i = n.card.effetto || "", s = hr(t), r = rn(t);
-  if (/^Se Richiamat[oa]: (guarda|rivelate) le prime (\d) carte/.test(i)) {
+  if (normal && /^Se Richiamat[oa]: (guarda|rivelate) le prime (\d) carte/.test(i)) {
     const l = +/prime (\d)/.exec(i)[1], c = s.splice(0, l), h = c.findIndex((f) => Be(f) && f.tipo.includes("LUCE") || /Arcano/.test(i) && f.categoria === "ARCANO");
     if (pt.flash(n.fig.chest(), 16773280, 2.2), h >= 0) {
       const f = c.splice(h, 1)[0];
@@ -16962,8 +17013,16 @@ async function fo(n) {
   }
   const a = mn(e, /Se un mostro avversario viene Evocato/, n);
   a >= 0 && !_.over && _.field[t].includes(n) && (await gn(e, a), n.pos = "D", n.locked = true, n.fig.u.guard.value = 1, n.cardMesh.rotation.z = (t === "opp" ? Math.PI : 0) + Math.PI / 2, mt(n.fig.chest(), "GUARDIA \xB7 BLOCCATO", "small"));
-  const o = mn(e, /Sigilla quel mostro/i, n);
-  o >= 0 && !_.over && _.field[t].includes(n) && (await gn(e, o, 10178047), n.locked = true, _.an[t] -= 300, pt.fx_damage(n.fig.chest(), 10178047), mt(n.fig.chest(), "-300"), Ge(n, "\u{1F512} SIGILLATO", "lk"), Bt(), Bn()), Bt();
+  Bt();
+}
+function returnArcane(side){
+  const slot=_.trap[side].findIndex(x=>x?.card.categoria==="ARCANO")
+  if(slot<0)return false
+  const item=_.trap[side][slot]
+  _.trap[side][slot]=null
+  ae.remove(item.mesh)
+  rn(side).push(item.card)
+  return true
 }
 async function Q_(n, t) {
   const e = Ye(n.side);
@@ -16978,7 +17037,7 @@ async function Q_(n, t) {
     }
   }
   {
-    const s = mn(e, /Congela l'attaccante/, n);
+    const s = mn(e, /^Quando un mostro avversario dichiara un attacco: Congela l'attaccante/, n);
     if (s >= 0) return await gn(e, s, 4172031), n.frozen = true, n.keepFrozen = true, Ge(n, "\u2744 CONGELATO", "fz"), t && (t.shield = true, Ge(t, "\u2726 SCUDO", "sh")), true;
     const r = mn(e, /nega l'attacco e quel mostro perde 500/, n);
     if (r >= 0) return await gn(e, r, 16056154), n.atkTemp = (n.atkTemp || 0) - 500, pt.flash(n.fig.chest(), 16056154, 2.4), mt(n.fig.chest(), "-500 FOLGORE", "small"), true;
@@ -16993,11 +17052,11 @@ async function Q_(n, t) {
     const l = mn(e, /annulla l'attacco e il mostro attaccante perde/i, n);
     if (l >= 0) return await gn(e, l, 14260808), n.atkTemp = (n.atkTemp || 0) - 400, pt.flash(n.fig.chest(), 14260808, 2.2), mt(n.fig.chest(), "-400 AGGUATO", "small"), true;
     const c = t ? mn(e, /dona Scudo al tuo mostro/i, n) : -1;
-    if (c >= 0) return await gn(e, c, 9429247), t.shield = true, Ge(t, "\u2726 SCUDO", "sh"), await ma(e, () => true), true;
+    if (c >= 0) return await gn(e, c, 9429247), t.shield = true, Ge(t, "\u2726 SCUDO", "sh"), returnArcane(n.side), false;
     const h = mn(e, /Avvelena l'attaccante e infliggi 350/i, n);
     if (h >= 0) return await gn(e, h, 7923768), n.poison = Math.max(n.poison || 0, 3), _.an[n.side] -= 350, pt.fx_damage(n.fig.chest(), 7923768), mt(n.fig.chest(), "-350"), Ge(n, "\u2620 AVVELENATO", "p"), Bt(), Bn(), false;
     const f = (n.card.occhi || 0) >= 5 ? mn(e, /5 o più Occhi dichiara un attacco/i, n) : -1;
-    if (f >= 0) return await gn(e, f, 10178047), n.frozen = true, n.keepFrozen = true, Ge(n, "\u2744 SENTENZA", "fz"), true;
+    if (f >= 0) return await gn(e, f, 10178047), n.frozen = true, n.keepFrozen = true, Ge(n, "\u2744 SENTENZA", "fz"), _.an[n.side]-=500, mt(n.fig.chest(),"-500"), Bt(), Bn(), true;
   }
   let i = mn(e, /Quando uno o più mostri avversari attaccano: annulla/, n);
   if (i >= 0) return await gn(e, i), mt(n.fig.chest(), "ATTACCO ANNULLATO", "small"), await Zn(n), Bt(), true;
@@ -17011,7 +17070,7 @@ async function Q_(n, t) {
   }
   return false;
 }
-function t2(n, t, e, i) {
+async function t2(n, t, e, i) {
   const s = Ye(n.side);
   if (Hi(n, "mantello_eclissi")) {
     _.an[s] -= 300, pt.fx_damage(ge(0, 0.7, s === "me" ? 1.5 : -1.5), 10178047), mt(ge(0, 0.9, s === "me" ? 1.5 : -1.5), "-300 MANTELLO");
@@ -17024,7 +17083,7 @@ function t2(n, t, e, i) {
     }
     if (!e.has(n) && Hi(n, "scettro_folgore_astrale") && !n.usedExtraAtk && (n.extraAtk = true, n.usedExtraAtk = true), !e.has(n) && he(n) <= 2e3) {
       const r = mn(s, /Quando un tuo mostro viene distrutto in battaglia/i, n);
-      r >= 0 && (gn(s, r, 16734750), e.add(n), mt(n.fig.chest(), "CENERE VENDETTA", "small"));
+      r >= 0 && (await gn(s, r, 16734750), _.an[n.side]-=400, mt(n.fig.chest(),"-400"), e.add(n), mt(n.fig.chest(), "CENERE VENDETTA", "small"));
     }
     if (n.card.slug === "ignismor" && (_.an[s] -= 500, pt.fx_damage(ge(0, 0.7, s === "me" ? 1.5 : -1.5), 16734750), mt(ge(0, 0.9, s === "me" ? 1.5 : -1.5), "-500 PIRA")), n.card.slug === "gravemorn" && (n.atkMod += 200, mt(n.fig.chest(), "+200 TOMBA", "small good")), n.card.slug === "nostromo_annegato") {
       const r = _.oss[n.side].findIndex((a) => Be(a) && (a.tipo || []).includes("ACQUA") && (a.occhi || 0) <= 4);
@@ -17079,6 +17138,29 @@ function e2(n) {
   if (/guarda la prima carta del Mazzo; se è un mostro BESTIA/.test(i) && s("BESTIA")) {
     const a = hr(n);
     a[0] && Be(a[0]) && a[0].tipo.includes("BESTIA") && a[0].occhi <= 3 && (rn(n).push(a.shift()), mt(r, "+1 CARTA \xB7 GIUNGLA", "small good"));
+  }
+  const enemies=_.field[t].filter(Boolean)
+  switch(e.card.nome){
+    case "Mercato delle Reliquie":
+      if(_.field[n].some(u=>u?.card.categoria==="SPOGLIA"))_.an[n]+=300
+      break
+    case "Cattedrale di San Lacrimo":
+      if(_.oss[n].filter(Be).length>=3)bo(n,"BUIO")
+      break
+    case "Nebbia di Valbruma":
+      if(s("VENTO"))for(const u of enemies)u.atkTemp=(u.atkTemp||0)-200
+      break
+    case "Radura delle Forche":
+      if(s("BESTIA")&&enemies.length)enemies[0].poison=Math.max(3,enemies[0].poison||0)
+      break
+    case "Eclissi di Sangue":
+      if(s("BUIO")){_.an[t]-=300;Bn()}
+      break
+    case "Passo delle Fortezze":{
+      const target=_.field[n].flatMap(u=>u?.relics||[]).find(x=>x.card.categoria==="RELIQUIA"&&x.dur<Number(/Durabilità (\d+)/.exec(x.card.effetto)?.[1]))
+      if(target)target.dur++
+      break
+    }
   }
   Bt();
 }
@@ -17793,6 +17875,10 @@ function altar(c,w){
 function duelStyle(){
  const style=document.createElement('style')
  style.textContent=`
+ #hud #hand .card{width:min(8.3vw,22.4vh,85px)!important;bottom:calc(6px + var(--sab,0px))!important}
+ #hud #hand .card.off:not(.sel){filter:saturate(.88) brightness(.93)!important}
+ #hud.action #hand{opacity:1!important;transform:scale(.62);transform-origin:center bottom}
+ #hud.action #hand .card{pointer-events:none!important}
  #hand .card{border:1px solid #d5ac71;box-shadow:0 4px 9px #000,0 0 0 2px #1a1011,inset 0 0 0 1px #fff3;isolation:isolate;overflow:hidden}
  #hand .card.sel{border-color:#ffedc1;box-shadow:0 6px 12px #000,0 0 0 2px #d3974c,0 0 21px var(--aura)}
  #hand .card.sel::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 30%,#fffff569 44%,#ffdfa650 48%,transparent 62%);animation:glint .7s ease-out both;pointer-events:none}

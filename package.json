@@ -1,1 +1,1 @@
-{"private":true,"scripts":{"test":"cd tests && node audit.cjs && node qa.cjs && node effects.cjs && node statuses.cjs && node opening.cjs"},"devDependencies":{"esbuild":"0.21.5"}}
+{"private":true,"scripts":{"test":"cd tests && node audit.cjs && node qa.cjs && node effects.cjs && node statuses.cjs && node opening.cjs && node conditions.cjs"},"devDependencies":{"esbuild":"0.21.5"}}
