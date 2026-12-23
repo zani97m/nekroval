@@ -65,3 +65,8 @@ Commit 45b5066e3dcb721ecdda35119287ecb779d0343e, base 56bda56.
 - Partite esistenti. Zaino > Diario & Mappa > Rileggi il prologo e le carte permette la lettura senza sostituire il compagno. La prima sfida conserva il tutorial. Corretto il riferimento a Brinalupo nella descrizione del mazzo Alba.
 - npm test superato. Chromium touch, tests/raven.py 667×375 con dialoghi, caricamento delle carte, quattro anteprime, scelta del Corvo, recupero salvataggio, rilettura e cambio al Lupo. Nel ciclo di sviluppo superati anche mobile.py, depth.py e market.py con apertura abbreviata. Corretti taglio del Demone e chiusura del Diario.
 - Restano da verificare su Safari fisico le aree sicure e la leggibilità. L’incontro è una scena interattiva a inquadratura guidata. I ricordi sono narrativi, senza modifiche alle statistiche. Restano aperti gli altri interventi di fase 4.
+
+## 23 dicembre 2026 · Menu e filmato dell’eclissi
+Commit 330ac6284c7fdba3209b7c2a408573d5d641e413. Nuova illustrazione originale mappa/eclissi.webp e filmato muto di 8 secondi mappa/prologo.mp4 (H.264, 1200×500, 24 fps). Le due frasi sono sovrapposte dal gioco. Menu a sinistra e riepilogo del salvataggio.
+- Avvio automatico senza partita salvata salvo riduzione del movimento o risparmio dati rilevato. Salta e Guarda il prologo disponibili. Se il video non parte il menu resta accessibile.
+- npm test, tests/title.py, tests/mobile.py e tests/depth.py superati in Chromium touch. Controllati fotogrammi, fine naturale, ripetizione, salto, annullamento di nuova partita e ripresa del salvataggio. Schermate 844×390 e 667×375. Rimane il controllo su Safari fisico con risparmio energetico. Fase 4 ancora aperta.
