@@ -19,7 +19,10 @@ with sync_playwright() as pw:
       if(this.src.endsWith('/porta.mp3'))this.addEventListener('playing',()=>window.doors++,{once:true})
       return original.call(this)
     }""")
+    p.emulate_media(reduced_motion='reduce')
     p.goto(url)
+    p.locator('#btn-start').wait_for()
+    p.emulate_media(reduced_motion='no-preference')
     tap=lambda selector:p.locator(selector).tap()
     def shot(name):
         p.wait_for_timeout(450)

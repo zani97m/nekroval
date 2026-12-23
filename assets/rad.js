@@ -1517,6 +1517,7 @@ function fo() {
   return new Promise((e) => {
     const a = Y("screen"), i = Sa();
     a.className = "on";
+    let first=true;
     const t = () => {
       if (i && i.started) {
         const o = (fe[i.zone] || Ce[0]).nome, s = He(i, i.compagni.attivo), m = ei(i.collezione);
@@ -1544,9 +1545,6 @@ function fo() {
       } else a.innerHTML = `
           <div class="title-card">
             <img src="${se}mappa/logo.png" alt="NEKROVAHL" style="max-width:310px;width:78%;filter:drop-shadow(0 4px 16px rgba(0,0,0,.85))"/>
-            <div style="font-size:12.5px;color:#d6c5a7;line-height:1.45">
-              10 Zone Gotiche \xB7 180 Carte Illustrate \xB7 4 Compagni Mostruosi Evolutivi \xB7 Duelli 3D
-            </div>
             <div class="title-btns">
               <button type="button" class="bigbtn" id="btn-start">Inizia il Viaggio</button>
             </div>
@@ -1554,6 +1552,7 @@ function fo() {
         `, Y("btn-start").addEventListener("pointerdown", (o) => {
         o.preventDefault(), a.className = "", a.innerHTML = "", e({ mode: "new" });
       });
+    menu(a,first&&!i?.started);first=false
     }, l = () => {
       a.innerHTML = `
         <div class="title-card">
@@ -2233,3 +2232,5 @@ import {relief,atmosphere3D,openDoor,cast,petals} from "./rilievo.js";
 import {place,follow,drawFollower} from "./seguito.js";
 
 import {introduction} from "./veglia.js";
+
+import {menu} from "./eclissi.js";

@@ -52,6 +52,7 @@ with sync_playwright() as pw:
     p.emulate_media(reduced_motion='reduce')
     assert p.evaluate("async()=> (await import('./assets/rilievo.js')).openDoor('locanda')")==0
     p.emulate_media(reduced_motion='no-preference')
+    p.locator('.film button').tap()
     p.locator('#btn-start').tap()
     p.locator('input[placeholder="Nome"]').fill('Prova')
     p.get_by_role('button',name='CONFERMA').tap()
