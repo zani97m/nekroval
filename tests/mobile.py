@@ -13,6 +13,12 @@ with sync_playwright() as pw:
     p.set_default_timeout(15000)
     p.on('pageerror',lambda e: errors.append(str(e)))
     p.on('response',lambda r: errors.append(r.url[:100]) if r.status>=400 else None)
+    p.add_init_script("""window.doors=0
+    const original=HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play=function(){
+      if(this.src.endsWith('/porta.mp3'))this.addEventListener('playing',()=>window.doors++,{once:true})
+      return original.call(this)
+    }""")
     p.goto(url)
     tap=lambda selector:p.locator(selector).tap()
     def shot(name):
@@ -29,6 +35,9 @@ with sync_playwright() as pw:
     tap('[data-dk=alba]')
     p.wait_for_function('!!window.__M')
     shot('radura')
+    if p.locator('#btn-audio').get_attribute('aria-pressed')=='true':
+        tap('#btn-audio')
+    assert p.evaluate('__M.music.isMuted()')
     p.evaluate('Object.assign(__M.P,{x:665,y:553,dir:"right"})')
     p.keyboard.down('ArrowRight')
     p.wait_for_function('__M.P.x>700')
@@ -38,6 +47,12 @@ with sync_playwright() as pw:
         p.evaluate('()=>__M.interact()')
         assert p.evaluate('__M.interior()?.tipo')==room,room
         shot(room)
+        if room=='accademia':
+            assert p.evaluate('doors')==0
+            tap('#btn-audio')
+            assert not p.evaluate('__M.music.isMuted()')
+        if room=='santuario':
+            p.wait_for_function('doors>=1')
         if room in ('archivio','serra'):
             for attempt in range(2):
                 p.evaluate('Object.assign(__M.P,{x:640,y:329})')

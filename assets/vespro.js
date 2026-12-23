@@ -96,8 +96,8 @@ function planter(g,x,y){
 export function gardens(g,time,bloom){
   const t=reduced.matches?0:time/1000
   g.save()
-  for(const [x,y] of [[460,437],[796,433],[1285,435],[1631,420],[1078,914],[1806,913]]){
-    g.save();g.translate(x,y);g.scale(.61,.61);planter(g,0,0);g.restore()
+  for(const [x,y] of [[460,437],[836,441],[1220,441],[1631,420],[1078,914],[1806,913]]){
+    g.save();g.translate(x,y);g.scale(.45,.45);planter(g,0,0);g.restore()
   }
   // Onde successive nella vasca e una breve scia verso il vicolo sud.
   for(let j=0;j<3;j++){

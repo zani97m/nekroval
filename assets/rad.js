@@ -1110,12 +1110,23 @@ async function we(e, a, i, t = false, deferSave = false) {
 function Oe(e) {
   return new Promise((a) => setTimeout(a, e));
 }
+const doorSound = new Audio()
+doorSound.preload = "none"
+doorSound.src = "./assets/porta.mp3"
+function doorCue(){
+  if (_e.isMuted() || document.hidden) return
+  doorSound.currentTime = 0
+  doorSound.play().catch(()=>{}) // A blocked autoplay must never block travel.
+}
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) doorSound.pause() })
 async function Ye(e, a) {
+  doorCue()
   const i = e || k && k.id || "radura_alba", t = Y("fade");
   Z = true, t && (t.classList.add("on"), await Oe(180)), M || (ke = { zoneId: k.id, x: b.x, y: b.y, dir: b.dir }), M = lo(i, a),ii(), await aa(M.img), b.x = M.spawn.x, b.y = M.spawn.y, b.dir = "up", E.x = b.x - 42, E.y = b.y + 12, ge.x = b.x, ge.y = b.y, _e.setTheme("interno"), ce(), t && (await Oe(80), t.classList.remove("on")), Z = false, Me(M.nome);
 }
 async function Oa() {
   if (!M) return;
+  doorCue()
   const e = Y("fade");
   Z = true, e && (e.classList.add("on"), await Oe(180));
   const a = ke || { zoneId: M.zoneId, x: k.spawn.x, y: k.spawn.y, dir: "down" };
@@ -1624,6 +1635,9 @@ function ho() {
   const l = Y("btn-audio");
   if (l) {
     const s = () => {
+      l.setAttribute("aria-pressed",String(!_e.isMuted()))
+      l.setAttribute("aria-label","Audio")
+      if(_e.isMuted())doorSound.pause()
       l.textContent = _e.isMuted() ? "\u{1F507}" : "\u{1F50A}";
     };
     s(), _e.onChange(s), t(l, () => {
@@ -1677,7 +1691,9 @@ function Wa(e) {
   return ya[e] = s, s;
 }
 let ja = performance.now();
+let lastMiniMap = -Infinity
 function ci(e) {
+  if(!Le){ja=e;requestAnimationFrame(ci);return}
   const a = Math.min(0.05, (e - ja) / 1e3);
   if (ja = e, Le && !Z) {
     let n = 0, d = 0;
@@ -1744,6 +1760,7 @@ function ci(e) {
     }
   }
   const g = ye(c.img);
+  const visible=(x,y,pad=110)=>Math.abs(x-h)<=l+pad && Math.abs(y-u)<=o+pad
   let ground=g;
   if (g && g.complete && g.naturalWidth) {
     if(!M){
@@ -1753,9 +1770,9 @@ function ci(e) {
     if(!M)moonlight(r,c,h,u,l,o,e)
     if(k.id==="radura_alba"){
       atmosphere(r,c,e);
-      if(!M){cloister(r,e);gardens(r,e,p?.flags?.fioreLuna)}
+      if(!M){if(visible(1020,453,320))cloister(r,e);gardens(r,e,p?.flags?.fioreLuna)}
       else interiorLight(r,M.tipo,e,p?.flags?.fioreLuna);
-      if(!M)for(const d of thresholds)paintDoor(r,d,b,e);
+      if(!M)for(const d of thresholds)if(visible(d.x,d.y,160))paintDoor(r,d,b,e);
     }
     if (!M) {
       const d = r.createLinearGradient(0, 0, 22, 0);
@@ -1951,7 +1968,7 @@ function ci(e) {
       r.save();behindWell(r);a.draw();r.restore()
     }else a.draw()
   }
-  for (const n of C) drawActor(n);
+  for (const n of C) if(n.x==null || visible(n.x,n.y,160))drawActor(n);
   {
     for(const subject of C.filter(o=>o.player||o.companion)){
       const covered=C.some(o=>{
@@ -1966,6 +1983,7 @@ function ci(e) {
     }
   }
   for (const [n, d] of c.lamps || []) {
+    if(!visible(n,d))continue
     const y = 0.86 + 0.1 * Math.sin(e * 8e-3 + n) + 0.05 * Math.sin(e * 0.021 + d), S = r.createRadialGradient(n, d, 4, n, d, 78 * y);
     S.addColorStop(0, "rgba(255,195,95,0.28)"), S.addColorStop(1, "rgba(0,0,0,0)"), r.fillStyle = S, r.beginPath(), r.arc(n, d, 78 * y, 0, Math.PI * 2), r.fill();
   }
@@ -1989,7 +2007,11 @@ function ci(e) {
       r.save(), r.globalAlpha = 0.9, r.fillStyle = "#f6d68a", r.strokeStyle = "rgba(20,10,16,0.85)", r.lineWidth = 1.5, r.beginPath(), r.arc(d.x, d.y + y, 7.5, 0, Math.PI * 2), r.fill(), r.stroke(), r.fillStyle = "#2a0c10", r.font = "bold 11px Georgia, serif", r.textAlign = "center", r.fillText("!", d.x, d.y + y + 4), r.restore();
     }
   }
-  r.restore(), M || io(r, k, he, pe, e), Fe && (Fe.style.display = M ? "none" : ""), Le && Fe && !M && oo(Fe, k, b, p, p ? ca(p, k.id) : null, e), requestAnimationFrame(ci);
+  r.restore(), M || io(r, k, he, pe, e), Fe && (Fe.style.display = M ? "none" : ""), requestAnimationFrame(ci);
+  if(Fe && !M && e-lastMiniMap>=80){
+    lastMiniMap=e
+    oo(Fe,k,b,p,p?ca(p,k.id):null,e)
+  }
 }
 (async () => {
   ho();
@@ -2284,4 +2306,4 @@ function regalia(g,name,x,y){
  }
  g.restore()
 }
-import {seal,cloister,gardens,interiorLight} from "./vespro.js?v=3";
+import {seal,cloister,gardens,interiorLight} from "./vespro.js?v=4";

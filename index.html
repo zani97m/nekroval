@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
 <link rel="icon" type="image/png" href="./favicon.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
-  <script type="module" crossorigin src="./assets/rad.js?v=radura3"></script>
+  <script type="module" crossorigin src="./assets/rad.js?v=radura3b"></script>
   <link rel="modulepreload" crossorigin href="./assets/carte_extra-DoSOxt6U.js">
   <link rel="stylesheet" crossorigin href="./assets/mappa-BOQXQyxc.css">
 <style>#screen.covenant {background:linear-gradient(#09061070,#08040ede),url('./mappa/intro_cimitero_bg.png') center/cover}
@@ -32,7 +32,15 @@
 #hudm .hbtn:active{background:#66243e}
 #screen .spirits button{border-radius:48% 48% 6px 6px / 24% 24% 6px 6px;padding-top:12px}
 </style>
-#screen.covenant{overflow-y:auto;justify-content:flex-start}.oath{margin:auto}.oath h2{margin:0 0 6px}.oath p{margin-bottom:6px}.oath-confirm{margin-top:7px}@media(max-height:345px){.spirits img{height:20vh}}</style></head>
+#screen.covenant{overflow-y:auto;justify-content:flex-start}.oath{margin:auto}.oath h2{margin:0 0 6px}.oath p{margin-bottom:6px}.oath-confirm{margin-top:7px}@media(max-height:345px){.spirits img{height:20vh}}</style><style>
+#hudm #btn-salva,#hudm #btn-audio{font-size:0;display:grid;place-items:center;min-width:36px;min-height:36px}
+#btn-salva:before,#btn-audio:before{content:"";width:20px;height:20px;background:center/contain no-repeat}
+#btn-salva:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffe1a3' stroke-width='1.6'%3E%3Cpath d='M4 20V5Q4 3 6 3H20V21H6Q4 21 4 19T6 17H20M9 3V12L12 9L15 12V3'/%3E%3C/svg%3E")}
+#btn-audio:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffe1a3' stroke-width='1.7'%3E%3Cpath d='M2 9H6L12 4V20L6 15H2ZM15 8Q19 12 15 16M18 5Q25 12 18 19'/%3E%3C/svg%3E")}
+#btn-audio[aria-pressed=false]:before{opacity:.55}
+#hudm #btn-audio[aria-pressed=false]{background:linear-gradient(135deg,transparent 47%,#e68979 48% 52%,transparent 53%),#171324}
+body.playing #toast{top:auto;bottom:calc(10px + var(--sab,0px));max-width:45vw;text-align:center;white-space:normal}
+</style></head>
 <body>
 <canvas id="map"></canvas>
 <div id="hudm">
@@ -43,7 +51,7 @@
   <div id="hudm-r">
     <button id="btn-zaino" type="button" class="hbtn">Zaino</button>
     <button id="btn-mercato" type="button" class="hbtn">Mercato</button>
-    <button id="btn-salva" type="button" class="hbtn" title="Salva partita">💾</button>
+    <button id="btn-salva" type="button" class="hbtn" aria-label="Salva partita" title="Salva partita">💾</button>
     <button id="btn-audio" type="button" class="hbtn" title="Audio on/off" style="min-width:36px;min-height:36px;padding:0 8px">🔊</button>
     <div id="oboli"></div>
   </div>
