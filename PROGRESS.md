@@ -20,3 +20,9 @@ Commit 16f75a49e9306b51db018ceca4d52bdadbc55f84. Fermarsi qui. La fase 4 (person
 - Riprese dal ramo percorsi le idee di test a passi diversi, cache dei vicini e recupero posizione. Corrette strettoie al Porto e arrivo nel Bosco. Migrazione mapVer 4 che conserva le coordinate valide della v3. Non sostituire rad.js con il vecchio bundle v4.
 - npm test superato, 155 bersagli selezionabili e 18 transizioni con passi 4, 7 e 9 a PNG fermi, migrazione, mazzi, effetti ed esiti. Chromium touch 844×390, sei entrate e uscite, interazione doppia con carta e seme, occlusione tetto, ricaricamento, duello WebGL e vittoria simulata (150 + 25 + 55 = 230) superati. Il test posiziona il giocatore presso gli accessi.
 - Limiti e prossima prova. Verificare su iPhone reale il percorso a mano, la resa delle stanze e un duello fino al risultato naturale. Il rifacimento delle altre nove zone resta fuori da questa consegna. Per ripartire, recuperare main e ripetere i test sopra prima di ulteriori modifiche.
+
+## Revisione fasi 1–3 · 23 dicembre 2026
+Commit 55f1da1f15dd36bc3bc3e41574114bf3238572ca. Confermato stop prima della fase 4.
+- Radura, fioriere riposizionate, messaggi in basso e icone vettoriali. Sospeso il disegno della mappa prima di giocare, esclusi elementi fuori vista e intervallo minimo di 80 ms tra aggiornamenti della minimappa.
+- assets/porta.mp3 generato con Sound per entrata e uscita, volume regolato e arresto con silenziamento o pagina nascosta. Musica invariata.
+- npm test e tests/mobile.py superati in Chromium touch 844×390 e 667×375. Sul formato piccolo verificati anche silenzio e riproduzione tramite evento playing. Confronto visivo della piazza a 844×390. Nessun dato GPU o FPS su iPhone. game-dev assente nell’ambiente. Verificare volume e resa su dispositivo fisico, duello completo ancora da provare.
