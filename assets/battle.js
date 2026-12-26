@@ -1,3 +1,4 @@
+import {relic3D} from "./reliquia.js"
 function basic(c){
   return c && c.atk!=null && ['NORMALE','EFFETTO','MAGO','SPOGLIA'].includes(c.categoria) && c.occhi<=4;
 }
@@ -13629,7 +13630,7 @@ function e_({ scene: n, camera: t, COLS: e, ROW: i, padTex: s, CARD_W: r, CARD_H
     const B = c(new tt(new An(0.2, 0.4, 4), f));
     B.position.set(O, 2.1, -6.2), B.rotation.y = 0.78;
   }
-  cloister(c,h,o);
+  cloister(c,h,o);eclipseCourt(c,o);
   const qt = (O) => {
     Cc = O;
     const N = [], B = (X, ot, lt, Et, It) => {
@@ -15843,9 +15844,107 @@ class dh {
     cr.delete(this), ae.remove(this.root), this.mat.dispose(), this.mesh.geometry.dispose(), this.shadow.geometry.dispose(), this.shadow.material.dispose(), this.glow.geometry.dispose(), this.glow.material.dispose(), this.eqAura.geometry.dispose(), this.eqAura.material.dispose();
   }
 }
+// Keep the upper mesh as the material target for trap reveals and spell effects.
+const cardShells=new Map(),entering=new Map()
+function dealIntoScene(mesh){
+ const end=mesh.position.y
+ entering.set(mesh,{end,age:0})
+ mesh.position.y=end+.74
+}
+function animateDeal(dt){
+ for(const [mesh,state] of entering){
+  if(!mesh.parent){entering.delete(mesh);continue}
+  const u=Math.min(1,(state.age+=dt)/.34),tail=(1-u)**3
+  mesh.position.y=state.end+tail*.74
+  mesh.rotation.x=-Math.PI*.5+tail*.36
+  if(u===1)entering.delete(mesh)
+ }
+}
+function embossedFace(g,w,h,depth){
+ if(!depth?.image?.width)return g.front
+ g.reliefs??=new WeakMap()
+ if(g.reliefs.has(depth))return g.reliefs.get(depth)
+ const c=document.createElement('canvas');c.width=48;c.height=42
+ const ctx=c.getContext('2d');ctx.drawImage(depth.image,0,0,48,42)
+ const data=ctx.getImageData(0,0,48,42).data
+ const surface=new Qt(w-.019,h-.019,40,52)
+ const {position,uv}=surface.attributes
+ for(let j=0;j<position.count;j++){
+  const u=(uv.getX(j)-.07)/.86,v=(1-uv.getY(j)-.14)/.43
+  if(u<=0||u>=1||v<=0||v>=1)continue
+  const p=4*(Math.floor(u*48)+48*Math.floor(v*42))
+  const taper=Math.min(1,10*Math.min(u,1-u,v,1-v))
+  position.setZ(j,.058*taper*data[p]/255)
+ }
+ surface.computeVertexNormals()
+ g.reliefs.set(depth,surface)
+ return surface
+}
+function physicalCard(w,h,mat,depth){
+ const key=w+'x'+h
+ if(!cardShells.has(key)){
+  const body=new We(w,h,.058),front=new Qt(w-.019,h-.019),back=new Qt(w-.015,h-.015)
+  const frame=[]
+  for(const sign of [-1,1]){
+   frame.push(new We(.016,h,.013).translate(sign*(w-.016)/2,0,.033))
+   frame.push(new We(w,.016,.013).translate(0,sign*(h-.016)/2,.033))
+   for(const v of [-1,1])frame.push(new We(.043,.043,.018).rotateZ(.785).translate(sign*(w*.5-.041),v*(h*.5-.041),.037))
+  }
+  cardShells.set(key,{body,front,back,border:Ws(frame),
+   brass:new en({color:0xe9b467,metalness:.52,roughness:.36,emissive:0x52310f}),
+   edge:new en({color:0x986237,metalness:.37,roughness:.6}),
+   reverse:new Gt({map:xn.c_retro})})
+ }
+ const g=cardShells.get(key),mesh=new tt(embossedFace(g,w,h,depth),mat),core=new tt(g.body,g.edge),rim=new tt(g.border,g.brass),rear=new tt(g.back,g.reverse)
+ core.position.z=rim.position.z=-.03;rear.rotation.y=Math.PI;rear.position.z=-.06
+ mesh.add(core,rim,rear)
+ return mesh
+}
+function eclipseCourt(add,updates){
+ const glow=new Gt({color:0xffbd70}),glass=new Gt({color:0x75edff}),masonry=gi({color:0x514761,roughness:.85}),bronze=gi({color:0xc4914a,metalness:.46,roughness:.41})
+ const pieces=new Map()
+ function block(mat,x,y,z,w,h,d,angle=0){
+  if(!pieces.has(mat))pieces.set(mat,[])
+  pieces.get(mat).push(new le().makeRotationZ(angle).scale(new P(w,h,d)).setPosition(x,y,z))
+ }
+ for(const s of [-1,1]){
+  for(let i=0;i<5;i++){
+   const x=s*(4+i*1.16),z=-6.93-i*.43,h=3.95+1.25*Math.sin(i*2.7)+i*.6
+   block(masonry,x,h/2,z,1.08,h,.94)
+   for(let j=0;j<3;j++)block(bronze,x,h-j*.37,z,1.25,.079,1.13)
+   for(let j=0;j<3;j++)block(j===1?glass:glow,x+.28*(j-1),h-1.6,z+.487,.113,1.18,.047)
+   const tip=add(new tt(new An(.92,2.4,6),masonry));tip.position.set(x,h+1.2,z)
+  }
+  for(const z of [-4.6,-1.7,1.2]){
+   const x=5.84*s
+   block(masonry,x,.86,z,.55,1.72,.55)
+   for(const y of [.12,.4,1.61,1.79])block(bronze,x,y,z,.71,.12,.71)
+   const jewel=add(new tt(new Un(.32,5,3),z<0?glow:glass))
+   jewel.position.set(x,2.28,z);jewel.scale.set(.73,1.9,.73)
+   updates.push(time=>{jewel.rotation.y=time*1.4;jewel.position.y=2.28+.09*Math.sin(time*2.2+z)})
+  }
+  for(let i=0;i<8;i++){
+   const a=i/8*1.04
+   block(masonry,s*(2.49-1.94*(1-Math.cos(a))),2.1+2.35*Math.sin(a),-6.57,.36,.38,.53,s*a)
+  }
+ }
+ for(const [mat,list] of pieces){
+  const row=add(new Gi(new We(1,1,1),mat,list.length))
+  list.forEach((m,i)=>row.setMatrixAt(i,m))
+ }
+ const wheel=add(new Ei())
+ wheel.position.set(0,2.61,-5.64)
+ const teeth=new Gi(new We(1,1,1),glow,36)
+ for(let i=0;i<36;i++){
+  const a=i*Math.PI/18
+  teeth.setMatrixAt(i,new le().makeRotationZ(-a).scale(new P(.069,i%3?.14:.29,.07)).setPosition(1.17*Math.sin(a),1.17*Math.cos(a),0))
+ }
+ wheel.add(teeth);updates.push(t=>wheel.rotation.z=t*.18)
+}
+
 function oi(n, t, e = false, i = false, s = false) {
-  const r = s ? 0.68 : Zs, a = s ? 0.95 : Js, o = new tt(new Qt(r, a), new en({ map: e ? xn.c_retro : ta(n), roughness:.42, metalness:.1, emissive:16777215, emissiveIntensity:.3, emissiveMap: e ? xn.c_retro : ta(n) }));
-  return o.rotation.x = -Math.PI / 2, i && (o.rotation.z = Math.PI / 2), o.position.copy(t), o.position.y = 0.012, ae.add(o), o;
+  const r = s ? 0.68 : Zs, a = s ? 0.95 : Js, o = physicalCard(r,a,new en({ map: e ? xn.c_retro : ta(n), roughness:.42, metalness:.1, emissive:16777215, emissiveIntensity:.3, emissiveMap: e ? xn.c_retro : ta(n) }),e?null:xn["d_"+(ha[n.nome]||ps[n.nome])]);
+  return o.rotation.x = -Math.PI / 2, i && (o.rotation.z = Math.PI / 2), o.position.copy(t), o.position.y = s?.15:.102, ae.add(o),dealIntoScene(o),o;
 }
 const T_ = { FUOCO: ["BESTIA"], BESTIA: ["TERRA"], TERRA: ["ELETTRO"], ELETTRO: ["ACQUA"], ACQUA: ["FUOCO"], VENTO: ["TERRA"], LUCE: ["BUIO"], BUIO: ["LUCE"] }, A_ = { 4: 2900, 5: 3200, 6: 3900 };
 let _;
@@ -15990,9 +16089,9 @@ async function xh(n) {
   if (t < 0) return false;
   const e = _.trap[n][t];
   _.trap[n][t] = null, pt.flash(e.mesh.position.clone().setY(0.3), 4172031, 2.2), pt.shockwave(e.mesh.position, 4172031, 2.5, 0.6), mt(e.mesh.position.clone().setY(0.4), "INSIDIA DISTRUTTA", "small good");
-  const i = e.mesh;
+  const i = e.mesh;entering.delete(i);
   return await fn(0.5, (s) => {
-    i.material.opacity = 1 - s, i.material.transparent = true, i.position.y = 0.012 + s * 0.5, i.rotation.x = -Math.PI / 2 + s * 0.8;
+    i.material.opacity = 1 - s, i.material.transparent = true, i.position.y = .15 + s * 0.5, i.rotation.x = -Math.PI / 2 + s * 0.8;
   }), ae.remove(i), Qn(n,e.card), true;
 }
 async function lo(n) {
@@ -16182,9 +16281,15 @@ function pd() {
       stats.className="duelStats";guard.textContent=i.def;stats.append(String(i.atk),guard);r.append(stats)
     }
     const o = s - (t - 1) / 2, l = _.sel && _.sel.kind === "hand" && _.sel.i === s;
-    if (r.style.left = o * stride - e / 2 + "px", r.style.transform = l ? "translateY(-54%) scale(1.38)" : `rotate(0deg)`, r.style.zIndex = l ? 60 : 10 + s, l && r.classList.add("sel"), Mn && _.active === "me" && !_.busy) {
+    if (r.style.left = o * stride - e / 2 + "px", r.style.transform = l ? "perspective(460px) translateY(-54%) scale(1.38) rotateY(-9deg)" : `perspective(460px) rotateX(10deg) rotateY(${o*1.5}deg)`, r.style.zIndex = l ? 60 : 10 + s, l && r.classList.add("sel"), Mn && _.active === "me" && !_.busy) {
       const c = $i(i);
       c && (r.classList.add("off"), r.title = c);
+    }
+    r.style.transformStyle="preserve-3d"
+    for(let depth=1;depth<=3;depth++){
+      const side=document.createElement("i")
+      side.style.cssText="position:absolute;inset:0;border-radius:inherit;border:1px solid "+(depth===2?"#674832":"#c89e54")+";pointer-events:none;transform:translateZ(-"+depth+"px)"
+      r.append(side)
     }
     r.addEventListener("pointerdown", (c) => {
       c.stopPropagation(), Bc(s);
@@ -16636,7 +16741,7 @@ function Bn() {
     } catch {
     }
     return n.innerHTML = (t ? "VITTORIA" : "SONNO") + (t && _.leader ? `<small>Hai trascritto ${_.leader.split(",")[0]}</small>` : "") + "<small>Tocca per tornare alla mappa</small>", n.classList.remove("hidden"), n.onpointerdown = () => {
-      location.href = "index.html?ritorno=1";
+      location.href = "./?ritorno=1";
     }, Bt(), true;
   }
   return n.innerHTML = (_.an.opp <= 0 ? "VITTORIA" : "SCONFITTA") + "<small>Tocca per ricominciare</small>", n.classList.remove("hidden"), n.onpointerdown = () => ph(), Bt(), true;
@@ -17716,7 +17821,7 @@ function Dd() {
   const n = h2.getDelta();
   c2(n);
   const t = Math.min(n, 0.05) * Ud;
-  xi += t, pt.update(t * (performance.now() < Hc ? 0.04 : Kn)), Si > 0 && (Si = Math.max(0, Si - t * 1.2)), _ && _.focus && _.focus.length ? Ic += t * Kn : Ic = 0;
+  animateDeal(t);xi += t, pt.update(t * (performance.now() < Hc ? 0.04 : Kn)), Si > 0 && (Si = Math.max(0, Si - t * 1.2)), _ && _.focus && _.focus.length ? Ic += t * Kn : Ic = 0;
   const e = 1 - Math.exp(-(_ && _.focus && _.focus.length ? 6 : 5) * t * Kn);
   hn.pos.lerp(hn.tpos, e), hn.look.lerp(hn.tlook, e), Xe.position.copy(hn.pos), pt.shake > 0.01 && (Xe.position.x += (Math.random() - 0.5) * pt.shake * 0.3, Xe.position.y += (Math.random() - 0.5) * pt.shake * 0.3), Xe.lookAt(hn.look);
   for (const i of cr) i.tick(xi);
@@ -17892,7 +17997,7 @@ function duelStyle(){
  dialog.relicView{padding:0;background:#100c15;color:#ffe1a3;border:1px solid #deb577;border-radius:9px;box-shadow:0 0 36px #000;max-height:96dvh}
  .relicView::backdrop{background:#05040bed}
  .relicView img{display:block;width:auto;height:min(81dvh,118vw);margin:auto}
- .relicFace{position:relative}
+ .relicFace{position:relative;display:flex;align-items:center;gap:12px;padding:12px 20px}.relicFace img{height:min(73dvh,53vw)}.relicFace .relicRules{position:relative;inset:auto;width:min(34vw,310px);max-height:68dvh;box-sizing:border-box;padding:12px;gap:12px}.relicRules:after{content:"Trascina per girare la carta";color:#cfb480;font:italic 13px Georgia}
  .relicRules{position:absolute;inset:59% 5% 4%;display:flex;flex-direction:column;gap:3px;padding:2% 3%;background:linear-gradient(130deg,#27181e,#0b0810 75%);box-shadow:inset 0 0 0 1px #b08459,0 0 5px #140b0b;color:#fcefd7;text-align:left}
  .relicRules strong,.relicRules b{font:600 clamp(10px,2.4dvh,15px) Marcellus,serif;color:#ffda99;text-align:center}
  .relicRules section{min-height:0;flex:1;overflow:auto;touch-action:pan-y;font:clamp(13px,3.3dvh,17px)/1.16 Cardo,serif}
@@ -17906,7 +18011,7 @@ function duelStyle(){
 function inspect(panel,src,name,stats,description,meta){
  const link=document.createElement('button'),pic=new Image()
  link.className='inspect';link.type='button';link.ariaLabel='Ingrandisci '+name
- pic.alt='';pic.src=src;link.append(pic,'Zoom');panel.prepend(link)
+ pic.alt='';pic.src=src;link.append(pic,'3D');panel.prepend(link)
  link.onpointerdown=e=>e.stopPropagation()
  link.onclick=()=>{
   const dialog=document.createElement('dialog'),exit=document.createElement('button')
@@ -17925,7 +18030,7 @@ function inspect(panel,src,name,stats,description,meta){
   dialog.onpointerdown=e=>e.stopPropagation()
   dialog.onclick=e=>{if(e.target===exit||e.target===dialog||e.target.tagName==='IMG')dialog.close()}
   dialog.onclose=()=>dialog.remove()
-  dialog.showModal()
+  dialog.showModal();relic3D(frame,frame.querySelector("img"))
  }
 }
 // Three groups of shared meshes: stained glass, buttresses, carved bronze.

@@ -47,7 +47,7 @@ export function introduction(name,spirits,choose){
    el.textContent=['Drago','Lupo','Corvo','Demone'][i]
    el.onclick=()=>{selected=spirit;show()}
    find('.summons').append(el)
-   return {el,spirit,x:[1040,1170,1630,1760][i],y:736,face:i<2?1:-1,walk:0,idle:2,altitude:0}
+   return {el,spirit,x:[561,676,924,1039][i],y:486-(i-1.5)*24,face:i<2?1:-1,walk:0,idle:2,altitude:0}
  })
  next.onclick=()=>{
    if(replay&&index===pages.length-1){root.remove();return}
@@ -57,15 +57,15 @@ export function introduction(name,spirits,choose){
  prev.onclick=()=>{index--;show()}
  skip.onclick=()=>{if(replay){root.remove();return}index=pages.length;show()}
  show()
- return (queue,h,u,zoom,w,height,time,draw)=>{
+ return (queue,h,u,zoom,w,height,time,draw,project)=>{
    for(const a of actors){
      const active=a.spirit===selected&&index===pages.length
      const phase=time*.003+a.x
      a.moving=active;a.walk=time*.007;a.idle=active?0:3
      a.altitude=active&&['corvo','drago'].includes(a.spirit.id)?19+4*Math.sin(phase):0
      const x=a.x+(active?18*Math.sin(phase):0)
-     a.el.style.left=(a.x-h)*zoom+w/2+'px'
-     a.el.style.top=(a.y-u)*zoom+height/2+6+'px'
+     const [sx,sy]=project(a.x,a.y);a.el.style.left=sx+'px'
+     a.el.style.top=(sy+4)+'px'
      queue.push({x,y:a.y,draw:()=>draw({...a,x},a.spirit)})
    }
  }

@@ -1,3 +1,4 @@
+import {drawPet} from "../piazza/familiari.mjs"
 // Foot positions stay in map coordinates. Height affects only drawing.
 const profiles={
  corvo:{gap:59,speed:340,accel:940,beat:4.7},
@@ -86,6 +87,7 @@ export function follow(p,hero,id,dt,free){
  p.altitude+=Math.max(-55*dt,Math.min(lift-p.altitude,90*dt))
 }
 export function drawFollower(ctx,p,n,time,image,demonWalk){
+ if(drawPet(ctx,p,n,time))return
  const t=time*.001,stage=n.stage,kind=n.id,base=image(n.img)
  const cycle=t*profiles[kind].beat
  const raven=kind==='corvo',flight=raven&&p.altitude>3

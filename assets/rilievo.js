@@ -100,7 +100,7 @@ function spill(ctx,x,y,w,d,color){
  g.addColorStop(0,color);g.addColorStop(1,'#ffb34e00')
  ctx.fillStyle=g;ctx.fillRect(-1,-.4,2,1.4);ctx.restore()
 }
-export function relief(ctx,img,queue,visible,time){
+export function relief(ctx,img,queue,visible,time,cameraX,depth){
  const {base,planes}=split(img)
  ctx.drawImage(base,0,0,2880,1920)
  ctx.save();ctx.scale(scale,scale)
@@ -113,6 +113,13 @@ export function relief(ctx,img,queue,visible,time){
    }else if(name==='lamp'||name==='stone')shadow(ctx,x+w*.75,feet,w*.8,7)
    queue.push({y:feet*scale,scenery:true,draw(){
      ctx.save();ctx.scale(scale,scale)
+     // Project the vertical relief about its ground contact line.
+     if(depth<1){
+       const tall=portals[name]||name==='acero'||name==='cipressi'
+       const rise=tall?1.115:name==='lamp'||name==='stone'?1/depth:1
+       const lean=tall?Math.max(-.043,Math.min(.043,(cameraX/scale-x-w*.5)*.00016)):0
+       ctx.translate(0,feet);ctx.transform(1,0,lean,rise,0,0);ctx.translate(0,-feet)
+     }
      ctx.drawImage(tile,x,y)
      if(portals[name])door(ctx,img,name,time)
      ctx.restore()

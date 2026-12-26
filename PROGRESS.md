@@ -70,3 +70,7 @@ Commit 45b5066e3dcb721ecdda35119287ecb779d0343e, base 56bda56.
 Commit 330ac6284c7fdba3209b7c2a408573d5d641e413. Nuova illustrazione originale mappa/eclissi.webp e filmato muto di 8 secondi mappa/prologo.mp4 (H.264, 1200×500, 24 fps). Le due frasi sono sovrapposte dal gioco. Menu a sinistra e riepilogo del salvataggio.
 - Avvio automatico senza partita salvata salvo riduzione del movimento o risparmio dati rilevato. Salta e Guarda il prologo disponibili. Se il video non parte il menu resta accessibile.
 - npm test, tests/title.py, tests/mobile.py e tests/depth.py superati in Chromium touch. Controllati fotogrammi, fine naturale, ripetizione, salto, annullamento di nuova partita e ripresa del salvataggio. Schermate 844×390 e 667×375. Rimane il controllo su Safari fisico con risparmio energetico. Fase 4 ancora aperta.
+
+
+## Visione del Vespro · versione 5
+Importazione da Sites fad3d41. Piazza e interni 3D, quattro compagni articolati con fallback, terreno in rilievo su aree solide, avvio duello nella pagina principale. Controlli geometrici eseguiti. Da verificare visivamente e su Safari, inclusa una partita completa.
