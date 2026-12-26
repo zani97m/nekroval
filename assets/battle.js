@@ -1,3 +1,18 @@
+const tactics = new Map([
+ ["Corazzon",["Bastione • In Guardia dà +300 Guardia agli alleati adiacenti. Non cumulabile.",0xe8a451]],
+ ["Myrmorax",["Agguato • In Assalto ottiene +300 Assalto accanto a un alleato in Guardia.",0x5cdda4]],
+ ["Brinalupo",["Branco • In Assalto ottiene +250 Assalto accanto a un alleato in Assalto.",0x75cbff]]
+])
+function formation(unit,row){
+ if (!row || row[unit.idx]!==unit) return 0
+ const left=row[unit.idx-1],right=row[unit.idx+1]
+ const bastion=u=>u?.pos==="D"&&!u.locked&&u.card.nome==="Corazzon"
+ if(unit.pos==="D")return bastion(left)||bastion(right)?300:0
+ if(unit.locked)return 0
+ if(unit.card.nome==="Myrmorax"&&(left?.pos==="D"||right?.pos==="D"))return 300
+ if(unit.card.nome==="Brinalupo"&&(left?.pos==="A"||right?.pos==="A"))return 250
+ return 0
+}
 function basic(c){
   return c && c.atk!=null && ['NORMALE','EFFETTO','MAGO','SPOGLIA'].includes(c.categoria) && c.occhi<=4;
 }
@@ -15434,11 +15449,15 @@ if (!ad) for (const n of ["btn-fx", "fxmenu"]) {
   t && t.remove();
 }
 const oa = _t("gl"), or = (()=>{
- const context=oa.getContext('webgl2',{antialias:true,powerPreference:'high-performance'})||oa.getContext('webgl2',{antialias:false,powerPreference:'default',failIfMajorPerformanceCaveat:false});
+ let context
+ for(const antialias of [true,false]){
+   try{context=oa.getContext('webgl2',{antialias,powerPreference:'default'})}catch{}
+   if(context)break
+ }
  if(!context){window.startupIssue('WebGL 2 non disponibile. Riapri il gioco in Safari o Chrome con accelerazione grafica attiva.');throw Error('WebGL2 unavailable')}
  return new s1({canvas:oa,context,antialias:context.getContextAttributes()?.antialias});
 })();
-or.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+or.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia("(pointer:coarse)").matches?1.5:2));
 or.outputColorSpace = Ie;
 const ae = new r1();
 ae.background = new Lt(395277);
@@ -15622,6 +15641,7 @@ async function x_() {
   for (const a of e.carte || []) _e[a.nome] = Object.assign(_e[a.nome] || {}, a);
   for (const a of zd) _e[a.nome] = Object.assign(_e[a.nome] || {}, a), ps[a.nome] = a.slug;
   if(!Object.keys(e.carte||{}).length)throw Error('Database carte non disponibile');
+  for(const [name,[rule]] of tactics)if(_e[name])_e[name].effetto=rule+" "+(_e[name].effetto||"");
   let cfg=null;
   try{cfg=JSON.parse(localStorage.getItem('nekrovahl_duel_cfg'))}catch{}
   const now=new Map(),later=new Map();
@@ -15843,9 +15863,18 @@ class dh {
     cr.delete(this), ae.remove(this.root), this.mat.dispose(), this.mesh.geometry.dispose(), this.shadow.geometry.dispose(), this.shadow.material.dispose(), this.glow.geometry.dispose(), this.glow.material.dispose(), this.eqAura.geometry.dispose(), this.eqAura.material.dispose();
   }
 }
+const cardBases=new Map()
+function cardBase(w,h,color){
+ const key=w+"/"+color
+ if(!cardBases.has(key))cardBases.set(key,[new We(w+.024,h+.024,.052),gi({color,roughness:.36,metalness:.58,emissive:color,emissiveIntensity:.16})])
+ const base=new tt(...cardBases.get(key))
+ base.position.z=-.028
+ return base
+}
 function oi(n, t, e = false, i = false, s = false) {
   const r = s ? 0.68 : Zs, a = s ? 0.95 : Js, o = new tt(new Qt(r, a), new en({ map: e ? xn.c_retro : ta(n), roughness:.42, metalness:.1, emissive:16777215, emissiveIntensity:.3, emissiveMap: e ? xn.c_retro : ta(n) }));
-  return o.rotation.x = -Math.PI / 2, i && (o.rotation.z = Math.PI / 2), o.position.copy(t), o.position.y = 0.012, ae.add(o), o;
+  o.add(cardBase(r,a,e?0x997344:tactics.get(n?.nome)?.[1]??0x997344))
+  return o.rotation.x = -Math.PI / 2, i && (o.rotation.z = Math.PI / 2), o.position.copy(t), o.position.y = .058, ae.add(o), o;
 }
 const T_ = { FUOCO: ["BESTIA"], BESTIA: ["TERRA"], TERRA: ["ELETTRO"], ELETTRO: ["ACQUA"], ACQUA: ["FUOCO"], VENTO: ["TERRA"], LUCE: ["BUIO"], BUIO: ["LUCE"] }, A_ = { 4: 2900, 5: 3200, 6: 3900 };
 let _;
@@ -15992,7 +16021,7 @@ async function xh(n) {
   _.trap[n][t] = null, pt.flash(e.mesh.position.clone().setY(0.3), 4172031, 2.2), pt.shockwave(e.mesh.position, 4172031, 2.5, 0.6), mt(e.mesh.position.clone().setY(0.4), "INSIDIA DISTRUTTA", "small good");
   const i = e.mesh;
   return await fn(0.5, (s) => {
-    i.material.opacity = 1 - s, i.material.transparent = true, i.position.y = 0.012 + s * 0.5, i.rotation.x = -Math.PI / 2 + s * 0.8;
+    i.material.opacity = 1 - s, i.material.transparent = true, i.position.y = .058 + s * 0.5, i.rotation.x = -Math.PI / 2 + s * 0.8;
   }), ae.remove(i), Qn(n,e.card), true;
 }
 async function lo(n) {
@@ -16317,6 +16346,8 @@ function _h() {
 const Qa = /* @__PURE__ */ new Map();
 function B_(n) {
   const t = [];
+  const bonus=formation(n,_.field[n.side])
+  if(bonus)t.push(["sh",(n.pos==="D"?"BASTIONE":n.card.nome==="Brinalupo"?"BRANCO":"AGGUATO")+" +"+bonus]);
   return n.frozen && t.push(["fz", "\u2744 CONGELATO"]), n.poison && t.push(["p", "\u2620 AVVELENATO" + (n.poison > 1 ? " " + n.poison : "")]), n.locked && t.push(["lk", "\u{1F512} SIGILLATO"]), n.shield && t.push(["sh", "\u2726 SCUDO"]), n.burn && t.push(["bn", "\u{1F525} BRUCIATO"]), t;
 }
 const wo = /* @__PURE__ */ new Map();
@@ -16346,13 +16377,13 @@ function G_() {
     let i = Qa.get(e);
     i || (i = document.createElement("div"), i.className = "badge", _t("floaters").appendChild(i), Qa.set(e, i));
     const s = e.fig.base.clone();
-    s.z += t==="me"?.53:.84;
+    s.z += t==="me"?.16:.84;
     const [r, a] = Go(s), o = he(e), l = Li(e), c = o > e.card.atk ? " buff" : o < e.card.atk ? " debuff" : "", h = l > e.card.def ? " buff" : l < e.card.def ? " debuff" : "";
     let f = `<span class="${e.pos === "A" ? "on" : ""} a${c}">\u2694 ${o}</span><span class="${e.pos === "D" ? "on" : ""} g${h}">\u{1F6E1} ${l}</span>${e.formula ? '<span class="f">\u25C8</span>' : ""}`;
     const u = (e.relics || []).filter((x) => x.card.categoria === "EQUIPAGGIAMENTO");
     u.length && (f += u.map((x) => `<span class="eq">\u2726 ${x.card.nome.split(" ").slice(0, 2).join(" ")}</span>`).join(""));
     const p = B_(e), g = p.length ? `<div class="sts">${p.map(([x, m]) => `<span class="st ${x}">${m}</span>`).join("")}</div>` : "";
-    f += g, i._h !== f && (i.innerHTML = f, i._h = f), i.classList.toggle("hasst", p.length > 0), i.style.transformOrigin="top center",i.style.transform = `translate(${r}px,${a}px) translate(-50%,0) scale(${Math.min(1,window.innerHeight/(t==="opp"?475:395),window.innerWidth/680)})`, i.style.opacity = e.fig.u.dissolve.value > 0.5 ? 0 : 1, i.style.setProperty("--c", ys(ve[e.card.tipo[0]]));
+    f += g, i._h !== f && (i.innerHTML = f, i._h = f), i.classList.toggle("hasst", p.length > 0), i.style.transformOrigin="top center",i.style.transform = `translate(${r}px,${a}px) translate(-50%,0) scale(${Math.min(1,window.innerHeight/(t==="opp"?475:395),window.innerWidth/905)})`, i.style.opacity = e.fig.u.dissolve.value > 0.5 ? 0 : 1, i.style.setProperty("--c", ys(ve[e.card.tipo[0]]));
   }
   for (const [t, e] of Qa) n.has(t) || (e.remove(), Qa.delete(t));
 }
@@ -16688,13 +16719,13 @@ function Y_(n) {
   return t >= 3 ? 400 : t === 2 ? 200 : 0;
 }
 function $_(n) {
-  let t = Mh(n) + Y_(n);
+  let t = Mh(n) + Y_(n) + (n.pos==="A"?formation(n,_?.field?.[n.side]):0);
   if(n.poison&&_.field[Ye(n.side)].some(u=>u&&!u.locked&&u.card.nome==="Strega dei Rovi"))t-=300;
   for (const e of n.relics || []) t += bd(e, n, "a");
   return /Se ha 2 o più Impronte diverse: \+300 Assalto/.test(n.card.effetto || "") && new Set((n.relics || []).map((e) => e.card.tipo[0])).size >= 2 && (t += 300), t;
 }
 function j_(n) {
-  let t = Mh(n);
+  let t = Mh(n) + (n.pos==="D"?formation(n,_?.field?.[n.side]):0);
   if(bn(n).includes("LUCE")&&_.field[n.side].some(u=>u&&!u.locked&&u.card.nome==="Cavaliere della Lanterna"))t+=200;
   for (const e of n.relics || []) t += bd(e, n, "d");
   return _ && _.field && bn(n).includes("BUIO") && _.field[n.side].some((e) => e && e !== n && e.pos === "D" && e.card.slug === "ostrakhel") && (t += 300), t;
@@ -17670,7 +17701,16 @@ async function Ld() {
       _.oppHand.splice(_.oppHand.indexOf(i), 1);
       const r = n >= i.atk + 200 && i.def > i.atk ? "D" : "A";
       _t("think").classList.add("hidden");
-      const a = await vh("opp", t, i, r, s);
+      const row=_.field.opp
+      let slot=t, best=0
+      for(let j=0;j<row.length;j++){
+        if(row[j])continue
+        const trial=row.slice()
+        trial[j]={idx:j,pos:r,card:i}
+        const value=trial.reduce((sum,u)=>sum+(u?formation(u,trial):0),0)
+        if(value>best){best=value;slot=j}
+      }
+      const a = await vh("opp", slot, i, r, s);
       _.busy = true, a && (a.posChanged = true), _t("think").classList.remove("hidden");
     }
     if (_.over) return;
@@ -17875,6 +17915,8 @@ function altar(c,w){
 function duelStyle(){
  const style=document.createElement('style')
  style.textContent=`
+ #hud .badge .sts{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#100c15ed;color:#ffdca4;padding:2px;border-radius:4px}
+ #hud .badge{max-width:8vw;box-sizing:border-box;justify-content:center}
  #hud #hand .card{width:min(8.3vw,22.4vh,85px)!important;bottom:calc(6px + var(--sab,0px))!important}
  #hud #hand .card.off:not(.sel){filter:saturate(.88) brightness(.93)!important}
  #hud.action #hand{opacity:1!important;transform:scale(.62);transform-origin:center bottom}
