@@ -27,5 +27,22 @@ setTimeout(failed,20000);
   })
   document.head.append(css)
 } else {
-  import('./rad.js?v=arena3')
+  import('./rad.js?v=6')
 }
+
+let checking=false
+async function updates(){
+ if(checking || document.hidden || document.getElementById('update-game')) return
+ checking=true
+ try{
+  const result=await fetch('./versione.txt',{cache:'no-store'})
+  if(!result.ok || !(Number(await result.text())>6))return
+  const btn=document.createElement('button')
+  btn.id='update-game';btn.textContent='Aggiorna Nekrovahl'
+  btn.style.cssText='position:fixed;left:50%;top:12%;transform:translateX(-50%);z-index:99999;background:#211427;color:#ffdf91;padding:12px;border:1px solid #bc9951'
+  btn.onclick=()=>{if(confirm("Hai salvato la partita? L’aggiornamento riaprirà il menu."))location.replace('./?v='+Date.now())}
+  document.body.append(btn)
+ }catch{}finally{checking=false}
+}
+addEventListener('pageshow',updates)
+document.addEventListener('visibilitychange',updates)

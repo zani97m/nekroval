@@ -1,7 +1,8 @@
 {
   "name": "Nekrovahl",
   "short_name": "Nekrovahl",
-  "start_url": "./",
+  "id": "./",
+  "start_url": "./?v=6",
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",

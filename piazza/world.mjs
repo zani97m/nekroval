@@ -64,7 +64,7 @@ for(let a of [-1,1]){box(x+a*1.24,2.04,face+.35,.28,.52,.28,lit);lamp(x+a*1.24,2
 }
 function tree(x,z,h){wall(x,z,.85,.85);shade(x,z,3.8,3.8);cyl(x,h*.24,z,.19,.28,h*.48,wood);for(let i=0;i<4;i++){let r=h*(.26-.044*i);let cone=cyl(x,h*(.42+.145*i),z,0,r,h*.42,[0x102e38,0x114044,0x165555,0x226361][i],8);cone.rotation.y=rand()*3}}
 function pole(x,z){wall(x,z,.42,.42);cyl(x,1.18,z,.065,.12,2.36,iron);cyl(x,.25,z,.17,.31,.52,rock());cyl(x,2.39,z,.27,.2,.6,lit,6);cyl(x,2.79,z,.02,.4,.32,iron,6);for(let a of [-1,1])box(x+a*.17,2.4,z+.14,.04,.64,.04,iron);lamp(x,2.4,z,lit,4.4)}
-box(0,-.23,0,65,.4,65,0x182737)
+box(0,-.23,0,136,.4,108,0x182737)
 for(let i=-28;i<=28;i++)for(let k=-24;k<=24;k++){
 let x=i*.99+(k%2)*.49,z=k*.71,r=Math.hypot(x,z)
 let road=r<7.3||Math.abs(x)<2.5||Math.abs(z-2)<2.3
@@ -72,8 +72,8 @@ box(x,-.068+rand()*.025,z,.968,.16,.685,road?[0x45536a,0x526279,0x536076,0x47586
 for(let r of [3.1,6.65])for(let i=0;i<64;i++){let a=i*pi/32;box(Math.sin(a)*r,.045,Math.cos(a)*r,r*.094,.045,.23,i%4?0x87919b:gold,0,a)}
 house(0,-11,9,6,6,'Accademia',true);house(-11,1.25,6.2,5.4,4.5,'Forgia');house(11,-10.7,6.2,5.4,4.5,'Locanda')
 for(let side of [-1,1]){
-for(let z of [-17,-12,-8,-4,0,4,8,12,16])for(let i=0;i<3;i++)tree(side*(24+i*2+rand()),z+rand()*2,4+rand()*6)
-for(let i=0;i<16;i++)tree(side*(i*1.55),-15-rand()*3,6+rand()*6)
+for(let z of [-17,-12,-8,-4,0,4,8,12,16])for(let i=0;i<3;i++)tree(side*(24+i*2+rand()),z+rand()*2+(z===0?5:0),4+rand()*6)
+for(let i=0;i<16;i++)tree(side*(i*1.55+3),-15-rand()*3,6+rand()*6)
 for(let z of [11,13,15])tree(side*(9+rand()*3),z,4+rand()*3)
 for(let z of [-4,4])pole(5.2*side,z)
 pole(side*2.7,9)
@@ -287,8 +287,8 @@ for(let j=0;j<22;j++){
  gem(1.09*Math.cos(a),2.75+1.09*Math.sin(a),.21,.09+.13*Math.sin(j*pi/21),.22,gold).rotation.z=a
 }
 for(let side of [-1,1]){
- for(let j=0;j<21;j++)tree(side*(j*1.29),17.8+rand()*2.2,5+rand()*5)
- for(let j=0;j<15;j++)tree(side*(j*1.76),22+rand()*2.6,6+rand()*5)
+ for(let j=0;j<21;j++)tree(side*(j*1.29+3),17.8+rand()*2.2,5+rand()*5)
+ for(let j=0;j<15;j++)tree(side*(j*1.76+3),22+rand()*2.6,6+rand()*5)
 }
 for(let j=0;j<12;j++){
  const a=j*pi/6
@@ -298,6 +298,39 @@ for(let j=0;j<4;j++){
  box(-16.5,.22+j*.38,4.4,1.09-j*.1,.38,.42,rock())
 }
 gem(-16.5,1.77,4.4,.29,.45,0xa37bff);lamp(-16.5,1.77,4.4,0xa37bff,2.4)
+// Outer ring, with walkable lanes to the four courts.
+for(let side of [-1,1]){
+ for(let j=-13;j<=13;j++){
+  const z=j*2
+  box(side*35,.012,z,5,.075,1.96,j%2?0x374458:0x414f65)
+  if(j%3===0){tree(side*40,z,4+rand()*3);tree(side*43,z+1,5+rand()*4)}
+ }
+ for(let j=-20;j<=20;j++){
+  box(j*2,.013,side*24,1.95,.08,4,j%2?0x384759:0x465266)
+  tree(j*2,side*(28+rand()),3+rand()*4)
+ }
+ for(let j=0;j<20;j++){
+  box(side*(23+j*.92),.04,2,.9,.09,3.8,0x535f77)
+  box(0,.04,side*(8+j*.9),3.7,.09,.88,0x4d5a70)
+ }
+ for(let z of [-20,-11,9,19]){pole(side*32,z);pole(side*38,z)}
+ for(let x of [-29,-18,-9,9,18,29])pole(x,side*21.6)
+ for(let z of [-11,12])for(let x of [30,39])tree(side*x,z,4+rand()*2)
+}
+for(const [x,z,c] of [[-35,1,0xba98ff],[35,1,cyan],[0,-24,lit],[0,26,0xcd84fa]]){
+ for(let i=0;i<3;i++)cyl(x,.13+i*.23,z,1.45-i*.29,1.5-i*.29,.25,stone[i],10)
+ wall(x,z,2.4,2.4);gem(x,1.66,z,.56,1,c);lamp(x,1.8,z,c,4)
+ for(let s of [-1,1]){
+  const h=x<0?4.7:3
+  tower(x+s*3,z,0,.62,h);wall(x+s*3,z,1.35,1.35)
+  gem(x+s*3,h+.25,z,.17,.45,c)
+ }
+}
+for(const x of [-35,35])for(let z of [-17,16]){
+ for(let j=-1;j<=1;j++)box(x+j*1.15,.16,z,1.08,.32,2.7,stone[1])
+ for(let s of [-1,1]){cyl(x+s*1.43,1.82,z,.22,.31,3.12,stone[2]);wall(x+s*1.43,z,.6,.6)}
+ box(x,3.45,z,3.77,.4,.7,stone[1]);gem(x,3.91,z,.23,.55,gold)
+}
 export const town=merge(scene);scene.clear();scene.add(town)
 export const crystal=gem(0,2.52,0,.51,.88,cyan);crystal.material=new T.MeshStandardMaterial({color:0x55ffed,flatShading:true,emissive:0x0d807e,roughness:.27})
 

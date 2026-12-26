@@ -1,10 +1,10 @@
 import * as T from './three.mjs'
-import {chamber,scene,town,walls,lights,shades,crystal} from './world.mjs'
+import {chamber,scene,town,walls,lights,shades,crystal} from './world.mjs?v=6'
 import {software} from './soft.mjs'
 
-export const pt=(x,z)=>({x:800+x*32,y:352+z*32})
-export const blocks=walls.map(([x,z,w,d])=>[800+32*(x-w),352+32*(z-d),800+32*(x+w),352+32*(z+d)])
-blocks.push([0,0,1600,126],[0,0,55,800],[1545,0,1600,800],[0,739,1600,800])
+export const pt=(x,z)=>({x:1440+x*32,y:960+z*32})
+export const blocks=walls.map(([x,z,w,d])=>[1440+32*(x-w),960+32*(z-d),1440+32*(x+w),960+32*(z+d)])
+blocks.push([0,0,2880,70],[0,0,65,1920],[2815,0,2880,1920],[0,1850,2880,1920])
 const view=document.createElement('canvas'),overlay=document.getElementById('map')
 view.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none"
 view.hidden=true
@@ -32,7 +32,7 @@ let soft=gl?null:software(view,town),focus=new T.Vector3(0,1,0),offset=new T.Vec
 
 const vector=new T.Vector3()
 export function project(x,y,lift=.1){
- vector.set((x-800)/32,lift,(y-352)/32).project(cam)
+ vector.set((x-(inside?800:1440))/32,lift,(y-(inside?352:960))/32).project(cam)
  return [(1+vector.x)*innerWidth/2,(1-vector.y)*innerHeight/2]
 }
 let last=''
@@ -72,7 +72,7 @@ function citizens(list,t,player){
   sprite.visible=ground.visible=true
   const bob=n._moving?.082*Math.abs(Math.sin(t*5)):.012*Math.sin(2.4*t+n.x)
   sprite.scale.set(size*aspect,size+(n._moving?0:bob),1)
-  sprite.position.set((n.x-800)/32,.115+(n._moving?bob:0),(n.y-352)/32)
+  sprite.position.set((n.x-(inside?800:1440))/32,.115+(n._moving?bob:0),(n.y-(inside?352:960))/32)
   ground.position.set(sprite.position.x,.12,sprite.position.z)
   visible.push(sprite)
  }
@@ -84,10 +84,10 @@ export function renderTown(player,wide,t,dt,target,opening,list,room,opened){
  const people=citizens(list,t,player)
  const key=[innerWidth,innerHeight,wide,opening].join('/')
  if(key!==last){last=key;far=wide;size()}
- p.set((player.x-800)/32,0,(player.y-352)/32)
+ p.set((player.x-1440)/32,0,(player.y-960)/32)
  marker.visible=diamond.visible=!!target
  if(target){
-  diamond.position.set((target.x-800)/32,3.98+Math.sin(t*3)*.18,(target.y-352)/32)
+  diamond.position.set((target.x-1440)/32,3.98+Math.sin(t*3)*.18,(target.y-960)/32)
   diamond.rotation.y=t;marker.position.copy(diamond.position)
  }
  streams.forEach((m,j)=>{const a=Math.floor(j/8)*Math.PI/3+t*.21,u=(j/8+t*1.1)%1,r=.16+u*1.28;m.position.set(r*Math.cos(a),1.01+3.1*u*(1-u),r*Math.sin(a));m.scale.y=1+u*1.4})
@@ -96,7 +96,7 @@ crystal.rotation.y=t;crystal.position.y=2.5+.14*Math.sin(t*2);effects.forEach((a
 leaves.forEach((m,i)=>{let fall=(i*.722+t*(.115+i%4*.015))%1;m.position.set((i%2?1:-1)*(10.6-6*fall)+Math.sin(4*t+i)*.44,5.6*(1-fall),i*3.79%14-5+Math.sin(t+i));m.rotation.set(t*3+i,t+i,t*2)})
 dust.forEach(([a,b,c],i)=>geo.attributes.position.setXYZ(i,a+.27*Math.sin(i+t),(b+t*.28)%4,c));geo.attributes.position.needsUpdate=true
 
- goal.set(p.x*.9,1,p.z*.85-(far?3:2.6))
+ goal.set(p.x*.97,1,p.z*.96-(far?3:2.6))
  if(opening)goal.set(0,1,6.65)
  if(view.hidden||opening)focus.copy(goal)
  view.hidden=false

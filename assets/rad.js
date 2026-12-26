@@ -1,6 +1,6 @@
 import {ground3D} from "../piazza/familiari.mjs"
 import {relic3D} from "./reliquia.js"
-import {pt,blocks,renderTown,hideTown,project} from "../piazza/scene.mjs"
+import {pt,blocks,renderTown,hideTown,project} from "../piazza/scene.mjs?v=6"
 import {camera,approach,upright,move} from "./vespero.js";
 const story = {
   novizio_tutorial: 'Il Novizio ti restituisce una pagina strappata. «L’ho trovata nella tua mano. Il Trascrittore, sulla Via del Pellegrino, conosce questa grafia.»',
@@ -20,8 +20,8 @@ let prologue=null
 async function pact(screen,companions){
   screen.className="";screen.replaceChildren()
   sa()
-  await we(p.zone,800,499,true,true)
-  b.dir="right";b.x=ge.x=800;b.y=ge.y=499
+  await we(p.zone,1440,1107,true,true)
+  b.dir="right";b.x=ge.x=1440;b.y=ge.y=1107
   await Promise.all([...companions.map(c=>aa(c.stadi[0].img)),aa("mappe/compagni/volo.webp")])
   document.body.classList.add("prologue","playing")
   Le=true
@@ -395,12 +395,16 @@ function wi({ save: e, db: a, idx: i, baseUrl: t = "./", onSave: l, onOpenDeck: 
 }
 const Oi = (() => {
  const resident=(x,z,end)=>({...pt(x,z),patrol:end?[pt(...end),pt(x,z)]:null})
- return {worldW:1600,worldH:800,tileSize:32,spawn:pt(0,4.6),
+ return {worldW:2880,worldH:1920,tileSize:32,spawn:pt(0,4.6),
  exits:{to_via:pt(22.65,-3.8)},npcs:{
  novizio_tutorial:resident(-4.4,1.9),custode_radura:resident(16,-4,[17,-4]),
  sorella_veglia:resident(5.4,2.2,[7,2.2]),rad_merc:resident(7.5,6.75,[8.6,6.8]),duel_radura:resident(-7,1.6)},
  lapidi:{lapide_radura:pt(-16.5,4.4)},scrigni:{scrigno_radura_1:pt(-20,8)},
  solid:blocks,occluders:[],fountains:[{...pt(0,0),rx:64,ry:64}],inspectables:[
+ {id:"rad_ovest",kind:"sign",...pt(-35,3),label:"Le tre sentinelle",lines:["Tre torri vegliavano sui nomi dei morti. Quando la prima tacque, il custode nascose il registro oltre il cimitero, verso est."]},
+ {id:"rad_est",kind:"board",...pt(35,3),label:"Meridiana di vetro",lines:["La lancetta è ferma al tramonto. Sul basamento è inciso il sigillo della Serra." ]},
+ {id:"rad_nord",kind:"epitaph",...pt(0,-22),label:"Corte della luna",lines:["Dietro l’Accademia, una voce conta le campane. Alla decima ricomincia dal tuo nome."]},
+ {id:"rad_sud",kind:"sign",...pt(0,24),label:"Belvedere delle falene",lines:["Le falene tornano al vecchio molo, a nord-ovest. Sott’acqua brillano i tetti di una seconda Radura."]},
  {id:"rad_molo",kind:"sign",...pt(-6,11.1),label:"Molo delle falene",lines:["Alla prima campana si accendono i lumi del molo. Alla seconda, sotto il pelo dell’acqua, si accendono quelli della città sommersa."]},
  {id:"rad_memoria",kind:"board",...pt(-18,8),label:"Registro degli assenti",lines:["Le date di nascita sono tutte diverse. La data di scomparsa è sempre domani.","Sull’ultima riga riconosci la firma della carta conservata in Archivio."]},
  {id:"insp_rad_fontana",kind:"fountain",label:"Fontana dell’Alba",...pt(0,2.48),oboliBonus:15,lines:["Tra le pietre del fondo brilla una manciata di oboli. Sul bordo si legge «Per il primo viaggio». "],afterLines:["Nell’acqua, per un istante, vedi due lune."]},
@@ -1099,8 +1103,9 @@ function ia(e, a, i) {
   return true;
 }
 function landAt(zone,actor,save){
+  if(save?.mapVer===7 && zone.id==="radura_alba" && actor.x===save.x && actor.y===save.y){actor.x+=640;actor.y+=608}
   if(save && (save.mapVer||0)<(zone.id==="radura_alba"?7:3))Object.assign(actor,zone.spawn)
-  if(save)save.mapVer=7
+  if(save)save.mapVer=8
   if(ia(zone,actor.x,actor.y))return
   for(let radius=4;radius<=96;radius+=4)for(let i=0;i<24;i++){
     const x=Math.round(actor.x+radius*Math.cos(i*Math.PI/12))
@@ -2211,11 +2216,11 @@ function dusk(ctx,time,bloom){
 
 import {relief,atmosphere3D,openDoor,cast,petals} from "./rilievo.js";
 
-import {place,follow,drawFollower} from "./seguito.js";
+import {place,follow,drawFollower} from "./seguito.js?v=6";
 
-import {introduction} from "./veglia.js";
+import {introduction} from "./veglia.js?v=6";
 
-import {menu} from "./eclissi.js";
+import {menu} from "./eclissi.js?v=6";
 
 function queueActors(C,h,u,town,e){
   for (const n of M ? M.npcs || [] : prologue?k.npcs.filter(person=>person.id==="novizio_tutorial"):k.npcs || []) C.push({ actor:true,x: n.x, y: n.y, draw: () => {
@@ -2312,16 +2317,16 @@ function drawPlaza(e,dt){
 }
 
 function townChart(zone){
- const c=document.createElement('canvas');c.width=1600;c.height=800
+ const c=document.createElement('canvas');c.width=2880;c.height=1920
  const g=c.getContext('2d')
- g.fillStyle='#28384b';g.fillRect(0,0,1600,800)
+ g.fillStyle='#28384b';g.fillRect(0,0,2880,1920)
  g.strokeStyle='#76859b';g.lineWidth=4
- for(const radius of [99,212]){g.beginPath();g.arc(800,352,radius,0,7);g.stroke()}
+ for(const radius of [99,212]){g.beginPath();g.arc(1440,960,radius,0,7);g.stroke()}
  for(const [x,y,u,v] of zone.solid){
    g.fillStyle=u-x>110&&u-x<350?'#69506a':'#122334'
    g.fillRect(x,y,u-x,v-y)
    if(u-x>110&&u-x<350)g.strokeRect(x,y,u-x,v-y)
  }
- g.fillStyle='#55d3dc';g.beginPath();g.arc(800,352,62,0,7);g.fill()
+ g.fillStyle='#55d3dc';g.beginPath();g.arc(1440,960,62,0,7);g.fill()
  return {src:c.toDataURL()}
 }

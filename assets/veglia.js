@@ -47,7 +47,7 @@ export function introduction(name,spirits,choose){
    el.textContent=['Drago','Lupo','Corvo','Demone'][i]
    el.onclick=()=>{selected=spirit;show()}
    find('.summons').append(el)
-   return {el,spirit,x:[561,676,924,1039][i],y:486-(i-1.5)*24,face:i<2?1:-1,walk:0,idle:2,altitude:0}
+   return {el,spirit,x:[1201,1316,1564,1679][i],y:1094-(i-1.5)*24,face:i<2?1:-1,walk:0,idle:2,altitude:0}
  })
  next.onclick=()=>{
    if(replay&&index===pages.length-1){root.remove();return}

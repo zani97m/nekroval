@@ -74,3 +74,6 @@ Commit 330ac6284c7fdba3209b7c2a408573d5d641e413. Nuova illustrazione originale m
 
 ## Visione del Vespro · versione 5
 Importazione da Sites fad3d41. Piazza e interni 3D, quattro compagni articolati con fallback, terreno in rilievo su aree solide, avvio duello nella pagina principale. Controlli geometrici eseguiti. Da verificare visivamente e su Safari, inclusa una partita completa.
+
+## Vespro 6
+Radura 2880×1920, quattro corti, riallineamento dei salvataggi v7, compagni illustrati animati. Menu con versione e controllo aggiornamenti. Test statici e percorsi su griglia. Verifica iOS da completare.
