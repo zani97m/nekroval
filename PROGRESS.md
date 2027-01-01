@@ -77,3 +77,12 @@ Importazione da Sites fad3d41. Piazza e interni 3D, quattro compagni articolati 
 
 ## Vespro 6
 Radura 2880×1920, quattro corti, riallineamento dei salvataggi v7, compagni illustrati animati. Menu con versione e controllo aggiornamenti. Test statici e percorsi su griglia. Verifica iOS da completare.
+
+## 2027-01-01 · Vespro 7 · prima integrazione sperimentale
+Base c3094f4, backup backup/vespro6-c3094f4. Codice 822f910f29fb3a892dffaeeeb974b23f04f2aaa6. Ramo dev/nekrovahl-realismo-01. Nessuna migrazione dei salvataggi.
+1. Analisi parziale. GitHub ha Three r170, piazza ortografica a colori precalcolati, mappe illustrate, controlli su griglia, residenti sprite, duello WebGL separato e carte fisiche. Sites V4 ha regole ridotte. Conservati motore e dati GitHub, coordinate 2880×1920 e accessi. Nessun port UE.
+2–3. Direzione pietra grigia, bronzo e cristallo. Recuperati il Custode e l’atlante originali di Sites, generato il selciato con Image Generation, convertiti in WebP. Blender 4.3.2 ha prodotto il petalo della Fonte (528 vertici, 1052 triangoli), istanziato sette volte. Nessuna spesa Meshy.
+4–7. Radura e interni WebGL. Caricamento asincrono, modello articolato e mantello a molle, modello ridotto sotto 900 px, accelerazione, sette gruppi di materiali, luci vicine e ombre. Il fallback conserva gli sprite. Nessuna convalida visiva definitiva. Le altre regioni e gli NPC restano da convertire. Verificare anche la leggibilità del comando grafica su schermi piccoli, occlusione, appoggio dei piedi, ripresa dai salvataggi e costo delle ombre.
+8. Chiostro con archi instanziati e luce transitoria sugli impatti. Nessuna modifica intenzionale alle regole. Creature e arene restano da rifinire.
+9–10. Quattro profili per densità pixel, luci e ombre. Nessun benchmark GPU. Test locale node tests/vespro7.mjs con fetch locale, renderer simulato e senza decodifica immagini: 180 frame, sette gruppi e 395 rettangoli di collisione enumerati. qa, statuses, opening, conditions passati. effects interrotto per arte assente nella copia locale, rieseguita solo la logica (720 casi). audit non eseguito, esbuild assente. Mancano confronto gameplay, console browser, duello completo e test su dispositivi. Nessun risultato FPS dichiarato.
+11. Integrazione limitata al ramo. Non promuovere a main prima dei test grafici e funzionali.
