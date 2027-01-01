@@ -104,3 +104,6 @@ Il deploy GitHub Pages e640c70 è riuscito. L'intero ramo è stato copiato sotto
 - Test conifere, vespro7, chiostro e lupo superati in Node. 419608 triangoli, 395 ostacoli invariati, matrici del lupo finite per 120 fotogrammi. Mancano misure su telefono e validazione visiva completa. NPC e duelli invariati.
 
 Verifica Chrome della 7.3 pubblicata con salvataggio, Radura e lupo in software-texture. Ridotto rumore del mantello e schiarito il pelo dopo ispezione. Seconda passata da verificare.
+
+## Vespro 7.4 — Bestiario
+Cinque evocazioni 3D nel duello. Cervo, Falco e Corvo con superfici a sezioni, due lupi con scheletro condiviso. Test Node su entrambi i lati, 120 frame ciascuno, rimozione e fallback, qa.cjs sui tre mazzi. Mancano collaudo visivo WebGL e partita completa. Altre carte invariate.

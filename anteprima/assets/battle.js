@@ -1,3 +1,4 @@
+import {summon as summonNekrovahl} from "../piazza/bestiario.mjs"
 import {relic3D} from "./reliquia.js"
 function basic(c){
   return c && c.atk!=null && ['NORMALE','EFFETTO','MAGO','SPOGLIA'].includes(c.categoria) && c.occhi<=4;
@@ -15826,11 +15827,14 @@ class dh {
     l.translate(0, this.h / 2, 0);
     const c = r.image || {};
     this.u = { map: { value: r }, dmap: { value: a }, depthAmt: { value: this.h * 0.35 }, time: { value: 0 }, phase: { value: Math.random() * 6 }, breath: { value: 1 }, lunge: { value: this.lean }, alpha: { value: 1 }, guard: { value: 0 }, dissolve: { value: 0 }, flash: { value: 0 }, flip: { value: e === "opp" ? -1 : 1 }, px: { value: new ht(1 / (c.width || 512), 1 / (c.height || 512)) }, tcol: { value: new Lt(ve[t.tipo[0]]) } }, this.mat = new ze({ uniforms: this.u, vertexShader: y_, fragmentShader: M_, transparent: true, depthWrite: false, side: xe }), this.mesh = new tt(l, this.mat), this.root = new Ei(), this.root.add(this.mesh), e === "opp" && (this.mesh.scale.x = -1), this.shadow = new tt(new Qt(1.75, 1.15), new Gt({ map: b_(), transparent: true, opacity: 0.88, depthWrite: false })), this.shadow.rotation.x = -Math.PI / 2, this.shadow.position.set(-0.08, 0.018, -0.06), this.shadow.scale.set(Math.min(1.45, Math.max(0.85, this.w / 1.35)), 0.82, 1), this.root.add(this.shadow), this.glow = new tt(new Qt(1.65, 1.35), new Gt({ map: w_(), color: ve[t.tipo[0]], transparent: true, opacity: 0.18, blending: kt, depthWrite: false })), this.glow.rotation.x = -Math.PI / 2, this.glow.position.y = 0.024, this.root.add(this.glow), this.eqAura = new tt(new Ii(0.58, 0.82, 40), new Gt({ color: 15777888, transparent: true, opacity: 0, blending: kt, depthWrite: false, side: xe })), this.eqAura.rotation.x = -Math.PI / 2, this.eqAura.position.y = 0.045, this.root.add(this.eqAura), this.eqAuraOn = false, ae.add(this.root), this.scale = 1, this.offset = new P(), this.stage = new P(), this.base = new P(), this.alphaT = 1, cr.add(this);
+    this.beast=summonNekrovahl(this.root,t.nome,e)
+    if(this.beast){this.mesh.visible=false;this.h=t.nome==="Cervo dell'Alba"?1.94:1.26}
   }
   tick(t) {
     this.u.time.value = t, this.u.flash.value *= 0.9, this.u.alpha.value += (this.alphaT - this.u.alpha.value) * 0.2;
     const i = this.u.alpha.value * (1 - this.u.dissolve.value);
     this.shadow.scale.set(Math.min(1.45,Math.max(.85,this.w/1.35))*this.scale,.82*this.scale,1);this.shadow.position.y=.17-this.offset.y;this.glow.position.y=.175-this.offset.y;this.glow.scale.setScalar(this.scale);this.shadow.material.opacity=.96*i, this.glow.material.opacity = (this.eqAuraOn ? 0.42 : 0.18) * i, this.eqAuraOn && (this.eqAura.rotation.z = t * 1.4, this.eqAura.material.opacity = (0.58 + 0.24 * Math.sin(t * 4)) * i), this.root.position.copy(this.base).add(this.offset).add(this.stage), this.root.position.z += 0.3, this.mesh.quaternion.copy(Xe.quaternion), this.mesh.scale.y = this.scale * this.sy * (1+(this.spring||0)), this.mesh.scale.x = (this.mesh.scale.x < 0 ? -1 : 1) * this.scale * this.sx * (1-(this.spring||0)*.52), this.mesh.renderOrder = this.inFocus ? 80-Math.round(this.root.position.distanceTo(Xe.position)*2) : 10+Math.round((this.root.position.z+5)*2);
+    this.beast?.tick(t,this.scale,Math.max(0,Math.min(1,i)),this.u.guard.value,(this.u.lunge.value-this.lean)*.5,this.u.flash.value)
   }
   chest() {
     return this.root.position.clone().add(new P(0, this.h * 0.5 * this.scale, 0));
@@ -15843,7 +15847,7 @@ class dh {
     this.eqAuraOn = true, this.eqAura.material.color.set(t), this.eqAura.material.opacity = 0.8, this.glow.material.color.set(t), this.glow.material.opacity = 0.42;
   }
   dispose() {
-    cr.delete(this), ae.remove(this.root), this.mat.dispose(), this.mesh.geometry.dispose(), this.shadow.geometry.dispose(), this.shadow.material.dispose(), this.glow.geometry.dispose(), this.glow.material.dispose(), this.eqAura.geometry.dispose(), this.eqAura.material.dispose();
+    this.beast?.dispose();cr.delete(this), ae.remove(this.root), this.mat.dispose(), this.mesh.geometry.dispose(), this.shadow.geometry.dispose(), this.shadow.material.dispose(), this.glow.geometry.dispose(), this.glow.material.dispose(), this.eqAura.geometry.dispose(), this.eqAura.material.dispose();
   }
 }
 // Keep the upper mesh as the material target for trap reveals and spell effects.
