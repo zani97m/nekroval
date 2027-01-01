@@ -21,13 +21,13 @@ addEventListener('error',failed);
 setTimeout(failed,20000);
 
   css.onerror = failed
-  css.onload = () => import('./battle.js?v=7').catch(err => {
+  css.onload = () => import('./battle.js?v=7.1').catch(err => {
     console.error(err)
     failed()
   })
   document.head.append(css)
 } else {
-  import('./rad.js?v=7')
+  import('./rad.js?v=7.1')
 }
 
 let checking=false
@@ -36,7 +36,7 @@ async function updates(){
  checking=true
  try{
   const result=await fetch('./versione.txt',{cache:'no-store'})
-  if(!result.ok || !(Number(await result.text())>7))return
+  if(!result.ok || !(Number(await result.text())>7.1))return
   const btn=document.createElement('button')
   btn.id='update-game';btn.textContent='Aggiorna Nekrovahl'
   btn.style.cssText='position:fixed;left:50%;top:12%;transform:translateX(-50%);z-index:99999;background:#211427;color:#ffdf91;padding:12px;border:1px solid #bc9951'

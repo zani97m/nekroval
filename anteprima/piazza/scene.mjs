@@ -1,5 +1,5 @@
 import * as T from './three.mjs'
-import {chamber,scene,town,walls,lights,shades,crystal} from './world.mjs?v=7'
+import {chamber,scene,town,walls,lights,shades,crystal} from './world.mjs?v=7.1'
 import {software} from './soft.mjs'
 
 export const pt=(x,z)=>({x:1440+x*32,y:960+z*32})
