@@ -1,5 +1,6 @@
 import * as T from './three.mjs'
-import {conifer} from './conifere.mjs?v=7.2'
+import {conifer} from './conifere.mjs'
+import {finishFor,colours,planarUV} from './finiture.mjs'
 export const scene=new T.Scene(), walls=[],lights=[],spots=[],shades=[],houses=[]
 let seed=754,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pi=Math.PI
 const cube=new T.BoxGeometry(),stone=[0x49516b,0x535975,0x3e4961,0x586079],slate=0x184258,gold=0xd49d54,iron=0x192039,wood=0x452a35,cyan=0x65ffed,lit=0xffcf73
@@ -12,7 +13,14 @@ function shade(x,z,w,d,y=.05){shades.push([x,y,z,w,d])}
 function wall(x,z,w,d){walls.push([x,z,w/2,d/2]);shade(x,z,w*1.7,d*1.75)}
 function lamp(x,y,z,col=lit,r=2){lights.push([x,y,z,col,r])}
 function rock(){return stone[Math.floor(rand()*4)]}
-function arch(x,y,z,w,h,c){box(x,y+h*.39,z,w,h*.78,.13,c);let top=cyl(x,y+h*.89,z,0,w/Math.sqrt(2),h*.22,c,4);top.geometry.rotateY(pi/4);top.scale.z=.14/w}
+function arch(x,y,z,w,h,c){
+ const outline=new T.Shape()
+ outline.moveTo(-w/2,0);outline.lineTo(-w/2,h*.65)
+ outline.quadraticCurveTo(-w/2,h*.86,0,h)
+ outline.quadraticCurveTo(w/2,h*.86,w/2,h*.65)
+ outline.lineTo(w/2,0);outline.closePath()
+ return put(new T.ExtrudeGeometry(outline,{depth:.13,bevelEnabled:false,curveSegments:4}),x,y,z-.065,c)
+}
 function windowG(x,y,z,w,h){arch(x,y-.14,z,w+.28,h+.24,iron);arch(x,y,z+.09,w,h,lit);for(let t of [-1,0,1])box(x+t*w*.48,y+h*.41,z+.18,.055,h*.83,.09,wood);box(x,y+h*.6,z+.17,w,.06,.12,wood);box(x,y-.09,z+.12,w+.35,.15,.4,rock());lamp(x,y+.5,z+.36,lit,1.7)}
 function spire(x,z,y,r,h){for(let i=0;i<5;i++){let a=1-i/5,b=a-.2;cyl(x,y+(i+.5)*h/5,z,r*b*.92,r*a,h/5, i%2?0x1d5265:slate,8);cyl(x,y+i*h/5,z,r*a,r*a+.04,.09,iron)}cyl(x,y+h,z,.015,.07,1.2,gold);gem(x,y+h+.32,z,.13,.21,gold)}
 function tower(x,z,y,r,h){cyl(x,y+h/2,z,r,r*1.04,h,0x45495f);for(let q of [.1,.68,.94,1])cyl(x,y+q*h,z,r+.12,r+.17,.18,0x70728b);for(let i=0;i<8;i++){let a=i*pi/4;box(x+Math.sin(a)*r*.94,y+h*.81,z+Math.cos(a)*r*.94,.22,h*.19,.12,lit,0,a)}spire(x,z,y+h,r*1.32,r*3.4)}
@@ -178,18 +186,48 @@ for(let s of [-1,1]){
 for(let i=0;i<440;i++){let x=rand()*22-11,z=rand()*15-5;if(Math.abs(Math.hypot(x,z)-6.65)<1.02||Math.abs(x)>8)box(x,.066,z,.053+rand()*.082,.011,.16,i%3?0xb04533:gold,0,rand()*pi)}
 
 export function merge(group,bake=true){
-let finish=[],pos=[],colors=[],p=new T.Vector3(),n=new T.Vector3(),col=new T.Color(),sun=new T.Vector3(-.6,.8,.36).normalize()
-for(let obj of group.children){obj.updateMatrix();if(obj.matrix.elements.some(isNaN))throw Error(JSON.stringify([obj.position,obj.scale,obj.rotation,obj.geometry.type]));let g=obj.geometry,idx=g.index,attrs=g.attributes,c=obj.userData.c,base=new T.Color(c),em=c===lit||c===cyan
-let near=bake?lights.filter(([x,y,z,_,r])=>Math.hypot(x-obj.position.x,z-obj.position.z)<r+6):[]
-for(let j=0;j<(idx?idx.count:attrs.position.count);j++){
-let i=idx?idx.array[j]:j;p.fromBufferAttribute(attrs.position,i).applyMatrix4(obj.matrix);n.fromBufferAttribute(attrs.normal,i).transformDirection(obj.matrix);if(!Number.isFinite(p.z))throw Error(JSON.stringify([obj.position,obj.scale,obj.rotation,obj.geometry.type,j,i]));pos.push(p.x,p.y,p.z)
-let d=.37+Math.max(0,n.dot(sun))*.81+Math.max(0,-n.z)*.2
-col.copy(base);if(!em&&bake){col.r*=d*.74;col.g*=d*.9;col.b*=d*1.14
-for(let [x,y,z,c,r] of near){let dx=x-p.x,dy=y-p.y,dz=z-p.z,dist=Math.sqrt(dx*dx+dy*dy+dz*dz);if(dist<r){let f=(1-dist/r)**2*(.22+.78*Math.max(0,(n.x*dx+n.y*dy+n.z*dz)/(dist+.001)));col.r+=f*(c===cyan?.01:.74);col.g+=f*(c===cyan?.74:.26);col.b+=f*(c===cyan?.86:.035)}}}
-finish.push(em?5:c===iron||c===gold?4:c===wood?2:c===slate?1:p.y<.19&&n.y>.65?3:stone.includes(c)||c===0x45495f?0:6)
-colors.push(col.r,col.g,col.b)}}
-let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('finish',new T.Uint8BufferAttribute(finish,1));if(!bake)geo.computeVertexNormals()
-return new T.Mesh(geo,bake?new T.MeshBasicMaterial({vertexColors:true}):new T.MeshLambertMaterial({vertexColors:true}))}
+ const total=group.children.reduce((sum,o)=>sum+(o.geometry.index?.count??o.geometry.attributes.position.count),0)
+ const finish=new Uint8Array(total),pos=new Float32Array(total*3),colors=new Float32Array(total*3),albedo=new Float32Array(total*3),normals=new Float32Array(total*3),uv=new Float32Array(total*2)
+ let at=0,p=new T.Vector3(),n=new T.Vector3(),col=new T.Color(),base=new T.Color(),tint=new T.Color(),normalMatrix=new T.Matrix3(),coord=[0,0]
+
+ const sun=new T.Vector3(-.6,.8,.36).normalize()
+ for(let obj of group.children){
+  obj.updateMatrix();normalMatrix.getNormalMatrix(obj.matrix)
+  if(obj.matrix.elements.some(x=>!Number.isFinite(x)))throw Error('Invalid scenery transform')
+  let g=obj.geometry,idx=g.index,attrs=g.attributes,c=obj.userData.c
+  let near=bake?lights.filter(([x,y,z,_,r])=>Math.hypot(x-obj.position.x,z-obj.position.z)<r+6):[]
+  let material=6
+  for(let j=0;j<(idx?idx.count:attrs.position.count);j++){
+   let i=idx?idx.array[j]:j
+   p.fromBufferAttribute(attrs.position,i).applyMatrix4(obj.matrix)
+   n.fromBufferAttribute(attrs.normal,i).applyNormalMatrix(normalMatrix)
+   if(!Number.isFinite(p.z))throw Error('Invalid scenery vertex')
+   if(j%3===0){material=finishFor(c,obj,p.x,p.y,p.z,n);colours(c,material,base,tint)}
+   let q=at*3;pos[q]=p.x;pos[q+1]=p.y;pos[q+2]=p.z;normals[q]=n.x;normals[q+1]=n.y;normals[q+2]=n.z;finish[at]=material
+   planarUV(material,p,n,coord);uv[at*2]=coord[0];uv[at*2+1]=coord[1];albedo[q]=tint.r;albedo[q+1]=tint.g;albedo[q+2]=tint.b
+   col.copy(base)
+   if(material!==5&&bake){
+    let d=.55+Math.max(0,n.dot(sun))*.52+Math.max(0,-n.z)*.07
+    col.r*=d*.94;col.g*=d*.97;col.b*=d*1.03
+    for(let [x,y,z,c,r] of near){
+     let dx=x-p.x,dy=y-p.y,dz=z-p.z,dist=Math.hypot(dx,dy,dz)
+     if(dist<r){let f=(1-dist/r)**2*(.22+.78*Math.max(0,(n.x*dx+n.y*dy+n.z*dz)/(dist+.001)))
+      col.r+=f*(c===cyan?.015:.38);col.g+=f*(c===cyan?.26:.18);col.b+=f*(c===cyan?.31:.045)}
+    }
+   }
+   colors[q]=col.r;colors[q+1]=col.g;colors[q+2]=col.b;at++
+  }
+ }
+ let geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.BufferAttribute(pos,3))
+ geo.setAttribute('normal',new T.BufferAttribute(normals,3))
+ geo.setAttribute('color',new T.BufferAttribute(colors,3))
+ geo.setAttribute('albedo',new T.BufferAttribute(albedo,3))
+ geo.setAttribute('uv',new T.BufferAttribute(uv,2))
+ geo.setAttribute('finish',new T.BufferAttribute(finish,1))
+ geo.computeBoundingSphere()
+ return new T.Mesh(geo,bake?new T.MeshBasicMaterial({vertexColors:true}):new T.MeshLambertMaterial({vertexColors:true}))
+}
 
 function section(){
  const a=scene.children.length,b=walls.length,c=lights.length,d=shades.length
@@ -344,7 +382,7 @@ for(const x of [-35,35])for(let z of [-17,16]){
  box(x,3.45,z,3.77,.4,.7,stone[1]);gem(x,3.91,z,.23,.55,gold)
 }
 export const town=merge(scene);scene.clear();scene.add(town)
-export const crystal=gem(0,2.52,0,.51,.88,cyan);crystal.material=new T.MeshStandardMaterial({color:0x55ffed,flatShading:true,emissive:0x0d807e,roughness:.27})
+export const crystal=gem(0,2.52,0,.51,.88,cyan);crystal.material=new T.MeshStandardMaterial({color:0x548d89,flatShading:true,emissive:0x25645b,roughness:.27})
 
 // Interior construction shares the same world units as interactions.
 export function chamber(room,opened){

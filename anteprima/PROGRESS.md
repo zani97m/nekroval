@@ -98,4 +98,7 @@ Il deploy GitHub Pages e640c70 è riuscito. L'intero ramo è stato copiato sotto
 - I mostri evocati, gli abitanti e molti altri oggetti sono ancora quelli precedenti. Il riferimento cinematografico resta un obiettivo, non un risultato raggiunto.
 - Controllo della prima iterazione via gameplay reale: sagoma delle conifere troppo rada. Seconda iterazione con fronde più ampie e distribuite su più piani, bracci secondari e colorazione verde naturale. Conteggio complessivo 417588 triangoli, verificato limite 450000, hash collisioni invariato. Render accelerato e prestazioni mobili ancora da misurare.
 
-Verifica ulteriore: la pagina del duello Novizio si carica, ma si ferma con messaggio esplicito WebGL2 non disponibile nel browser cloud. Il pulsante Torna alla mappa funziona e riprende la partita salvata. Pipeline PBR e duello completo restano da convalidare. Aggiornati URL dei moduli a v7.2 per invalidare la cache.
+## Vespro 7.3 • Radura
+- Texture anche nel rendering software, normali corrette con scala non uniforme, UV e albedo separati dalla luce. Archi ogivali e cristallo meno saturo.
+- Custode articolato nel percorso software e Lupo d'Ombra in entrambi i renderer. Modello Blender originale, texture generata con Image Generation. Nessun credito Meshy speso.
+- Test conifere, vespro7, chiostro e lupo superati in Node. 419608 triangoli, 395 ostacoli invariati, matrici del lupo finite per 120 fotogrammi. Mancano misure su telefono e validazione visiva completa. NPC e duelli invariati.
