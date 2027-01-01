@@ -1,5 +1,5 @@
 import * as T from './three.mjs'
-import {conifer} from './conifere.mjs'
+import {conifer} from './conifere.mjs?v=7.2'
 export const scene=new T.Scene(), walls=[],lights=[],spots=[],shades=[],houses=[]
 let seed=754,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pi=Math.PI
 const cube=new T.BoxGeometry(),stone=[0x49516b,0x535975,0x3e4961,0x586079],slate=0x184258,gold=0xd49d54,iron=0x192039,wood=0x452a35,cyan=0x65ffed,lit=0xffcf73

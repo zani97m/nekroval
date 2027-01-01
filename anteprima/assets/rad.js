@@ -1,6 +1,6 @@
 import {ground3D} from "../piazza/familiari.mjs"
 import {relic3D} from "./reliquia.js"
-import {pt,blocks,renderTown,hideTown,project,solid as custodeSolido} from "../piazza/scene.mjs?v=7.1"
+import {pt,blocks,renderTown,hideTown,project,solid as custodeSolido} from "../piazza/scene.mjs?v=7.2"
 import {camera,approach,upright,move} from "./vespero.js";
 const story = {
   novizio_tutorial: 'Il Novizio ti restituisce una pagina strappata. «L’ho trovata nella tua mano. Il Trascrittore, sulla Via del Pellegrino, conosce questa grafia.»',
@@ -2226,7 +2226,7 @@ import {place,follow,drawFollower} from "./seguito.js?v=6";
 
 import {introduction} from "./veglia.js?v=6";
 
-import {menu} from "./eclissi.js?v=7.1";
+import {menu} from "./eclissi.js?v=7.2";
 
 function queueActors(C,h,u,town,e){
   for (const n of M ? M.npcs || [] : prologue?k.npcs.filter(person=>person.id==="novizio_tutorial"):k.npcs || []) C.push({ actor:true,x: n.x, y: n.y, draw: () => {
