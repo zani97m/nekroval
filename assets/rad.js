@@ -1,6 +1,6 @@
 import {ground3D} from "../piazza/familiari.mjs"
 import {relic3D} from "./reliquia.js"
-import {pt,blocks,renderTown,hideTown,project,solid as custodeSolido} from "../piazza/scene.mjs?v=7"
+import {pt,blocks,renderTown,hideTown,project,solid as custodeSolido,solidPet} from "../piazza/scene.mjs?v=7.3"
 import {camera,approach,upright,move} from "./vespero.js";
 const story = {
   novizio_tutorial: 'Il Novizio ti restituisce una pagina strappata. «L’ho trovata nella tua mano. Il Trascrittore, sulla Via del Pellegrino, conosce questa grafia.»',
@@ -2226,7 +2226,7 @@ import {place,follow,drawFollower} from "./seguito.js?v=6";
 
 import {introduction} from "./veglia.js?v=6";
 
-import {menu} from "./eclissi.js?v=6";
+import {menu} from "./eclissi.js?v=7.3";
 
 function queueActors(C,h,u,town,e){
   for (const n of M ? M.npcs || [] : prologue?k.npcs.filter(person=>person.id==="novizio_tutorial"):k.npcs || []) C.push({ actor:true,x: n.x, y: n.y, draw: () => {
@@ -2279,8 +2279,9 @@ function queueActors(C,h,u,town,e){
 }
 function drawPlaza(e,dt){
  const target=prologue||M?null:ca(p,k.id)?.target
+ const pet=p&&!prologue?He(p,p.compagni.attivo):null
  const px=renderTown(b,panorama,e*.001,dt,target?.kind==="done"?null:target,!!prologue,
-   (M||k).npcs.filter(n=>!prologue||n.id==="novizio_tutorial").map(n=>({n,img:ye(actor(n)||"mappa/spr/"+n.spr+".png")})),M,!!(M&&p.scrigni[M.chest.id]))
+   (M||k).npcs.filter(n=>!prologue||n.id==="novizio_tutorial").map(n=>({n,img:ye(actor(n)||"mappa/spr/"+n.spr+".png")})),M,!!(M&&p.scrigni[M.chest.id]),pet?{...E,id:pet.id,stage:pet.stage}:null)
  me=px/32
  r.clearRect(0,0,he,pe)
  r.save()
@@ -2290,6 +2291,7 @@ function drawPlaza(e,dt){
  r.restore()
  const C=[]
  queueActors(C,0,0,true,e)
+ if(solidPet){const i=C.findIndex(q=>q.companion);if(i>=0)C.splice(i,1)}
  if(custodeSolido){const idx=C.findIndex(q=>q.player);if(idx>=0)C.splice(idx,1)}
  if(!prologue){
   for(const n of M?[...M.loreProps,M.exit]:[...k.scrigni,...k.lapidi,...k.inspectables,...k.exits,...thresholds]){

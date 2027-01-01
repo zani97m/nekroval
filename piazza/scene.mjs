@@ -1,6 +1,9 @@
+import {makeWolf,followerMotion} from './lupo.mjs'
 import * as T from './three.mjs'
-import {chamber,scene,town,walls,lights,shades,crystal} from './world.mjs?v=7'
-import {software} from './soft.mjs'
+import {chamber,scene,town,walls,lights,shades,crystal} from './world.mjs?v=7.3'
+import {software} from './soft.mjs?v=7.3'
+import {makeCustode} from './hero.mjs?v=7.3'
+import {actorMotion} from './actor-motion.mjs'
 
 export const pt=(x,z)=>({x:1440+x*32,y:960+z*32})
 export const blocks=walls.map(([x,z,w,d])=>[1440+32*(x-w),960+32*(z-d),1440+32*(x+w),960+32*(z+d)])
@@ -9,14 +12,14 @@ const view=document.createElement('canvas'),overlay=document.getElementById('map
 view.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none"
 view.hidden=true
 overlay.before(view)
-export function hideTown(){studio?.hide();view.hidden=true}
+export function hideTown(){studio?.hide();solidPet=false;if(wolf)wolf.root.visible=false;if(softHero)softHero.root.visible=false;view.hidden=true}
 const p=new T.Vector3(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,95),sun=new T.DirectionalLight(0xffe6bd,2.1)
-sun.position.set(-4,8,4);scene.add(sun,new T.HemisphereLight(0xc9eaff,0x9095ba,1.9))
+sun.position.set(-4,8,4);scene.add(sun,new T.HemisphereLight(0xd8e3e5,0xa79a83,1.42))
 scene.background=new T.Color(0x10233c);scene.fog=new T.FogExp2(0x122644,.013)
 let gl=view.getContext('webgl2',{antialias:true,alpha:false}),renderer=gl?new T.WebGLRenderer({canvas:view,context:gl}):null
 export let solid=false
 let studio=null
-if(gl)import('./vespro7.mjs').then(({install})=>{studio=install(scene,town,renderer,sun,lights);last=''}).catch(e=>console.warn('Vespro 7',e))
+if(gl)import('./vespro7.mjs?v=7.3').then(({install})=>{studio=install(scene,town,renderer,sun,lights);last=''}).catch(e=>console.warn('Vespro 7',e))
 let far=false,width,height,zoomK=1
 function size(){width=Math.min(far?38:29,Math.max(far?22:14,innerWidth/innerHeight*(far?23:15)));height=width*innerHeight/innerWidth
 Object.assign(cam,{left:-width/2,right:width/2,top:height/2,bottom:-height/2});cam.updateProjectionMatrix()
@@ -31,7 +34,13 @@ if(gl)for(let [x,y,z,w,d] of shades)shadow(x,y+.025,z,w,d)
 let leaves=Array.from({length:36},(_,i)=>{let mesh=new T.Mesh(new T.OctahedronGeometry(.098),new T.MeshBasicMaterial({color:i%3?0xe5643e:0xf9ab48}));mesh.scale.set(.86,.21,1.44);scene.add(mesh);return mesh})
 let dust=Array.from({length:95},()=>[Math.random()*26-13,Math.random()*4,Math.random()*18-7]),geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(dust.flat(),3));scene.add(new T.Points(geo,new T.PointsMaterial({color:0xffdb76,size:.047})))
 let marker=glow(0,0,0,0xffda7b,1.6,.9),diamond=new T.Mesh(new T.OctahedronGeometry(.22),new T.MeshBasicMaterial({color:0xffdb87}));diamond.scale.y=1.6;scene.add(diamond)
-let soft=gl?null:software(view,town),focus=new T.Vector3(0,1,0),offset=new T.Vector3(4,17,21),goal=new T.Vector3()
+const wolf=makeWolf(scene),moveWolf=followerMotion(wolf)
+if(wolf)wolf.root.visible=false
+export let solidPet=false
+const softHero=gl?null:makeCustode(scene,true)
+if(softHero){softHero.sword.visible=false;softHero.root.visible=false;softHero.root.userData.contactShadow=.49}
+const softMotion=actorMotion(softHero)
+let soft=gl?null:software(view,town,false,shades),focus=new T.Vector3(0,1,0),offset=new T.Vector3(4,17,21),goal=new T.Vector3()
 
 const vector=new T.Vector3()
 export function project(x,y,lift=.1){
@@ -39,9 +48,9 @@ export function project(x,y,lift=.1){
  return [(1+vector.x)*innerWidth/2,(1-vector.y)*innerHeight/2]
 }
 let last=''
-const streams=Array.from({length:48},()=>{const m=new T.Mesh(new T.OctahedronGeometry(.048),new T.MeshBasicMaterial({color:0x9dffff}));scene.add(m);return m})
+const streams=Array.from({length:48},()=>{const m=new T.Mesh(new T.OctahedronGeometry(.048),new T.MeshBasicMaterial({color:0x9bccbc}));scene.add(m);return m})
 const rings=[0,1].map(i=>{
- const m=new T.Mesh(new T.TorusGeometry(1.02+i*.22,.025,5,40),new T.MeshBasicMaterial({color:i?0xffce73:0x79fff4}))
+ const m=new T.Mesh(new T.TorusGeometry(1.02+i*.22,.025,5,40),new T.MeshBasicMaterial({color:i?0xbfa172:0x9ac4b9}))
  scene.add(m);return m
 })
 
@@ -81,9 +90,10 @@ function citizens(list,t,player){
  }
  return visible
 }
-export function renderTown(player,wide,t,dt,target,opening,list,room,opened){
- if(room)return renderRoom(room,opened,list,player,wide,t,dt)
+export function renderTown(player,wide,t,dt,target,opening,list,room,opened,pet){
+ if(room)return renderRoom(room,opened,list,player,wide,t,dt,pet)
  if(inside){leaveRoom();last="";view.hidden=true}
+ solidPet=moveWolf(opening?null:pet,t,null)
  const people=citizens(list,t,player)
  const key=[innerWidth,innerHeight,wide,opening].join('/')
  if(key!==last){last=key;far=wide;size()}
@@ -105,8 +115,8 @@ dust.forEach(([a,b,c],i)=>geo.attributes.position.setXYZ(i,a+.27*Math.sin(i+t),(
  view.hidden=false
  focus.lerp(goal,1-Math.exp(-dt*6))
  cam.position.copy(focus).add(offset);cam.lookAt(focus);cam.updateMatrixWorld()
- solid=studio?.tick(player,t,null,null,opening)??false
- if(gl)renderer.render(scene,cam);else soft(cam,[crystal,diamond,...streams,...rings,...leaves,...people],lights,dust,t)
+ solid=gl?(studio?.tick(player,t,null,null,opening)??false):softMotion(player,t,null)
+ if(gl)renderer.render(scene,cam);else soft(cam,[crystal,diamond,...streams,...rings,...leaves,...people,...(solidPet?[wolf.root]:[]),...(softHero?[softHero.root]:[])],lights,dust,t)
  return innerWidth/width
 }
 let inside
@@ -117,7 +127,7 @@ function leaveRoom(){
  for(const m of inside.sparks){m.geometry.dispose();m.material.dispose()}
  inside=null
 }
-function renderRoom(room,opened,list,player,wide,t,dt){
+function renderRoom(room,opened,list,player,wide,t,dt,pet){
  const key=[room.id,opened].join()
  if(inside?.key!==key){
   if(inside)leaveRoom()
@@ -133,6 +143,7 @@ function renderRoom(room,opened,list,player,wide,t,dt){
   inside={key,exterior,mesh,spots,sparks,draw:gl?null:software(view,mesh,true)}
   focus.set(-5,1.08,1.85);last=''
  }
+ solidPet=moveWolf(pet,t,room)
  const id=[innerWidth,innerHeight,wide,'room'].join()
  if(last!==id){
   last=id;far=wide;size()
@@ -150,8 +161,8 @@ function renderRoom(room,opened,list,player,wide,t,dt){
   const a=t+j*2.39
   m.position.set((item.x-800)/32+.7*Math.cos(a),1+(j*.44+t*.66)%1.54,(item.y-352)/32+.7*Math.sin(a))
  })
- solid=studio?.tick(player,t,room,inside.mesh,false)??false
+ solid=gl?(studio?.tick(player,t,room,inside.mesh,false)??false):softMotion(player,t,room)
  if(gl)renderer.render(scene,cam)
- else inside.draw(cam,[...actors,...inside.sparks],inside.spots,[],t)
+ else inside.draw(cam,[...actors,...inside.sparks,...(solidPet?[wolf.root]:[]),...(softHero?[softHero.root]:[])],inside.spots,[],t)
  return innerWidth/width
 }

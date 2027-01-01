@@ -2,10 +2,13 @@ import * as T from './three.mjs'
 import {applyPBR} from './materials.mjs'
 import {makeCustode} from './hero.mjs'
 import {stride} from './rites.mjs'
+import {kinds,roughness} from './finiture.mjs'
+import {actorMotion} from './actor-motion.mjs'
 export function install(scene,town,renderer,sun,lights){
- const hero=makeCustode(scene),lamps=[],origin=new T.Vector3(),prev=new T.Vector3()
+ const hero=makeCustode(scene),lamps=[],origin=new T.Vector3()
  if(hero){hero.sword.visible=false;hero.root.visible=false;hero.root.name='Custode'}
- let quality=innerWidth<900?1:2,frames=0,start=0,lastRoom,heading=0
+ const motion=actorMotion(hero)
+ let quality=innerWidth<900?1:2,frames=0,start=0
  const levels=['Basso','Medio','Alto','Ultra']
  try{const saved=localStorage.getItem('nk.grafica');if(saved!==null&&levels.includes(saved))quality=levels.indexOf(saved)}catch{}
  const control=document.createElement('button')
@@ -24,25 +27,24 @@ export function install(scene,town,renderer,sun,lights){
  }
  control.onclick=()=>{quality=(quality+1)%4;apply();try{localStorage.setItem('nk.grafica',levels[quality])}catch{}}
  scene.add(sun.target);apply()
- renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05
  const seen=new WeakSet()
  function surface(obj){
  if(seen.has(obj))return;seen.add(obj)
  const g=obj.geometry,pos=g.attributes.position,classes=g.attributes.finish
  if(!classes)return
- const bins=Array.from({length:7},()=>[]),uv=new Float32Array(pos.count*2)
- g.computeVertexNormals();let normal=g.attributes.normal
- for(let i=0;i<pos.count;i+=3){
- let k=classes.getX(i),x=Math.abs(normal.getX(i)),y=Math.abs(normal.getY(i)),z=Math.abs(normal.getZ(i)),flat=y>=x&&y>=z
- for(let j=i;j<i+3;j++){bins[k].push(j);uv[2*j]=(flat||z>=x?pos.getX(j):pos.getZ(j))*.37;uv[2*j+1]=(flat?pos.getZ(j):pos.getY(j))*.37}
- }
- g.setAttribute('uv',new T.BufferAttribute(uv,2));g.setIndex(bins.flat());g.clearGroups()
- let off=0;bins.forEach((v,i)=>{if(v.length)g.addGroup(off,v.length,i);off+=v.length})
+ const counts=new Uint32Array(kinds.length),offsets=new Uint32Array(kinds.length)
+ for(let i=0;i<pos.count;i+=3)counts[classes.getX(i)]+=3
+ let off=0;g.clearGroups();counts.forEach((v,i)=>{offsets[i]=off;if(v)g.addGroup(off,v,i);off+=v})
+ const indices=new Uint32Array(pos.count)
+ for(let i=0;i<pos.count;i+=3){let k=classes.getX(i),j=offsets[k];indices[j]=i;indices[j+1]=i+1;indices[j+2]=i+2;offsets[k]+=3}
+ g.setIndex(new T.BufferAttribute(indices,1))
+ if(g.attributes.albedo)g.setAttribute('color',g.attributes.albedo)
  obj.material.dispose()
- obj.material=['stone','roof','bark','pave',null,null,null].map((kind,i)=>{
- const m=new T.MeshStandardMaterial({vertexColors:true,roughness:[.84,.7,.9,.42,.36,.48,.87][i],metalness:i===4?.58:0})
- if(kind){applyPBR(m,kind);m.color.setScalar(i===2?3.7:2.5);m.normalScale.setScalar(.52);m.roughnessMap=m.map}
- if(i===5){m.emissive.set(0xffaf55);m.emissiveIntensity=.58}
+ obj.material=kinds.map((kind,i)=>{
+ const m=new T.MeshStandardMaterial({vertexColors:true,roughness:roughness[i],metalness:i===4?.54:0})
+ if(kind){applyPBR(m,kind);m.normalScale.setScalar(i===3?.7:.55);m.roughnessMap=m.map}
+ if(i===5){m.emissive.set(0xa98259);m.emissiveIntensity=.33}
  return m})
  obj.castShadow=obj.receiveShadow=true
  }
@@ -63,15 +65,6 @@ export function install(scene,town,renderer,sun,lights){
  let [x,y,z,c]=item[0];l.position.set(x,y,z);l.color.set(c);l.intensity=6+.42*Math.sin(5*t+i)})
  if(!start)start=t
  if(++frames>=60&&t>start){control.title=(frames/(t-start)).toFixed(1)+' fps · '+renderer.info.render.triangles+' triangoli';frames=0;start=t}
- if(!hero)return false
- hero.root.visible=true
- if(lastRoom!==room||prev.distanceTo(origin)>2){prev.copy(origin);hero.walk=null;heading=Math.PI;lastRoom=room}
- if(prev.distanceToSquared(origin)>.00001)heading=Math.atan2(prev.x-origin.x,prev.z-origin.z)
- let diff=heading-hero.root.rotation.y
- hero.root.rotation.y+=Math.atan2(Math.sin(diff),Math.cos(diff))*(1-Math.exp(-19*Math.min(.1,t-(hero.walk?.t??t-.05))))
- hero.root.position.copy(origin);prev.copy(origin)
- let a=stride(hero,t,()=>origin.y);hero.updateCape(t,a.speed,a.turn)
- hero.body.rotation.x=-.12*a.speed;hero.head.rotation.y=.09*Math.sin(t*.89)
- return true
+ return motion(player,t,room)
  }}
 }
