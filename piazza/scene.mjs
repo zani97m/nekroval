@@ -1,5 +1,5 @@
 import * as T from './three.mjs'
-import {chamber,scene,town,walls,lights,shades,crystal} from './world.mjs?v=6'
+import {chamber,scene,town,walls,lights,shades,crystal} from './world.mjs?v=7'
 import {software} from './soft.mjs'
 
 export const pt=(x,z)=>({x:1440+x*32,y:960+z*32})
@@ -9,15 +9,18 @@ const view=document.createElement('canvas'),overlay=document.getElementById('map
 view.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none"
 view.hidden=true
 overlay.before(view)
-export function hideTown(){view.hidden=true}
+export function hideTown(){studio?.hide();view.hidden=true}
 const p=new T.Vector3(),cam=new T.OrthographicCamera(-1,1,1,-1,.1,95),sun=new T.DirectionalLight(0xffe6bd,2.1)
 sun.position.set(-4,8,4);scene.add(sun,new T.HemisphereLight(0xc9eaff,0x9095ba,1.9))
 scene.background=new T.Color(0x10233c);scene.fog=new T.FogExp2(0x122644,.013)
 let gl=view.getContext('webgl2',{antialias:true,alpha:false}),renderer=gl?new T.WebGLRenderer({canvas:view,context:gl}):null
+export let solid=false
+let studio=null
+if(gl)import('./vespro7.mjs').then(({install})=>{studio=install(scene,town,renderer,sun,lights);last=''}).catch(e=>console.warn('Vespro 7',e))
 let far=false,width,height,zoomK=1
 function size(){width=Math.min(far?38:29,Math.max(far?22:14,innerWidth/innerHeight*(far?23:15)));height=width*innerHeight/innerWidth
 Object.assign(cam,{left:-width/2,right:width/2,top:height/2,bottom:-height/2});cam.updateProjectionMatrix()
-if(gl){renderer.setPixelRatio(Math.min(1.7,devicePixelRatio));renderer.setSize(innerWidth,innerHeight,false)}
+if(gl){renderer.setPixelRatio(studio?.ratio()??Math.min(1.7,devicePixelRatio));renderer.setSize(innerWidth,innerHeight,false)}
 else{zoomK=Math.min(1,930/Math.max(innerWidth,innerHeight));view.width=Math.round(innerWidth*zoomK);view.height=Math.round(innerHeight*zoomK)}}
 function texture(){let c=document.createElement('canvas');c.width=c.height=96;let ctx=c.getContext('2d'),g=ctx.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,'white');g.addColorStop(.38,'#ffffff70');g.addColorStop(1,'#ffffff00');ctx.fillStyle=g;ctx.fillRect(0,0,96,96);return new T.CanvasTexture(c)}
 const tex=texture(),effects=[]
@@ -102,6 +105,7 @@ dust.forEach(([a,b,c],i)=>geo.attributes.position.setXYZ(i,a+.27*Math.sin(i+t),(
  view.hidden=false
  focus.lerp(goal,1-Math.exp(-dt*6))
  cam.position.copy(focus).add(offset);cam.lookAt(focus);cam.updateMatrixWorld()
+ solid=studio?.tick(player,t,null,null,opening)??false
  if(gl)renderer.render(scene,cam);else soft(cam,[crystal,diamond,...streams,...rings,...leaves,...people],lights,dust,t)
  return innerWidth/width
 }
@@ -146,6 +150,7 @@ function renderRoom(room,opened,list,player,wide,t,dt){
   const a=t+j*2.39
   m.position.set((item.x-800)/32+.7*Math.cos(a),1+(j*.44+t*.66)%1.54,(item.y-352)/32+.7*Math.sin(a))
  })
+ solid=studio?.tick(player,t,room,inside.mesh,false)??false
  if(gl)renderer.render(scene,cam)
  else inside.draw(cam,[...actors,...inside.sparks],inside.spots,[],t)
  return innerWidth/width

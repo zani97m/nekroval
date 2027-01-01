@@ -13894,6 +13894,7 @@ class i_ {
     return o.rotation.x = -Math.PI / 2, o.position.copy(s), o.position.y = 0.02, o.scale.setScalar(i), o.renderOrder = 5, this.scene.add(o), o;
   }
   flash(t, e, i = 2.2) {
+    if(ecoLuce&&Number.isFinite(t?.x)){ecoLuce.position.copy(t);ecoLuce.position.y+=.8;ecoLuce.color.set(e);ecoTempo=performance.now()}
     const s = this.sprite(16777215, i * 0.6, t), r = this.sprite(e, i, t);
     this.job(0.45, (a) => {
       s.material.opacity = 1 - a, r.material.opacity = 1 - a, r.scale.setScalar(i * (1 + a));
@@ -15900,7 +15901,10 @@ function physicalCard(w,h,mat,depth){
  mesh.add(core,rim,rear)
  return mesh
 }
+var ecoLuce,ecoTempo
 function eclipseCourt(add,updates){
+ ecoLuce=add(new ar(0xffcb89,0,4.8,2))
+ updates.push(()=>{ecoLuce.intensity=8*Math.max(0,1-(performance.now()-ecoTempo)/360)**2})
  const glow=new Gt({color:0xffbd70}),glass=new Gt({color:0x75edff}),masonry=gi({color:0x514761,roughness:.85}),bronze=gi({color:0xc4914a,metalness:.46,roughness:.41})
  const pieces=new Map()
  function block(mat,x,y,z,w,h,d,angle=0){
@@ -18078,7 +18082,15 @@ function cloister(add,stone,updates){
  }
  const glass=new Gt({map:windowMap,side:xe,alphaTest:.3})
  batch(new Qt(1,1),glass,entries)
- batch(new We(1,1,1),stone,blocks)
+ batch(new sn(.46,.51,1,12),stone,blocks)
+ const vaults=new Gi(new We(1,1,1),stone,entries.length*16),matrix=new le()
+ entries.forEach(([x,y,z,yaw],index)=>{
+ for(let j=0;j<16;j++){
+ const a=(j+.5)*Math.PI/16,u=1.07*Math.cos(a)
+ matrix.makeRotationY(yaw).multiply(new le().makeRotationZ(a)).scale(new P(.26,.22,.38)).setPosition(x+Math.cos(yaw)*u,2.52+1.07*Math.sin(a),z-Math.sin(yaw)*u)
+ vaults.setMatrixAt(index*16+j,matrix)
+ }})
+ add(vaults)
  batch(new We(1,1,1),gi({color:0xb58552,emissive:0x482414,roughness:.43}),bands)
  updates.push(time=>glass.color.setScalar(.85+.12*Math.sin(time*1.8)))
 }

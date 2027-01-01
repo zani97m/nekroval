@@ -1,6 +1,6 @@
 import {ground3D} from "../piazza/familiari.mjs"
 import {relic3D} from "./reliquia.js"
-import {pt,blocks,renderTown,hideTown,project} from "../piazza/scene.mjs?v=6"
+import {pt,blocks,renderTown,hideTown,project,solid as custodeSolido} from "../piazza/scene.mjs?v=7"
 import {camera,approach,upright,move} from "./vespero.js";
 const story = {
   novizio_tutorial: 'Il Novizio ti restituisce una pagina strappata. «L’ho trovata nella tua mano. Il Trascrittore, sulla Via del Pellegrino, conosce questa grafia.»',
@@ -1733,6 +1733,7 @@ function Wa(e) {
 }
 let ja = performance.now();
 let lastMiniMap = -Infinity
+let passoX=0,passoY=0
 function ci(e) {
   if(!Le){ja=e;requestAnimationFrame(ci);return}
   const a = Math.min(0.05, (e - ja) / 1e3);
@@ -1746,6 +1747,11 @@ function ci(e) {
       const D = Math.hypot(n, d);
       D > 0 && (n /= D, d /= D);
     }
+    if(plaza&&!prologue){
+      const blend=1-Math.exp(-a*(n||d?17:27))
+      passoX+=(n-passoX)*blend;passoY+=(d-passoY)*blend
+      n=passoX;d=passoY
+    }else{passoX=passoY=0}
     const y = Math.hypot(n, d);
     if (b.moving = y > 0.08, b.moving) {
       const D = Math.abs(n), V = Math.abs(d), le = b.dir === "left" || b.dir === "right", ae = 1.32;
@@ -2284,6 +2290,7 @@ function drawPlaza(e,dt){
  r.restore()
  const C=[]
  queueActors(C,0,0,true,e)
+ if(custodeSolido){const idx=C.findIndex(q=>q.player);if(idx>=0)C.splice(idx,1)}
  if(!prologue){
   for(const n of M?[...M.loreProps,M.exit]:[...k.scrigni,...k.lapidi,...k.inspectables,...k.exits,...thresholds]){
    if(p.scrigni[n.id])continue

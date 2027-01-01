@@ -167,7 +167,7 @@ for(let s of [-1,1]){
 for(let i=0;i<440;i++){let x=rand()*22-11,z=rand()*15-5;if(Math.abs(Math.hypot(x,z)-6.65)<1.02||Math.abs(x)>8)box(x,.066,z,.053+rand()*.082,.011,.16,i%3?0xb04533:gold,0,rand()*pi)}
 
 export function merge(group,bake=true){
-let pos=[],colors=[],p=new T.Vector3(),n=new T.Vector3(),col=new T.Color(),sun=new T.Vector3(-.6,.8,.36).normalize()
+let finish=[],pos=[],colors=[],p=new T.Vector3(),n=new T.Vector3(),col=new T.Color(),sun=new T.Vector3(-.6,.8,.36).normalize()
 for(let obj of group.children){obj.updateMatrix();if(obj.matrix.elements.some(isNaN))throw Error(JSON.stringify([obj.position,obj.scale,obj.rotation,obj.geometry.type]));let g=obj.geometry,idx=g.index,attrs=g.attributes,c=obj.userData.c,base=new T.Color(c),em=c===lit||c===cyan
 let near=bake?lights.filter(([x,y,z,_,r])=>Math.hypot(x-obj.position.x,z-obj.position.z)<r+6):[]
 for(let j=0;j<(idx?idx.count:attrs.position.count);j++){
@@ -175,8 +175,9 @@ let i=idx?idx.array[j]:j;p.fromBufferAttribute(attrs.position,i).applyMatrix4(ob
 let d=.37+Math.max(0,n.dot(sun))*.81+Math.max(0,-n.z)*.2
 col.copy(base);if(!em&&bake){col.r*=d*.74;col.g*=d*.9;col.b*=d*1.14
 for(let [x,y,z,c,r] of near){let dx=x-p.x,dy=y-p.y,dz=z-p.z,dist=Math.sqrt(dx*dx+dy*dy+dz*dz);if(dist<r){let f=(1-dist/r)**2*(.22+.78*Math.max(0,(n.x*dx+n.y*dy+n.z*dz)/(dist+.001)));col.r+=f*(c===cyan?.01:.74);col.g+=f*(c===cyan?.74:.26);col.b+=f*(c===cyan?.86:.035)}}}
+finish.push(em?5:c===iron||c===gold?4:c===wood?2:c===slate?1:p.y<.19&&n.y>.65?3:stone.includes(c)||c===0x45495f?0:6)
 colors.push(col.r,col.g,col.b)}}
-let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));if(!bake)geo.computeVertexNormals()
+let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.setAttribute('finish',new T.Uint8BufferAttribute(finish,1));if(!bake)geo.computeVertexNormals()
 return new T.Mesh(geo,bake?new T.MeshBasicMaterial({vertexColors:true}):new T.MeshLambertMaterial({vertexColors:true}))}
 
 function section(){

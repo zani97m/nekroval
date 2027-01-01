@@ -21,13 +21,13 @@ addEventListener('error',failed);
 setTimeout(failed,20000);
 
   css.onerror = failed
-  css.onload = () => import('./battle.js?v=arena3').catch(err => {
+  css.onload = () => import('./battle.js?v=7').catch(err => {
     console.error(err)
     failed()
   })
   document.head.append(css)
 } else {
-  import('./rad.js?v=6')
+  import('./rad.js?v=7')
 }
 
 let checking=false
