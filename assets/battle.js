@@ -13631,6 +13631,7 @@ function e_({ scene: n, camera: t, COLS: e, ROW: i, padTex: s, CARD_W: r, CARD_H
     B.position.set(O, 2.1, -6.2), B.rotation.y = 0.78;
   }
   cloister(c,h,o);eclipseCourt(c,o);
+  import('../piazza/chiostro.mjs').then(({court})=>court(l,M.material,h,o,t)).catch(err=>console.warn('Chiostro',err));
   const qt = (O) => {
     Cc = O;
     const N = [], B = (X, ot, lt, Et, It) => {
@@ -16285,7 +16286,7 @@ function pd() {
       stats.className="duelStats";guard.textContent=i.def;stats.append(String(i.atk),guard);r.append(stats)
     }
     const o = s - (t - 1) / 2, l = _.sel && _.sel.kind === "hand" && _.sel.i === s;
-    if (r.style.left = o * stride - e / 2 + "px", r.style.transform = l ? "perspective(460px) translateY(-54%) scale(1.38) rotateY(-9deg)" : `perspective(460px) rotateX(10deg) rotateY(${o*1.5}deg)`, r.style.zIndex = l ? 60 : 10 + s, l && r.classList.add("sel"), Mn && _.active === "me" && !_.busy) {
+    if (r.style.left = o * stride - e / 2 + "px", r.style.transform = l ? "perspective(460px) translateY(-54%) scale(1.38) rotateY(-9deg)" : `perspective(600px) translateY(${Math.min(11,o*o*1.5)}%) rotateZ(${Math.max(-10,Math.min(10,o*3.6))}deg) rotateX(6deg)`, r.style.zIndex = l ? 60 : 10 + s, l && r.classList.add("sel"), Mn && _.active === "me" && !_.busy) {
       const c = $i(i);
       c && (r.classList.add("off"), r.title = c);
     }
@@ -16498,7 +16499,7 @@ oa.addEventListener("pointerdown", () => {
 }, true);
 function V_(n) {
   const t = md() * Xe.aspect, e = Math.max(4.8, 2.6 / (t * 2) * 1.1);
-  hn.tpos.set(n.x * 0.6, 1.9, n.z + e), hn.tlook.set(n.x, 1, n.z);
+  hn.tpos.set(n.x*.72+(n.x>0?-.75:.75),1.62,n.z+e),hn.tlook.set(n.x,1.19,n.z);
 }
 function H_(n, t, e) {
   const i = t.clone().sub(n).setY(0), s = i.length();
@@ -17988,6 +17989,9 @@ function duelStyle(){
  #hud #hand .card.off:not(.sel){filter:saturate(.88) brightness(.93)!important}
  #hud.action #hand{opacity:1!important;transform:scale(.62);transform-origin:center bottom}
  #hud.action #hand .card{pointer-events:none!important}
+ #hud .plate{background:linear-gradient(110deg,#100e12eb,#211d22cf)!important;border:1px solid #a68a60!important;border-radius:4px!important;color:#f5e1bc!important}
+ #hud #hand .card{transition:transform .23s ease,border-color .2s;transform-origin:50% 88%;border-radius:6px}
+ #hud #btn-end,#hud #btn-abil,#hud #btn-fx{color:#f3dfb7;background:linear-gradient(#342a22,#130f10);border:1px solid #b49763;border-radius:6px}
  #hand .card{border:1px solid #d5ac71;box-shadow:0 4px 9px #000,0 0 0 2px #1a1011,inset 0 0 0 1px #fff3;isolation:isolate;overflow:hidden}
  #hand .card.sel{border-color:#ffedc1;box-shadow:0 6px 12px #000,0 0 0 2px #d3974c,0 0 21px var(--aura)}
  #hand .card.sel::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 30%,#fffff569 44%,#ffdfa650 48%,transparent 62%);animation:glint .7s ease-out both;pointer-events:none}
