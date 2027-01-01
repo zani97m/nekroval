@@ -5,7 +5,7 @@ export function menu(screen,autoplay){
  replay.className='replay'
  replay.textContent='▷  Guarda il prologo'
  card.append(replay)
- const version=document.createElement('small');version.textContent='Vespro · 6';version.style.cssText='display:block;color:#d4be98;text-align:center;font-size:12px';card.append(version)
+ const version=document.createElement('small');version.textContent='Vespro · 7.1';version.style.cssText='display:block;color:#d4be98;text-align:center;font-size:12px';card.append(version)
  function play(){
    if(screen.querySelector('video'))return
    const scene=document.createElement('div')

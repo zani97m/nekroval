@@ -1,4 +1,5 @@
 import * as T from './three.mjs'
+import {conifer} from './conifere.mjs'
 export const scene=new T.Scene(), walls=[],lights=[],spots=[],shades=[],houses=[]
 let seed=754,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pi=Math.PI
 const cube=new T.BoxGeometry(),stone=[0x49516b,0x535975,0x3e4961,0x586079],slate=0x184258,gold=0xd49d54,iron=0x192039,wood=0x452a35,cyan=0x65ffed,lit=0xffcf73
@@ -62,7 +63,17 @@ gem(x,2.47,face+.42,.16,.28,lit)
 for(let i=0;i<3;i++)box(x,.05+i*.065,face+.57-i*.2,2.8-i*.25,.13,1.3-i*.36,rock())
 for(let a of [-1,1]){box(x+a*1.24,2.04,face+.35,.28,.52,.28,lit);lamp(x+a*1.24,2,face+.65,lit,3)}
 }
-function tree(x,z,h){wall(x,z,.85,.85);shade(x,z,3.8,3.8);cyl(x,h*.24,z,.19,.28,h*.48,wood);for(let i=0;i<4;i++){let r=h*(.26-.044*i);let cone=cyl(x,h*(.42+.145*i),z,0,r,h*.42,[0x102e38,0x114044,0x165555,0x226361][i],8);cone.rotation.y=rand()*3}}
+function tree(x,z,h){
+ wall(x,z,.85,.85);shade(x,z,3.8,3.8)
+ // Keep the original four PRNG reads: every later prop, collision and map
+ // coordinate remains identical to the existing Vespro world.
+ const a=rand(),b=rand(),c=rand(),d=rand()
+ const parts=conifer(Math.floor(a*5))
+ for(const [i,{geometry,color}] of parts.entries()){
+  const m=put(geometry,x,0,z,i===0?wood:color,0,b*Math.PI*2)
+  m.scale.set(h*(.84+c*.16),h,h*(.84+d*.16))
+ }
+}
 function pole(x,z){wall(x,z,.42,.42);cyl(x,1.18,z,.065,.12,2.36,iron);cyl(x,.25,z,.17,.31,.52,rock());cyl(x,2.39,z,.27,.2,.6,lit,6);cyl(x,2.79,z,.02,.4,.32,iron,6);for(let a of [-1,1])box(x+a*.17,2.4,z+.14,.04,.64,.04,iron);lamp(x,2.4,z,lit,4.4)}
 box(0,-.23,0,136,.4,108,0x182737)
 for(let i=-28;i<=28;i++)for(let k=-24;k<=24;k++){

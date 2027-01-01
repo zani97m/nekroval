@@ -113,7 +113,7 @@ let inside
 function leaveRoom(){
  for(const o of inside.exterior)o.visible=true
  scene.remove(inside.mesh,...inside.sparks)
- inside.mesh.geometry.dispose();inside.mesh.material.dispose()
+ inside.mesh.geometry.dispose();for(const m of Array.isArray(inside.mesh.material)?inside.mesh.material:[inside.mesh.material])m.dispose()
  for(const m of inside.sparks){m.geometry.dispose();m.material.dispose()}
  inside=null
 }
