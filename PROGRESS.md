@@ -102,3 +102,5 @@ Il deploy GitHub Pages e640c70 è riuscito. L'intero ramo è stato copiato sotto
 - Texture anche nel rendering software, normali corrette con scala non uniforme, UV e albedo separati dalla luce. Archi ogivali e cristallo meno saturo.
 - Custode articolato nel percorso software e Lupo d'Ombra in entrambi i renderer. Modello Blender originale, texture generata con Image Generation. Nessun credito Meshy speso.
 - Test conifere, vespro7, chiostro e lupo superati in Node. 419608 triangoli, 395 ostacoli invariati, matrici del lupo finite per 120 fotogrammi. Mancano misure su telefono e validazione visiva completa. NPC e duelli invariati.
+
+Verifica Chrome della 7.3 pubblicata con salvataggio, Radura e lupo in software-texture. Ridotto rumore del mantello e schiarito il pelo dopo ispezione. Seconda passata da verificare.

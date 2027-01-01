@@ -127,8 +127,13 @@ export function software(canvas,town,room=false,shades=[]){
     if(u<-.00001||f<-.00001||u+f>1.00001)continue
     let z=az+u*(bz-az)+f*(cz-az),k=x+y*w;if(z<=depth[k])continue
     let r=(R+dr*u+er*f)*ao,g=(G+dg*u+eg*f)*ao,b=(B+db*u+eb*f)*ao
-    if(mat.userData.textureDirect&&tile){r*=tile.mean[0]/255;g*=tile.mean[1]/255;b*=tile.mean[2]/255}
-    if(tile){let q=tileOffset(ua+du*u+eu*f,va+dv*u+ev*f);r*=tile.ar[q];g*=tile.ar[q+1];b*=tile.ar[q+2]}
+    if(mat.userData.textureDirect&&tile){r*=Math.max(46,tile.mean[0])/255;g*=Math.max(49,tile.mean[1])/255;b*=Math.max(53,tile.mean[2])/255}
+    if(mat.userData.characterFabric){r*=.42;g*=.43;b*=.45}
+    if(tile){let q=tileOffset(ua+du*u+eu*f,va+dv*u+ev*f);if(baking){r*=tile.ar[q];g*=tile.ar[q+1];b*=tile.ar[q+2]}else{
+     const strength=mat.userData.characterFabric?.14:.43
+     const factor=1+strength*Math.max(-.8,Math.min(.9,tile.ar[q+1]-1))
+     r*=factor;g*=factor;b*=factor
+    }}
     depth[k]=z;color[k]=0xff000000|(byte(b)<<16)|(byte(g)<<8)|byte(r)
    }
   }

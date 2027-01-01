@@ -1,7 +1,7 @@
 import {makeWolf,followerMotion} from './lupo.mjs'
 import * as T from './three.mjs'
 import {chamber,scene,town,walls,lights,shades,crystal} from './world.mjs?v=7.3'
-import {software} from './soft.mjs?v=7.3'
+import {software} from './soft.mjs?v=7.3a'
 import {makeCustode} from './hero.mjs?v=7.3'
 import {actorMotion} from './actor-motion.mjs'
 
