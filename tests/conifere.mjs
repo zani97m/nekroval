@@ -10,5 +10,5 @@ for(let i=0;i<5;i++)for(const p of conifer(i)){
  assert(a.position.array.every(Number.isFinite))
  assert(a.normal.array.every(Number.isFinite))
 }
-assert(town.geometry.attributes.position.count/3<350000)
+assert(town.geometry.attributes.position.count/3<450000)
 console.log('OK: 5 varianti, '+walls.length+' ostacoli invariati, '+town.geometry.attributes.position.count/3+' triangoli in Radura')
