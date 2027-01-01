@@ -1,0 +1,18 @@
+#atlas{padding:9px;max-width:94vw;max-height:92dvh;background:#100f20;color:#ffe7b0;border:1px solid #bc9258;border-radius:12px;font:14px Marcellus,Georgia,serif}
+#atlas[open]{display:flex;align-items:center;gap:12px}
+#atlas::backdrop{background:#040713db}
+#atlas .chart{position:relative;width:min(56vw,119dvh,840px)}
+#atlas img{width:100%;display:block;border-radius:5px}
+#atlas button{background:#241c2f;color:#ffe8b1;font:inherit;border:1px solid #85613e;border-radius:5px;cursor:pointer;min-height:clamp(29px,8.5dvh,42px)}
+#atlas button:hover,#atlas button:focus-visible{background:#684058}
+#atlas .chart button,#atlas i{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:26px;height:26px;min-height:0;border:2px solid #fac979;box-shadow:0 2px 6px #000b}
+#atlas i{width:12px;height:12px;background:#a5fdff;border-color:#fff;z-index:2;pointer-events:none}
+#atlas aside{width:min(33vw,320px);font-size:clamp(11px,1.62vw,15px)}
+#atlas header{letter-spacing:1.5px}
+#atlas small{display:block;color:#a6d7dc;margin:5px 0 10px}
+#atlas nav,#atlas footer{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#atlas nav button{text-align:left;padding:3px 4px}
+#atlas footer{margin-top:10px}
+#atlas footer button:last-child{background:#ecd19a;color:#26192a}
+body.radura #minimap{top:calc(54px + var(--sat,0px));aspect-ratio:3/2;height:auto;border-radius:9px}
+#atlas footer{grid-template-columns:1fr 1.15fr .8fr}#atlas footer button{padding:1px;font-size:.92em}

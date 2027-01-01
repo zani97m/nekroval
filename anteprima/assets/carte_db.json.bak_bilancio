@@ -1,0 +1,2117 @@
+{
+ "versione": 2,
+ "regole_versione": "2.1",
+ "gioco": "Nekrovahl",
+ "set_corrente": "S1 Risveglio (bozza v2)",
+ "regole": "REGOLE_v2.md v2.1 (approvate 2026-12-06 12:31; correzioni 2026-12-11, vedi CORREZIONI_v2.1.md)",
+ "bilanciamento": {
+  "budget_base_per_occhi": {
+   "1": 1000,
+   "2": 1400,
+   "3": 1900,
+   "4": 2600,
+   "5": 3300,
+   "6": 3900,
+   "7": 4600,
+   "8": 5200,
+   "9": 5700,
+   "10": 6200
+  },
+  "bonus_categoria": {
+   "NORMALE": 0,
+   "EFFETTO": 0,
+   "AMALGAMA": 600,
+   "RITO": 500,
+   "MUTAZIONE": 400,
+   "SPOGLIA": -300,
+   "MAGO": 0
+  },
+  "costo_potere_per_punto": 200,
+  "atk_max": "75% del budget base + bonus categoria",
+  "formula": "ATK+DEF <= budget_base[occhi] + bonus_categoria - 200*potere  (Spoglia already in bonus -300; Mago: Canali 1=P1, 2=P3)",
+  "reliquia": "ATK+DEF <= 700 (Dur<=3) o 500 (Dur>=5); -200 per Impronta; -200 per effetto P1",
+  "formule_atk": "+1000 Costo1 / +1600 Costo2 (o +1000 se Cariche 2) / +2200 Costo3; Onda -400; Velo 0",
+  "regola_mostro_debole": "1-3 Occhi con Potere >=3 → ATK <= 1000"
+ },
+ "schema": {
+  "id": "string, MZ-<set>-<num 3 cifre>",
+  "nome": "string",
+  "categoria": "NORMALE|EFFETTO|AMALGAMA|RITO|MUTAZIONE|SPOGLIA|MAGO|ARCANO|INSIDIA|RELIQUIA|TERRENO|FORMULA|PARASSITA|PATTO|PRESAGIO|LAMENTO",
+  "sottotipo": "ARCANO: NORMALE|LAMPO|PERENNE|SIGILLO; INSIDIA: NORMALE|PERSISTENTE; opzionale altrove",
+  "tipo": "lista di tipi (VUOTO per le Spoglie; [] se nessuna affinità)",
+  "occhi": "int 1-10, null per non-mostri (i Presagi usano occhi_timer)",
+  "atk": "int multiplo di 100, null per non-mostri",
+  "def": "int multiplo di 100, null per non-mostri",
+  "potere": "int scala P1-P5; 0 per NORMALE; per MAGO include il costo Canali (1=P1, 2=P3)",
+  "effetto": "string; per NORMALE è flavour",
+  "rarita": "COMUNE|RARA|SUPER RARA|ULTRA RARA|PREMIUM",
+  "archetipo": "string",
+  "regione_mappa": "string",
+  "tiratura": "int 999/500/250/100/25",
+  "arte_file": "path o null",
+  "materiali": "solo AMALGAMA: lista nomi",
+  "evolve_da": "solo MUTAZIONE: nome base",
+  "requisito_rito": "solo RITO",
+  "canali": "solo MAGO: 1 o 2",
+  "scuola": "solo MAGO: lista di 1-2 Tipi",
+  "formula": "solo FORMULA: {costo, tipo_costo, forma:DARDO|ONDA|VELO, atk_bonus, cariche, effetto}",
+  "equip": "solo RELIQUIA: {slot, atk, def, affinita, impronta, durabilita, set}",
+  "parassita": "solo PARASSITA: {costo_cristalli, fame, uova_max, prole}",
+  "patto": "solo PATTO: {clausola, prezzo, rottura, bilaterale}",
+  "presagio": "solo PRESAGIO: {occhi_timer, costo_cristalli}",
+  "lamento": "solo LAMENTO: {costo_cristalli, tipo_costo}",
+  "tag": "lista, es. [omaggio]",
+  "stato": "BOZZA|APPROVATA",
+  "note": "string opzionale"
+ },
+ "carte": [
+  {
+   "id": "MZ-S1-001",
+   "nome": "Vornakil",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "TERRA"
+   ],
+   "occhi": 7,
+   "atk": 2400,
+   "def": 1400,
+   "potere": 4,
+   "effetto": "Se attacca un mostro in Guardia, infligge danni perforanti. Se ha 2 o più Reliquie, non può essere distrutto da Insidie.",
+   "rarita": "ULTRA RARA",
+   "archetipo": "Assedio di Pietra",
+   "regione_mappa": "Passo delle Fortezze",
+   "tiratura": 100,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch1/01_darkfantasy_vornakil.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 17,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-002",
+   "nome": "Lacrimora",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": 5,
+   "atk": 1700,
+   "def": 600,
+   "potere": 5,
+   "effetto": "1 volta per turno: bandisci 1 mostro dall'Ossario avversario; guadagna 300 Assalto fino alla fine del turno. Se viene distrutta: l'avversario scarta 1 carta a caso.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Cattedrale del Lamento",
+   "regione_mappa": "Cattedrale di San Lacrimo",
+   "tiratura": 250,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch1/02_gothichorror_lacrimora.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 88,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-003",
+   "nome": "Zarmekh",
+   "categoria": "RITO",
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": 8,
+   "atk": 2700,
+   "def": 2000,
+   "potere": 5,
+   "effetto": "Rito: «Sigillo dell'Inchiostro» + offri mostri con 8+ Occhi totali. Se Evocato: distruggi fino a 2 Arcani/Insidie. 1 volta per turno: annulla 1 Insidia.",
+   "rarita": "PREMIUM",
+   "archetipo": "Inchiostro Proibito",
+   "regione_mappa": "Osservatorio Sepolto",
+   "tiratura": 25,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch1/03_occultism_zarmekh.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 3,
+   "tag": [],
+   "requisito_rito": "Arcano Sigillo «Sigillo dell'Inchiostro» + offrire mostri dalla mano o dalle Tane con somma Occhi >= 8"
+  },
+  {
+   "id": "MZ-S1-004",
+   "nome": "Velsyrion",
+   "categoria": "MUTAZIONE",
+   "tipo": [
+    "LUCE"
+   ],
+   "occhi": 8,
+   "atk": 2500,
+   "def": 1900,
+   "potere": 6,
+   "effetto": "Muta da «Velsyra, Crisalide dell'Alba». I tuoi mostri LUCE non possono essere bersaglio di Insidie. 1 volta per turno: fai tornare in mano 1 mostro avversario.",
+   "rarita": "ULTRA RARA",
+   "archetipo": "Aurorali",
+   "regione_mappa": "Santuario delle Nubi",
+   "tiratura": 100,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch1/04_mysticism_velsyrion.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 41,
+   "tag": [],
+   "evolve_da": "Velsyra, Crisalide dell'Alba"
+  },
+  {
+   "id": "MZ-S1-005",
+   "nome": "Vorrelix",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "VENTO"
+   ],
+   "occhi": 7,
+   "atk": 2300,
+   "def": 1300,
+   "potere": 5,
+   "effetto": "Se Evocato: l'avversario non può attivare Insidie in questo turno. 1 volta per turno: scambia di zona 2 mostri avversari (spezza le loro Risonanze).",
+   "rarita": "ULTRA RARA",
+   "archetipo": "Squarci Cosmici",
+   "regione_mappa": "Vette dello Squarcio",
+   "tiratura": 100,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch1/05_cosmichorror_vorrelix.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 66,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-006",
+   "nome": "Myrmorax",
+   "categoria": "NORMALE",
+   "tipo": [
+    "BESTIA"
+   ],
+   "occhi": 4,
+   "atk": 1900,
+   "def": 700,
+   "potere": 0,
+   "effetto": "Nella giungla delle felci antiche nessuno sente il primo passo di Myrmorax. Si sente solo il secondo, quello del salto.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Sciami Primordiali",
+   "regione_mappa": "Giungla delle Felci Antiche",
+   "tiratura": 250,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch1/06_primordial_myrmorax.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 124,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-007",
+   "nome": "Serakoth",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "ACQUA"
+   ],
+   "occhi": 6,
+   "atk": 1300,
+   "def": 1800,
+   "potere": 4,
+   "effetto": "Se Evocato: metti 1 mostro avversario in Guardia; resta Congelato (non cambia posizione) fino al suo prossimo turno. Sul Terreno «Fiordi di Brina»: +400 Guardia.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Ghiacciai Viventi",
+   "regione_mappa": "Fiordi di Brina",
+   "tiratura": 250,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch1/07_elemental_serakoth.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 201,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-008",
+   "nome": "Seravorn",
+   "categoria": "AMALGAMA",
+   "tipo": [
+    "TERRA",
+    "ACQUA"
+   ],
+   "occhi": 9,
+   "atk": 3000,
+   "def": 1900,
+   "potere": 7,
+   "effetto": "Vornakil + Serakoth. Danni perforanti. Quando attacca: Congela il bersaglio. 1 volta per turno: distruggi 1 Reliquia avversaria e guadagna 500 Assalto.",
+   "rarita": "PREMIUM",
+   "archetipo": "Ghiacciai Viventi",
+   "regione_mappa": "Mercato delle Reliquie (Crogiolo, dopo il Cap. I); boss postgame (Abisso)",
+   "tiratura": 25,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch1/08_fusione_seravorn.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "materiali": [
+    "Vornakil",
+    "Serakoth"
+   ],
+   "note": "Amalgama ponte tra Assedio di Pietra e Ghiacciai Viventi. v2.1: NON è più boss dei Fiordi (il boss è Veskara con Serakoth); si ottiene dal Crogiolo dopo il Cap. I o dal boss postgame."
+  },
+  {
+   "id": "MZ-S1-009",
+   "nome": "Solvyr",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "LUCE"
+   ],
+   "occhi": 2,
+   "atk": 500,
+   "def": 300,
+   "potere": 3,
+   "effetto": "Se Richiamato: guarda le prime 3 carte del Mazzo, aggiungi 1 mostro LUCE alla mano e rimetti le altre in fondo.",
+   "rarita": "COMUNE",
+   "archetipo": "Aurorali",
+   "regione_mappa": "Radura dell'Alba",
+   "tiratura": 999,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/01_solvyr_redo.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 412,
+   "tag": [],
+   "note": "Arte v7: rifatta in stile adulto; lo sprite cartoon resta in sprites/solvyr.jpg"
+  },
+  {
+   "id": "MZ-S1-010",
+   "nome": "Corazzon",
+   "categoria": "NORMALE",
+   "tipo": [
+    "TERRA",
+    "ELETTRO"
+   ],
+   "occhi": 4,
+   "atk": 1100,
+   "def": 1500,
+   "potere": 0,
+   "effetto": "Colosso d'assedio forgiato nelle guerre antiche. Porta ancora conficcate le lance degli eserciti che ha travolto.",
+   "rarita": "RARA",
+   "archetipo": "Assedio di Pietra",
+   "regione_mappa": "Passo delle Fortezze",
+   "tiratura": 500,
+   "arte_file": "/cursor/stores/user/grok-bot/agents/C18F31B4-369D-468D-AB11-B2C0A0A596F4/assets/6cde1548d554a01e93dc77b7c4132c15dfa665a0b466f8dee7172145a3973fef.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 187,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-011",
+   "nome": "Abyssarc",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "ACQUA"
+   ],
+   "occhi": 7,
+   "atk": 2300,
+   "def": 1500,
+   "potere": 4,
+   "effetto": "Se Evocato: distruggi 1 Arcano o Insidia avversaria. Sul Terreno «Costa degli Annegati»: +500 Assalto.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Abissali",
+   "regione_mappa": "Costa degli Annegati",
+   "tiratura": 250,
+   "arte_file": "/cursor/stores/user/grok-bot/agents/C18F31B4-369D-468D-AB11-B2C0A0A596F4/assets/3d182753ab3e81af8ddd1d073b41512e7ac4cb34603757dfd82666561a0eb33f.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 64,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-012",
+   "nome": "Umbrask, Signore delle Ombre",
+   "categoria": "MUTAZIONE",
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": 7,
+   "atk": 2600,
+   "def": 1600,
+   "potere": 4,
+   "effetto": "Muta da «Umbrask». Ogni volta che un mostro avversario viene distrutto: +300 Assalto. Può attaccare direttamente le Reliquie.",
+   "rarita": "ULTRA RARA",
+   "archetipo": "Ombre di Umbrask",
+   "regione_mappa": "Bosco delle Ombre",
+   "tiratura": 100,
+   "arte_file": "/cursor/stores/user/grok-bot/agents/C18F31B4-369D-468D-AB11-B2C0A0A596F4/assets/c2d088f1ee9a74d7787d6fc9ffb6f3b2f4cb38f2e99dd3a96a53267febe3a516.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 23,
+   "tag": [],
+   "evolve_da": "Umbrask"
+  },
+  {
+   "id": "MZ-S1-013",
+   "nome": "Vulkragor",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "FUOCO"
+   ],
+   "occhi": 8,
+   "atk": 2600,
+   "def": 1600,
+   "potere": 5,
+   "effetto": "Le Reliquie su questa carta danno il doppio del bonus. Quando distrugge un mostro in battaglia: 500 danni all'Anima avversaria.",
+   "rarita": "PREMIUM",
+   "archetipo": "Fucina Vulcanica",
+   "regione_mappa": "Caldera di Vulkragor",
+   "tiratura": 25,
+   "arte_file": "/cursor/stores/user/grok-bot/agents/C18F31B4-369D-468D-AB11-B2C0A0A596F4/assets/185b4374f9ad1715379b12bd501e1fa9c7f203cef954142727a3df368b8d0501.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-014",
+   "nome": "Spoglia Errante",
+   "categoria": "SPOGLIA",
+   "tipo": [
+    "VUOTO"
+   ],
+   "occhi": 3,
+   "atk": 900,
+   "def": 700,
+   "potere": 0,
+   "effetto": "Un guscio senza nome. Le Reliquie che indossa gli donano un Tipo (Impronta) per ciascuno dei tre slot. Se le tre Impronte sono dello stesso Tipo, questa carta diventa Compiuta: +500 Assalto e Guardia, e il suo Tipo non può essere cambiato.",
+   "rarita": "COMUNE",
+   "archetipo": "Reliquiari",
+   "regione_mappa": "Mercato delle Reliquie",
+   "tiratura": 999,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/02_spoglia_errante.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "note": "Esempio REGOLE_v2 §11.1. Budget 1900-300=1600."
+  },
+  {
+   "id": "MZ-S1-015",
+   "nome": "Spoglia del Pellegrino",
+   "categoria": "SPOGLIA",
+   "tipo": [
+    "VUOTO"
+   ],
+   "occhi": 4,
+   "atk": 1200,
+   "def": 900,
+   "potere": 1,
+   "effetto": "Se ha 2 o più Impronte diverse: +300 Assalto.",
+   "rarita": "RARA",
+   "archetipo": "Reliquiari",
+   "regione_mappa": "Mercato delle Reliquie",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 7,
+   "tag": [],
+   "note": "Esempio REGOLE_v2 §11.1. P1: 2600-300-200=2100."
+  },
+  {
+   "id": "MZ-S1-016",
+   "nome": "Spoglia di San Lacrimo",
+   "categoria": "SPOGLIA",
+   "tipo": [
+    "VUOTO"
+   ],
+   "occhi": 5,
+   "atk": 1400,
+   "def": 1100,
+   "potere": 2,
+   "effetto": "Se ha un'Impronta BUIO: quando un mostro avversario va all'Ossario, guadagni 1 Cristallo BUIO. Se è Compiuta (3 Impronte BUIO): 1 volta per turno, guarda la mano avversaria.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Cattedrale del Lamento",
+   "regione_mappa": "Cattedrale di San Lacrimo",
+   "tiratura": 250,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/03_spoglia_apoteosi.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 19,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-017",
+   "nome": "Veskara, Tessitrice di Brina",
+   "categoria": "MAGO",
+   "tipo": [
+    "ACQUA"
+   ],
+   "occhi": 4,
+   "atk": 900,
+   "def": 1200,
+   "potere": 1,
+   "effetto": "Mago. Canali 1. Scuola ACQUA/VENTO. Mentre un Canale è carico, questa carta non può cambiare posizione. Senza Formula attacca con questi valori.",
+   "rarita": "RARA",
+   "archetipo": "Ghiacciai Viventi",
+   "regione_mappa": "Fiordi di Brina",
+   "tiratura": 500,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/04_veskara.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 11,
+   "tag": [],
+   "canali": 1,
+   "scuola": [
+    "ACQUA",
+    "VENTO"
+   ],
+   "note": "Esempio REGOLE_v2 §11.2."
+  },
+  {
+   "id": "MZ-S1-018",
+   "nome": "Orsolyn, Cantore dell'Eclissi",
+   "categoria": "MAGO",
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": 6,
+   "atk": 1500,
+   "def": 1500,
+   "potere": 3,
+   "effetto": "Arcimago. Canali 2. Scuola BUIO/LUCE. 1 volta per turno, se hai scagliato una Formula: puoi aprire 1 Occhio di un tuo Presagio.",
+   "rarita": "ULTRA RARA",
+   "archetipo": "Inchiostro Proibito",
+   "regione_mappa": "Osservatorio Sepolto (boss); prima apparizione: Bosco delle Ombre",
+   "tiratura": 100,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/05_orsolyn.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 4,
+   "tag": [],
+   "canali": 2,
+   "scuola": [
+    "BUIO",
+    "LUCE"
+   ],
+   "note": "Esempio REGOLE_v2 §11.2. Canali 2 = P3, 3900-600=3300. v2.1: appare la prima volta nel Bosco delle Ombre (scena), è boss all'Osservatorio Sepolto."
+  },
+  {
+   "id": "MZ-S1-019",
+   "nome": "Velsyra, Crisalide dell'Alba",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "LUCE"
+   ],
+   "occhi": 4,
+   "atk": 1400,
+   "def": 800,
+   "potere": 2,
+   "effetto": "Se questa carta è nelle tue Tane dall'inizio del tuo turno: puoi fare la Mutazione in «Velsyrion». Se viene distrutta: aggiungi 1 mostro LUCE con 2 o meno Occhi dal Mazzo alla mano.",
+   "rarita": "RARA",
+   "archetipo": "Aurorali",
+   "regione_mappa": "Radura dell'Alba",
+   "tiratura": 500,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/06_velsyra.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 55,
+   "tag": [],
+   "note": "v2.1: Velsyra è nella Radura; Velsyrion resta al Santuario delle Nubi (postgame)."
+  },
+  {
+   "id": "MZ-S1-020",
+   "nome": "Umbrask",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": 4,
+   "atk": 1300,
+   "def": 900,
+   "potere": 2,
+   "effetto": "Se questa carta è nelle tue Tane dall'inizio del tuo turno: puoi fare la Mutazione in «Umbrask, Signore delle Ombre». Quando un mostro avversario viene distrutto in battaglia da questa carta: pesca 1 carta (max 1 volta per turno).",
+   "rarita": "RARA",
+   "archetipo": "Ombre di Umbrask",
+   "regione_mappa": "Bosco delle Ombre",
+   "tiratura": 500,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/07_umbrask_base.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 40,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-021",
+   "nome": "Morvessk, Pianto di Brina",
+   "categoria": "AMALGAMA",
+   "tipo": [
+    "BUIO",
+    "ACQUA"
+   ],
+   "occhi": 8,
+   "atk": 2500,
+   "def": 1900,
+   "potere": 5,
+   "effetto": "Lacrimora + Serakoth. Danni perforanti. Quando distrugge un mostro: l'avversario scarta 1 carta. Sul Terreno «Fiordi di Brina»: i mostri avversari in Guardia restano Congelati.",
+   "rarita": "PREMIUM",
+   "archetipo": "Ghiacciai Viventi",
+   "regione_mappa": "Fiordi di Brina (Crogiolo, dopo il Cap. II)",
+   "tiratura": 25,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/08_morvessk.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 2,
+   "tag": [],
+   "materiali": [
+    "Lacrimora",
+    "Serakoth"
+   ],
+   "note": "v2.1: richiede Lacrimora (Cattedrale): disponibile solo dopo il Cap. II."
+  },
+  {
+   "id": "MZ-S1-022",
+   "nome": "Vornagor, Fortezza Ignea",
+   "categoria": "AMALGAMA",
+   "tipo": [
+    "TERRA",
+    "FUOCO"
+   ],
+   "occhi": 9,
+   "atk": 2800,
+   "def": 2000,
+   "potere": 5,
+   "effetto": "Vornakil + Vulkragor. Danni perforanti. Le Reliquie su questa carta danno il doppio del bonus. 1 volta per turno: infliggi 400 danni all'Anima avversaria per ogni Reliquia che controlli su questa carta.",
+   "rarita": "PREMIUM",
+   "archetipo": "Fucina Vulcanica",
+   "regione_mappa": "Caldera di Vulkragor",
+   "tiratura": 25,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/09_vornagor.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 2,
+   "tag": [],
+   "materiali": [
+    "Vornakil",
+    "Vulkragor"
+   ]
+  },
+  {
+   "id": "MZ-S1-023",
+   "nome": "Kerzath, Pilastro del Fulmine",
+   "categoria": "NORMALE",
+   "tipo": [
+    "ELETTRO"
+   ],
+   "occhi": 5,
+   "atk": 2400,
+   "def": 900,
+   "potere": 0,
+   "effetto": "Sulla Piana dei Fulmini i pastori contano i battiti fra un lampo e il crollo. Quando il pilastro compare, smettono di contare.",
+   "rarita": "RARA",
+   "archetipo": "Tempesta Ferrea",
+   "regione_mappa": "Piana dei Fulmini",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 80,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-024",
+   "nome": "Nitidra, Lucciola d'Osso",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "LUCE"
+   ],
+   "occhi": 2,
+   "atk": 500,
+   "def": 300,
+   "potere": 3,
+   "effetto": "Se Richiamata: rivelate le prime 4 carte del Mazzo; aggiungi 1 Arcano o 1 mostro LUCE alla mano e rimetti le altre in fondo in qualsiasi ordine.",
+   "rarita": "COMUNE",
+   "archetipo": "Aurorali",
+   "regione_mappa": "Radura dell'Alba",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 200,
+   "tag": [],
+   "note": "Mostro debole con effetto P3, ATK 500 ≤ 1000."
+  },
+  {
+   "id": "MZ-S1-025",
+   "nome": "Caelith, Circolo di Cenere",
+   "categoria": "RITO",
+   "tipo": [
+    "TERRA"
+   ],
+   "occhi": 7,
+   "atk": 2300,
+   "def": 1600,
+   "potere": 4,
+   "effetto": "Rito: «Sigillo di Cenere» + offri mostri con 7+ Occhi totali. Se Evocato: metti 1 mostro avversario in Guardia e distruggi 1 Reliquia che lo equipaggia. Risonanza TERRA: +400 Guardia.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Assedio di Pietra",
+   "regione_mappa": "Passo delle Fortezze",
+   "tiratura": 250,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 12,
+   "tag": [],
+   "requisito_rito": "Arcano Sigillo «Sigillo di Cenere» + offrire mostri dalla mano o dalle Tane con somma Occhi >= 7"
+  },
+  {
+   "id": "MZ-S1-101",
+   "nome": "Crogiolo delle Carni",
+   "categoria": "ARCANO",
+   "sottotipo": "SIGILLO",
+   "tipo": [],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Evoca per Amalgama 1 mostro Amalgama dal Mazzo Abissale, mandando all'Ossario i materiali indicati dalla mano o dalle Tane.",
+   "rarita": "RARA",
+   "archetipo": "Generica",
+   "regione_mappa": "Mercato delle Reliquie",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-102",
+   "nome": "Sigillo dell'Inchiostro",
+   "categoria": "ARCANO",
+   "sottotipo": "SIGILLO",
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Evoca per Rito 1 mostro Rito BUIO dalla mano offrendo mostri con somma Occhi pari o superiore ai suoi. Puoi usare 2 Cristalli BUIO al posto di 1 Offerta.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Inchiostro Proibito",
+   "regione_mappa": "Osservatorio Sepolto",
+   "tiratura": 250,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-103",
+   "nome": "Fiordi di Brina",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "ACQUA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri ACQUA guadagnano 300 Assalto e Guardia. Ogni tuo Risveglio, se controlli un mostro ACQUA: Congela 1 mostro avversario in Guardia.",
+   "rarita": "RARA",
+   "archetipo": "Ghiacciai Viventi",
+   "regione_mappa": "Fiordi di Brina",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-104",
+   "nome": "Bagliore dell'Alba",
+   "categoria": "ARCANO",
+   "sottotipo": "LAMPO",
+   "tipo": [
+    "LUCE"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Scegli 1 tuo mostro LUCE: non può essere distrutto in battaglia in questo turno e guadagni 500 Anima.",
+   "rarita": "COMUNE",
+   "archetipo": "Aurorali",
+   "regione_mappa": "Radura dell'Alba",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-105",
+   "nome": "Eclissi delle Tane",
+   "categoria": "ARCANO",
+   "sottotipo": "NORMALE",
+   "tipo": [],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Chiudi tutte le Tane: distruggi tutti i mostri sul Terreno.",
+   "rarita": "ULTRA RARA",
+   "archetipo": "Squarci Cosmici",
+   "regione_mappa": "Vette dello Squarcio",
+   "tiratura": 100,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/10_eclissi_tane.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "omaggio"
+   ],
+   "note": "Omaggio meccanico (distruggi tutti i mostri). Nome, testo e arte originali."
+  },
+  {
+   "id": "MZ-S1-106",
+   "nome": "Calice delle Due Ombre",
+   "categoria": "ARCANO",
+   "sottotipo": "NORMALE",
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Bevi due volte: pesca 2 carte.",
+   "rarita": "RARA",
+   "archetipo": "Cattedrale del Lamento",
+   "regione_mappa": "Cattedrale di San Lacrimo",
+   "tiratura": 500,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/11_calice_due_ombre.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "omaggio"
+   ],
+   "note": "Omaggio meccanico (pesca 2). Nome, testo e arte originali."
+  },
+  {
+   "id": "MZ-S1-107",
+   "nome": "Riflusso dell'Anima",
+   "categoria": "ARCANO",
+   "sottotipo": "NORMALE",
+   "tipo": [],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "L'Anima rifiuta la carne: fai tornare in mano tutti i mostri sul Terreno.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Abissali",
+   "regione_mappa": "Costa degli Annegati",
+   "tiratura": 250,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/12_riflusso_anima.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "omaggio"
+   ],
+   "note": "Omaggio meccanico (tutti i mostri in mano). Nome, testo e arte originali."
+  },
+  {
+   "id": "MZ-S1-108",
+   "nome": "Chiamata dalle Tane Vuote",
+   "categoria": "ARCANO",
+   "sottotipo": "NORMALE",
+   "tipo": [],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Scegli 1 mostro nel tuo Ossario e evocalo in una tua Tana libera, in Guardia.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Reliquiari",
+   "regione_mappa": "Mercato delle Reliquie",
+   "tiratura": 250,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/13_chiamata_tane.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "omaggio"
+   ],
+   "note": "Omaggio meccanico (rianima 1 mostro). Nome, testo e arte originali."
+  },
+  {
+   "id": "MZ-S1-109",
+   "nome": "Sigillo di Cenere",
+   "categoria": "ARCANO",
+   "sottotipo": "SIGILLO",
+   "tipo": [
+    "TERRA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Evoca per Rito 1 mostro Rito TERRA dalla mano offrendo mostri con somma Occhi pari o superiore ai suoi. Puoi usare 2 Cristalli TERRA al posto di 1 Offerta.",
+   "rarita": "RARA",
+   "archetipo": "Assedio di Pietra",
+   "regione_mappa": "Passo delle Fortezze",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-110",
+   "nome": "Costa degli Annegati",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "ACQUA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri ACQUA guadagnano 300 Assalto e Guardia. Ogni tuo Risveglio: se un mostro è andato all'Ossario in questo turno, pesca 1 carta (max 1).",
+   "rarita": "RARA",
+   "archetipo": "Abissali",
+   "regione_mappa": "Costa degli Annegati",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-201",
+   "nome": "Catena Spezzata",
+   "categoria": "INSIDIA",
+   "sottotipo": "NORMALE",
+   "tipo": [],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Quando l'avversario attiva una Catena di Risonanza: distruggi il mostro al centro della catena. Costo: 1 Cristallo qualsiasi.",
+   "rarita": "RARA",
+   "archetipo": "Generica",
+   "regione_mappa": "Mercato delle Reliquie",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-202",
+   "nome": "Lacrime di Pece",
+   "categoria": "INSIDIA",
+   "sottotipo": "PERSISTENTE",
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Quando un mostro avversario attacca, perde 400 Assalto in modo permanente. Se nessun mostro BUIO è nelle tue Tane, distruggi questa carta. Costo: 1 Cristallo qualsiasi.",
+   "rarita": "COMUNE",
+   "archetipo": "Cattedrale del Lamento",
+   "regione_mappa": "Cattedrale di San Lacrimo",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-203",
+   "nome": "Valanga",
+   "categoria": "INSIDIA",
+   "sottotipo": "NORMALE",
+   "tipo": [
+    "ACQUA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Se un mostro avversario viene Evocato: mettilo in Occultamento (Guardia coperta). Non può cambiare posizione fino alla fine del prossimo turno. Costo: 1 Cristallo qualsiasi.",
+   "rarita": "COMUNE",
+   "archetipo": "Ghiacciai Viventi",
+   "regione_mappa": "Fiordi di Brina",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": []
+  },
+  {
+   "id": "MZ-S1-204",
+   "nome": "Culla di Spine",
+   "categoria": "INSIDIA",
+   "sottotipo": "NORMALE",
+   "tipo": [
+    "TERRA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Quando uno o più mostri avversari attaccano: annulla quegli attacchi e distruggi i mostri che li hanno dichiarati. Costo: 1 Cristallo qualsiasi.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Assedio di Pietra",
+   "regione_mappa": "Passo delle Fortezze",
+   "tiratura": 250,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/14_culla_spine.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "omaggio"
+   ],
+   "note": "Omaggio meccanico (annulla attacchi e distruggi gli attaccanti). Nome, testo e arte originali."
+  },
+  {
+   "id": "MZ-S1-205",
+   "nome": "Sigillo del Sonno",
+   "categoria": "INSIDIA",
+   "sottotipo": "NORMALE",
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Scegli 1 Presagio sul Terreno: richiudi 1 Occhio aperto. Costo: 1 Cristallo qualsiasi.",
+   "rarita": "COMUNE",
+   "archetipo": "Inchiostro Proibito",
+   "regione_mappa": "Osservatorio Sepolto",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "note": "Risposta al sistema dei Presagi, REGOLE_v2 §11.5."
+  },
+  {
+   "id": "MZ-S1-301",
+   "nome": "Elmo di Merlatura",
+   "categoria": "RELIQUIA",
+   "sottotipo": null,
+   "tipo": [
+    "TERRA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "TESTA. Impronta TERRA. +100 Assalto / +400 Guardia. Affinità TERRA: bonus ×1,5. Durabilità 3.",
+   "rarita": "COMUNE",
+   "archetipo": "Assedio di Pietra",
+   "regione_mappa": "Passo delle Fortezze",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "equip": {
+    "slot": "TESTA",
+    "atk": 100,
+    "def": 400,
+    "affinita": "TERRA",
+    "impronta": "TERRA",
+    "durabilita": 3,
+    "set": "Armatura d'Assedio"
+   }
+  },
+  {
+   "id": "MZ-S1-302",
+   "nome": "Corazza di Basalto",
+   "categoria": "RELIQUIA",
+   "sottotipo": null,
+   "tipo": [
+    "TERRA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "CORPO. Impronta TERRA. +0 Assalto / +500 Guardia. Affinità TERRA: bonus ×1,5. Durabilità 4.",
+   "rarita": "RARA",
+   "archetipo": "Assedio di Pietra",
+   "regione_mappa": "Passo delle Fortezze",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "equip": {
+    "slot": "CORPO",
+    "atk": 0,
+    "def": 500,
+    "affinita": "TERRA",
+    "impronta": "TERRA",
+    "durabilita": 4,
+    "set": "Armatura d'Assedio"
+   },
+   "note": "Ristattata in v2 (era +600 DEF) per entrare nel budget con Impronta."
+  },
+  {
+   "id": "MZ-S1-303",
+   "nome": "Ariete di Ferro Nero",
+   "categoria": "RELIQUIA",
+   "sottotipo": null,
+   "tipo": [
+    "TERRA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "ARMA. Impronta TERRA. +500 Assalto. Affinità TERRA: bonus ×1,5. Durabilità 3. Set completo «Armatura d'Assedio» — Colpo finale «Breccia»: 1 volta per Duello, distruggi tutti i mostri avversari in Guardia.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Assedio di Pietra",
+   "regione_mappa": "Passo delle Fortezze (Custode: Castellano)",
+   "tiratura": 250,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "equip": {
+    "slot": "ARMA",
+    "atk": 500,
+    "def": 0,
+    "affinita": "TERRA",
+    "impronta": "TERRA",
+    "durabilita": 3,
+    "set": "Armatura d'Assedio"
+   },
+   "note": "Ristattata in v2 (era +600 ATK) per entrare nel budget con Impronta."
+  },
+  {
+   "id": "MZ-S1-304",
+   "nome": "Lama di Brina",
+   "categoria": "RELIQUIA",
+   "sottotipo": null,
+   "tipo": [
+    "ACQUA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "ARMA. Impronta ACQUA. +400 Assalto. Affinità ACQUA: il mostro che subisce danni da questo mostro resta Congelato. Durabilità 2.",
+   "rarita": "RARA",
+   "archetipo": "Ghiacciai Viventi",
+   "regione_mappa": "Fiordi di Brina",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "equip": {
+    "slot": "ARMA",
+    "atk": 400,
+    "def": 0,
+    "affinita": "ACQUA",
+    "impronta": "ACQUA",
+    "durabilita": 2,
+    "set": "Reliquie del Ghiacciaio"
+   }
+  },
+  {
+   "id": "MZ-S1-305",
+   "nome": "Corna di Cervo Nero",
+   "categoria": "RELIQUIA",
+   "sottotipo": null,
+   "tipo": [
+    "BESTIA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "TESTA. Impronta BESTIA. +400 Assalto. Affinità BESTIA: bonus ×1,5. Durabilità 3.",
+   "rarita": "RARA",
+   "archetipo": "Sciami Primordiali",
+   "regione_mappa": "Giungla delle Felci Antiche",
+   "tiratura": 500,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/15_corna_cervo.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "equip": {
+    "slot": "TESTA",
+    "atk": 400,
+    "def": 0,
+    "affinita": "BESTIA",
+    "impronta": "BESTIA",
+    "durabilita": 3,
+    "set": "Trofeo del Cervo Nero"
+   },
+   "note": "Esempio REGOLE_v2 §11.7."
+  },
+  {
+   "id": "MZ-S1-306",
+   "nome": "Maschera del Pianto",
+   "categoria": "RELIQUIA",
+   "sottotipo": null,
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "TESTA. Impronta BUIO. +300 Guardia. Quando il portatore distrugge un mostro in battaglia, guadagni 1 Cristallo BUIO. Durabilità 3.",
+   "rarita": "RARA",
+   "archetipo": "Cattedrale del Lamento",
+   "regione_mappa": "Cattedrale di San Lacrimo",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "equip": {
+    "slot": "TESTA",
+    "atk": 0,
+    "def": 300,
+    "affinita": "BUIO",
+    "impronta": "BUIO",
+    "durabilita": 3,
+    "set": "Veli del Lamento"
+   },
+   "note": "Esempio REGOLE_v2 §11.7. P1 + Impronta: 700-200-200=300."
+  },
+  {
+   "id": "MZ-S1-501",
+   "nome": "Lancia di Brina",
+   "categoria": "FORMULA",
+   "sottotipo": "DARDO",
+   "tipo": [
+    "ACQUA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Formula · Dardo · Costo 1 Cristallo ACQUA · Cariche 1 · +1000 Assalto, perforante. Se la Scuola del Mago non include ACQUA: +1 Cristallo qualsiasi.",
+   "rarita": "COMUNE",
+   "archetipo": "Ghiacciai Viventi",
+   "regione_mappa": "Fiordi di Brina",
+   "tiratura": 999,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/16_lancia_brina.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "formula": {
+    "costo": 1,
+    "tipo_costo": "ACQUA",
+    "forma": "DARDO",
+    "atk_bonus": 1000,
+    "cariche": 1
+   }
+  },
+  {
+   "id": "MZ-S1-502",
+   "nome": "Nube di Spore",
+   "categoria": "FORMULA",
+   "sottotipo": "VELO",
+   "tipo": [
+    "BESTIA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Formula · Velo · Costo 1 Cristallo BESTIA · Cariche 1. Nessun danno di battaglia: il bersaglio ha Veleno. Fuori Scuola: +1 Cristallo qualsiasi.",
+   "rarita": "COMUNE",
+   "archetipo": "Sciami Primordiali",
+   "regione_mappa": "Giungla delle Felci Antiche",
+   "tiratura": 999,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/19_nube_spore.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "formula": {
+    "costo": 1,
+    "tipo_costo": "BESTIA",
+    "forma": "VELO",
+    "atk_bonus": 0,
+    "cariche": 1
+   }
+  },
+  {
+   "id": "MZ-S1-503",
+   "nome": "Onda d'Eclisse",
+   "categoria": "FORMULA",
+   "sottotipo": "ONDA",
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Formula · Onda · Costo 2 Cristalli BUIO · Cariche 1 · +1200 Assalto. Colpisce il bersaglio e i due mostri adiacenti. Fuori Scuola: +1 Cristallo qualsiasi.",
+   "rarita": "RARA",
+   "archetipo": "Inchiostro Proibito",
+   "regione_mappa": "Osservatorio Sepolto",
+   "tiratura": 500,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/20_onda_eclisse.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "formula": {
+    "costo": 2,
+    "tipo_costo": "BUIO",
+    "forma": "ONDA",
+    "atk_bonus": 1200,
+    "cariche": 1
+   }
+  },
+  {
+   "id": "MZ-S1-504",
+   "nome": "Raggio dell'Alba",
+   "categoria": "FORMULA",
+   "sottotipo": "DARDO",
+   "tipo": [
+    "LUCE"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Formula · Dardo · Costo 2 Cristalli LUCE · Cariche 2 · +1000 Assalto, perforante. Se distrugge un mostro, guadagni 500 Anima. Fuori Scuola: +1 Cristallo qualsiasi.",
+   "rarita": "RARA",
+   "archetipo": "Aurorali",
+   "regione_mappa": "Radura dell'Alba",
+   "tiratura": 500,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/21_raggio_alba.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "formula": {
+    "costo": 2,
+    "tipo_costo": "LUCE",
+    "forma": "DARDO",
+    "atk_bonus": 1000,
+    "cariche": 2
+   }
+  },
+  {
+   "id": "MZ-S1-601",
+   "nome": "Larva Succhiaossa",
+   "categoria": "PARASSITA",
+   "sottotipo": null,
+   "tipo": [
+    "BESTIA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Collega questa carta a 1 mostro avversario (ospite). Costo: 1 Cristallo BESTIA. A ogni tuo Risveglio riceve 1 Uovo (max 3). Fame: l'ospite perde 200 Assalto per Uovo. Quando l'ospite lascia il Terreno o questa carta ha 3 Uova: evoca la Prole in una tua Tana libera (Assalto 300×Uova / Guardia 500, 2 Occhi).",
+   "rarita": "RARA",
+   "archetipo": "Sciami Primordiali",
+   "regione_mappa": "Giungla delle Felci Antiche (introduzione; casa: Palude Marcia)",
+   "tiratura": 500,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/17_larva_succhiaossa.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "parassita": {
+    "costo_cristalli": 1,
+    "fame": "-200 Assalto per Uovo",
+    "uova_max": 3,
+    "prole": {
+     "atk_per_uovo": 300,
+     "def": 500,
+     "occhi": 2
+    }
+   },
+   "note": "Esempio REGOLE_v2 §11.3."
+  },
+  {
+   "id": "MZ-S1-602",
+   "nome": "Muffa Cerebrale",
+   "categoria": "PARASSITA",
+   "sottotipo": null,
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Collega questa carta a 1 mostro avversario (ospite). Costo: 1 Cristallo BUIO. L'ospite non può cambiare posizione. A ogni tuo Risveglio: riceve 1 Uovo (max 3) e guadagni 200 Anima per Uovo. Quando l'ospite lascia il Terreno o ha 3 Uova: evoca «Fungo Muto» (1 Occhio, 700/300) in una tua Tana libera.",
+   "rarita": "RARA",
+   "archetipo": "Palude Marcia",
+   "regione_mappa": "Palude Marcia",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "parassita": {
+    "costo_cristalli": 1,
+    "fame": "non può cambiare posizione",
+    "uova_max": 3,
+    "prole": {
+     "nome": "Fungo Muto",
+     "atk": 700,
+     "def": 300,
+     "occhi": 1
+    }
+   }
+  },
+  {
+   "id": "MZ-S1-701",
+   "nome": "Patto delle Ossa Cave",
+   "categoria": "PATTO",
+   "sottotipo": null,
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Clausola: i tuoi mostri BUIO guadagnano 400 Assalto. Prezzo: 300 Anima a ogni tuo Risveglio. Qualsiasi giocatore può Rompere questo Patto pagando 800 Anima: va all'Ossario.",
+   "rarita": "RARA",
+   "archetipo": "Dune delle Ossa",
+   "regione_mappa": "Deserto delle Ossa",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "patto": {
+    "clausola": "mostri BUIO +400 Assalto",
+    "prezzo": "300 Anima a ogni tuo Risveglio",
+    "rottura": 800,
+    "bilaterale": false
+   },
+   "note": "Esempio REGOLE_v2 §11.4."
+  },
+  {
+   "id": "MZ-S1-702",
+   "nome": "Patto della Veglia Sterile",
+   "categoria": "PATTO",
+   "sottotipo": null,
+   "tipo": [],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Bilaterale. Clausola: nessun giocatore può giocare Arcani Lampo. Prezzo: ciascuno paga 200 Anima al proprio Risveglio. Rottura: 500 Anima (qualsiasi giocatore).",
+   "rarita": "SUPER RARA",
+   "archetipo": "Generica",
+   "regione_mappa": "Mercato delle Reliquie",
+   "tiratura": 250,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "patto": {
+    "clausola": "niente Arcani Lampo",
+    "prezzo": "200 Anima a testa al proprio Risveglio",
+    "rottura": 500,
+    "bilaterale": true
+   }
+  },
+  {
+   "id": "MZ-S1-801",
+   "nome": "Presagio dell'Eclisse",
+   "categoria": "PRESAGIO",
+   "sottotipo": null,
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Entra con 3 Occhi chiusi. Costo: 1 Cristallo BUIO. A ogni tuo Risveglio si apre 1 Occhio (puoi aprirne 1 subito pagando 1 Cristallo qualsiasi). Quando l'ultimo Occhio si apre: distruggi tutti i mostri con 4 o meno Occhi di entrambi i lati, poi questa carta va all'Ossario.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Squarci Cosmici",
+   "regione_mappa": "Osservatorio Sepolto (riusato alle Vette dello Squarcio)",
+   "tiratura": 250,
+   "arte_file": "/workspace/monsterzy/illustrazioni/batch2/18_presagio_eclisse.jpg",
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "presagio": {
+    "occhi_timer": 3,
+    "costo_cristalli": 1
+   },
+   "note": "Esempio REGOLE_v2 §11.5. P5."
+  },
+  {
+   "id": "MZ-S1-802",
+   "nome": "Occhio della Carestia",
+   "categoria": "PRESAGIO",
+   "sottotipo": null,
+   "tipo": [],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Entra con 2 Occhi chiusi. Costo: 0. A ogni tuo Risveglio si apre 1 Occhio. Quando l'ultimo Occhio si apre: l'avversario scarta 2 carte a caso, poi questa carta va all'Ossario.",
+   "rarita": "RARA",
+   "archetipo": "Cattedrale del Lamento",
+   "regione_mappa": "Cattedrale di San Lacrimo",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "presagio": {
+    "occhi_timer": 2,
+    "costo_cristalli": 0
+   },
+   "note": "Esempio REGOLE_v2 §11.5. P3."
+  },
+  {
+   "id": "MZ-S1-901",
+   "nome": "Lamento della Madre Pietra",
+   "categoria": "LAMENTO",
+   "sottotipo": null,
+   "tipo": [
+    "TERRA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Si gioca solo dal tuo Ossario. Costo: 2 Cristalli TERRA. Riporta 1 mostro TERRA con 4 o meno Occhi dal tuo Ossario a una Tana libera, con −300 Guardia. Poi questa carta va all'Oblio.",
+   "rarita": "RARA",
+   "archetipo": "Assedio di Pietra",
+   "regione_mappa": "Passo delle Fortezze",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "lamento": {
+    "costo_cristalli": 2,
+    "tipo_costo": "TERRA"
+   },
+   "note": "Esempio REGOLE_v2 §11.6."
+  },
+  {
+   "id": "MZ-S1-902",
+   "nome": "Coro dei Dannati",
+   "categoria": "LAMENTO",
+   "sottotipo": null,
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Si gioca solo dal tuo Ossario. Costo: 3 Cristalli BUIO. Distruggi 1 mostro avversario con Occhi pari o inferiori al numero di mostri BUIO nel tuo Ossario. Poi questa carta va all'Oblio.",
+   "rarita": "SUPER RARA",
+   "archetipo": "Cattedrale del Lamento",
+   "regione_mappa": "Cattedrale di San Lacrimo",
+   "tiratura": 250,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [],
+   "lamento": {
+    "costo_cristalli": 3,
+    "tipo_costo": "BUIO"
+   },
+   "note": "Esempio REGOLE_v2 §11.6. P4."
+  },
+  {
+   "id": "MZ-S1-026",
+   "nome": "Aurakar",
+   "categoria": "MUTAZIONE",
+   "tipo": [
+    "LUCE"
+   ],
+   "occhi": 4,
+   "atk": 1600,
+   "def": 1000,
+   "potere": 2,
+   "effetto": "Muta da «Solvyr». Quando viene Evocato per Mutazione: i tuoi mostri LUCE guadagnano 200 Assalto fino alla fine del turno.",
+   "rarita": "RARA",
+   "archetipo": "Aurorali",
+   "regione_mappa": "Radura dell'Alba",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 30,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "evolve_da": "Solvyr",
+   "note": "Dal vecchio build web (sprites/aurakar.png, solo cartoon: serve arte v7). Ex Stadio 2 di Solvyr. 3000-400=2600 ✓."
+  },
+  {
+   "id": "MZ-S1-027",
+   "nome": "Nykris",
+   "categoria": "NORMALE",
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": 2,
+   "atk": 1000,
+   "def": 400,
+   "potere": 0,
+   "effetto": "Piccola creatura notturna dalle orecchie a pipistrello. Nel sottobosco del Bosco delle Ombre si sente prima il suo respiro che i suoi passi.",
+   "rarita": "COMUNE",
+   "archetipo": "Ombre di Umbrask",
+   "regione_mappa": "Bosco delle Ombre",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 210,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Dal vecchio build web (sprites/nykris.png). Comune BUIO d'ingresso."
+  },
+  {
+   "id": "MZ-S1-028",
+   "nome": "Myrveil",
+   "categoria": "NORMALE",
+   "tipo": [
+    "VENTO"
+   ],
+   "occhi": 2,
+   "atk": 800,
+   "def": 600,
+   "potere": 0,
+   "effetto": "Una cupola di velo che fluttua tra le nebbie dei Fiordi e non tocca mai il suolo. Chi la insegue finisce sempre contro il vento.",
+   "rarita": "COMUNE",
+   "archetipo": "Generica",
+   "regione_mappa": "Fiordi di Brina",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 215,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Dal vecchio build web (sprites/myrveil.png; il tipo 'mistico' non esiste: diventa VENTO). Comune VENTO precoce."
+  },
+  {
+   "id": "MZ-S1-029",
+   "nome": "Favillo",
+   "categoria": "NORMALE",
+   "tipo": [
+    "FUOCO"
+   ],
+   "occhi": 1,
+   "atk": 700,
+   "def": 300,
+   "potere": 0,
+   "effetto": "Una scintilla con le zampe. Si accende quando ha paura, ed ha sempre paura.",
+   "rarita": "COMUNE",
+   "archetipo": "Generica",
+   "regione_mappa": "Passo delle Fortezze",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 301,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Fuoco precoce. Budget 1000."
+  },
+  {
+   "id": "MZ-S1-030",
+   "nome": "Zolfaro",
+   "categoria": "NORMALE",
+   "tipo": [
+    "FUOCO"
+   ],
+   "occhi": 3,
+   "atk": 1400,
+   "def": 500,
+   "potere": 0,
+   "effetto": "Rosicchia lo zolfo delle fucine d'assedio e sputa fumo giallo. I fabbri lo tengono lontano dalle scorte.",
+   "rarita": "COMUNE",
+   "archetipo": "Generica",
+   "regione_mappa": "Passo delle Fortezze",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 302,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Fuoco precoce. Budget 1900."
+  },
+  {
+   "id": "MZ-S1-031",
+   "nome": "Cinderak",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "FUOCO"
+   ],
+   "occhi": 3,
+   "atk": 1100,
+   "def": 600,
+   "potere": 1,
+   "effetto": "Quando distrugge un mostro in battaglia: infliggi 200 danni all'Anima avversaria.",
+   "rarita": "COMUNE",
+   "archetipo": "Fucina Vulcanica",
+   "regione_mappa": "Giungla delle Felci Antiche",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 303,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Fuoco precoce: i bracieri della Giungla lo fanno prevalere sulle BESTIE (ciclo). P1: 1900-200=1700 ✓."
+  },
+  {
+   "id": "MZ-S1-032",
+   "nome": "Fornace Mormorante",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "FUOCO"
+   ],
+   "occhi": 4,
+   "atk": 1500,
+   "def": 700,
+   "potere": 2,
+   "effetto": "Se Evocato: infliggi 300 danni all'Anima avversaria.",
+   "rarita": "RARA",
+   "archetipo": "Fucina Vulcanica",
+   "regione_mappa": "Caldera di Vulkragor",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 304,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "P2: 2600-400=2200 ✓."
+  },
+  {
+   "id": "MZ-S1-033",
+   "nome": "Brezzolo",
+   "categoria": "NORMALE",
+   "tipo": [
+    "VENTO"
+   ],
+   "occhi": 1,
+   "atk": 700,
+   "def": 300,
+   "potere": 0,
+   "effetto": "Un fruscio con un'ala sola. Nessuno l'ha mai visto atterrare.",
+   "rarita": "COMUNE",
+   "archetipo": "Generica",
+   "regione_mappa": "Radura dell'Alba",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 311,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Vento precoce (VENTO > TERRA prima del Passo). Budget 1000."
+  },
+  {
+   "id": "MZ-S1-034",
+   "nome": "Aliante Cavo",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "VENTO"
+   ],
+   "occhi": 3,
+   "atk": 1100,
+   "def": 600,
+   "potere": 1,
+   "effetto": "1 volta per turno: puoi cambiare la posizione di questo mostro anche dopo che ha attaccato.",
+   "rarita": "COMUNE",
+   "archetipo": "Generica",
+   "regione_mappa": "Mercato delle Reliquie",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 312,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "P1: 1900-200=1700 ✓."
+  },
+  {
+   "id": "MZ-S1-035",
+   "nome": "Spirale d'Aria",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "VENTO"
+   ],
+   "occhi": 4,
+   "atk": 1500,
+   "def": 700,
+   "potere": 2,
+   "effetto": "Se Evocato: fai tornare in mano 1 mostro avversario con 3 o meno Occhi.",
+   "rarita": "RARA",
+   "archetipo": "Squarci Cosmici",
+   "regione_mappa": "Vette dello Squarcio",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 313,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "P2: 2200 ✓."
+  },
+  {
+   "id": "MZ-S1-036",
+   "nome": "Brinalupo",
+   "categoria": "NORMALE",
+   "tipo": [
+    "ACQUA"
+   ],
+   "occhi": 3,
+   "atk": 1400,
+   "def": 500,
+   "potere": 0,
+   "effetto": "Il branco dei Fiordi caccia al passo del vento di nord. Il ghiaccio gli cresce sul muso mentre corre.",
+   "rarita": "COMUNE",
+   "archetipo": "Ghiacciai Viventi",
+   "regione_mappa": "Fiordi di Brina",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 321,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Per il mazzo boss dei Fiordi. Budget 1900."
+  },
+  {
+   "id": "MZ-S1-037",
+   "nome": "Granchio di Brina",
+   "categoria": "EFFETTO",
+   "tipo": [
+    "ACQUA"
+   ],
+   "occhi": 2,
+   "atk": 700,
+   "def": 500,
+   "potere": 1,
+   "effetto": "Se viene attaccato mentre è in Guardia: l'attaccante resta Congelato.",
+   "rarita": "COMUNE",
+   "archetipo": "Ghiacciai Viventi",
+   "regione_mappa": "Fiordi di Brina",
+   "tiratura": 999,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 322,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Per il mazzo boss dei Fiordi. P1: 1400-200=1200 ✓."
+  },
+  {
+   "id": "MZ-S1-111",
+   "nome": "Radura dell'Alba",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "LUCE"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri LUCE guadagnano 300 Assalto e Guardia. Ogni tuo Risveglio, se controlli un mostro LUCE: guadagni 300 Anima.",
+   "rarita": "RARA",
+   "archetipo": "Aurorali",
+   "regione_mappa": "Radura dell'Alba",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Terreno Vivente della regione (v2.1). Regola di bilancio: +300 (due Tipi: +200 ciascuno) e 1 effetto di Risveglio di livello P1 (≤300 Anima/danni, 1 Cristallo condizionato, info sul Mazzo o stato leggero)."
+  },
+  {
+   "id": "MZ-S1-112",
+   "nome": "Passo delle Fortezze",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "TERRA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri TERRA guadagnano 300 Assalto e Guardia. Ogni tuo Risveglio: 1 tua Reliquia recupera 1 Durabilità (non oltre il valore stampato).",
+   "rarita": "RARA",
+   "archetipo": "Assedio di Pietra",
+   "regione_mappa": "Passo delle Fortezze",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Terreno Vivente della regione (v2.1). Regola di bilancio: +300 (due Tipi: +200 ciascuno) e 1 effetto di Risveglio di livello P1 (≤300 Anima/danni, 1 Cristallo condizionato, info sul Mazzo o stato leggero)."
+  },
+  {
+   "id": "MZ-S1-113",
+   "nome": "Mercato delle Reliquie",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "VUOTO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. Le Spoglie guadagnano 300 Assalto e Guardia. Ogni tuo Risveglio, se controlli una Spoglia: guadagni 300 Anima.",
+   "rarita": "RARA",
+   "archetipo": "Reliquiari",
+   "regione_mappa": "Mercato delle Reliquie",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Terreno Vivente della regione (v2.1). Regola di bilancio: +300 (due Tipi: +200 ciascuno) e 1 effetto di Risveglio di livello P1 (≤300 Anima/danni, 1 Cristallo condizionato, info sul Mazzo o stato leggero)."
+  },
+  {
+   "id": "MZ-S1-114",
+   "nome": "Giungla delle Felci Antiche",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "BESTIA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri BESTIA guadagnano 300 Assalto e Guardia. Ogni tuo Risveglio, se controlli un mostro BESTIA: guarda la prima carta del Mazzo; se è un mostro BESTIA con 3 o meno Occhi, aggiungila alla mano, altrimenti rimettila.",
+   "rarita": "RARA",
+   "archetipo": "Sciami Primordiali",
+   "regione_mappa": "Giungla delle Felci Antiche",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Terreno Vivente della regione (v2.1). Regola di bilancio: +300 (due Tipi: +200 ciascuno) e 1 effetto di Risveglio di livello P1 (≤300 Anima/danni, 1 Cristallo condizionato, info sul Mazzo o stato leggero)."
+  },
+  {
+   "id": "MZ-S1-115",
+   "nome": "Cattedrale di San Lacrimo",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri BUIO guadagnano 300 Assalto e Guardia. Ogni tuo Risveglio, se hai 3 o più mostri nel tuo Ossario: guadagni 1 Cristallo BUIO.",
+   "rarita": "RARA",
+   "archetipo": "Cattedrale del Lamento",
+   "regione_mappa": "Cattedrale di San Lacrimo",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Terreno Vivente della regione (v2.1). Regola di bilancio: +300 (due Tipi: +200 ciascuno) e 1 effetto di Risveglio di livello P1 (≤300 Anima/danni, 1 Cristallo condizionato, info sul Mazzo o stato leggero)."
+  },
+  {
+   "id": "MZ-S1-116",
+   "nome": "Bosco delle Ombre",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri BUIO guadagnano 300 Assalto e Guardia. Ogni tuo Risveglio: 1 tuo mostro BUIO non può essere bersaglio degli Arcani avversari fino al tuo prossimo Risveglio.",
+   "rarita": "RARA",
+   "archetipo": "Ombre di Umbrask",
+   "regione_mappa": "Bosco delle Ombre",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Terreno Vivente della regione (v2.1). Regola di bilancio: +300 (due Tipi: +200 ciascuno) e 1 effetto di Risveglio di livello P1 (≤300 Anima/danni, 1 Cristallo condizionato, info sul Mazzo o stato leggero)."
+  },
+  {
+   "id": "MZ-S1-117",
+   "nome": "Osservatorio Sepolto",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "BUIO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri BUIO guadagnano 300 Assalto e Guardia. Ogni tuo Risveglio: guarda le prime 2 carte del Mazzo e rimettile in cima nell'ordine che preferisci.",
+   "rarita": "RARA",
+   "archetipo": "Inchiostro Proibito",
+   "regione_mappa": "Osservatorio Sepolto",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Terreno Vivente della regione (v2.1). Regola di bilancio: +300 (due Tipi: +200 ciascuno) e 1 effetto di Risveglio di livello P1 (≤300 Anima/danni, 1 Cristallo condizionato, info sul Mazzo o stato leggero)."
+  },
+  {
+   "id": "MZ-S1-118",
+   "nome": "Vette dello Squarcio",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "VENTO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri VENTO guadagnano 300 Assalto e Guardia. Ogni tuo Risveglio: scambia di Tana 2 tuoi mostri (spezzi o formi Risonanze).",
+   "rarita": "RARA",
+   "archetipo": "Squarci Cosmici",
+   "regione_mappa": "Vette dello Squarcio",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Terreno Vivente della regione (v2.1). Regola di bilancio: +300 (due Tipi: +200 ciascuno) e 1 effetto di Risveglio di livello P1 (≤300 Anima/danni, 1 Cristallo condizionato, info sul Mazzo o stato leggero)."
+  },
+  {
+   "id": "MZ-S1-119",
+   "nome": "Piana dei Fulmini",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "ELETTRO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri ELETTRO guadagnano 300 Assalto e Guardia. Ogni tuo Risveglio, se controlli un mostro ELETTRO: 1 tua Formula caricata recupera 1 Carica (non oltre le Cariche stampate).",
+   "rarita": "RARA",
+   "archetipo": "Tempesta Ferrea",
+   "regione_mappa": "Piana dei Fulmini",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Terreno Vivente della regione (v2.1). Regola di bilancio: +300 (due Tipi: +200 ciascuno) e 1 effetto di Risveglio di livello P1 (≤300 Anima/danni, 1 Cristallo condizionato, info sul Mazzo o stato leggero)."
+  },
+  {
+   "id": "MZ-S1-120",
+   "nome": "Caldera di Vulkragor",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "FUOCO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri FUOCO guadagnano 300 Assalto e Guardia. Ogni tuo Risveglio, se controlli un mostro FUOCO: infliggi 300 danni all'Anima avversaria.",
+   "rarita": "RARA",
+   "archetipo": "Fucina Vulcanica",
+   "regione_mappa": "Caldera di Vulkragor",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Terreno Vivente della regione (v2.1). Regola di bilancio: +300 (due Tipi: +200 ciascuno) e 1 effetto di Risveglio di livello P1 (≤300 Anima/danni, 1 Cristallo condizionato, info sul Mazzo o stato leggero)."
+  },
+  {
+   "id": "MZ-S1-121",
+   "nome": "Deserto delle Ossa",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "TERRA",
+    "VENTO"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri TERRA e VENTO guadagnano 200 Assalto e Guardia (Terreno a due Tipi). Ogni tuo Risveglio: 1 mostro avversario con 3 o meno Occhi resta Sepolto (non cambia posizione fino al suo prossimo turno).",
+   "rarita": "RARA",
+   "archetipo": "Dune delle Ossa",
+   "regione_mappa": "Deserto delle Ossa",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Terreno Vivente della regione (v2.1). Regola di bilancio: +300 (due Tipi: +200 ciascuno) e 1 effetto di Risveglio di livello P1 (≤300 Anima/danni, 1 Cristallo condizionato, info sul Mazzo o stato leggero)."
+  },
+  {
+   "id": "MZ-S1-122",
+   "nome": "Palude Marcia",
+   "categoria": "TERRENO",
+   "sottotipo": null,
+   "tipo": [
+    "BESTIA",
+    "ACQUA"
+   ],
+   "occhi": null,
+   "atk": null,
+   "def": null,
+   "potere": null,
+   "effetto": "Terreno Vivente. I mostri BESTIA e ACQUA guadagnano 200 Assalto e Guardia (Terreno a due Tipi). Ogni tuo Risveglio, se hai un Parassita in gioco: 1 tuo Parassita riceve 1 Uovo extra (max 3).",
+   "rarita": "RARA",
+   "archetipo": "Palude Marcia",
+   "regione_mappa": "Palude Marcia",
+   "tiratura": 500,
+   "arte_file": null,
+   "stato": "BOZZA",
+   "seriale_esempio": 1,
+   "tag": [
+    "serve arte",
+    "v2.1"
+   ],
+   "note": "Terreno Vivente della regione (v2.1). Regola di bilancio: +300 (due Tipi: +200 ciascuno) e 1 effetto di Risveglio di livello P1 (≤300 Anima/danni, 1 Cristallo condizionato, info sul Mazzo o stato leggero)."
+  }
+ ]
+}
