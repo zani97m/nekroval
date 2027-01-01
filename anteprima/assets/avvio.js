@@ -21,7 +21,7 @@ addEventListener('error',failed);
 setTimeout(failed,20000);
 
   css.onerror = failed
-  css.onload = () => import('./battle.js?v=7.2').catch(err => {
+  css.onload = () => import('./battle.js?v=7.4').catch(err => {
     console.error(err)
     failed()
   })

@@ -106,4 +106,4 @@ Il deploy GitHub Pages e640c70 è riuscito. L'intero ramo è stato copiato sotto
 Verifica Chrome della 7.3 pubblicata con salvataggio, Radura e lupo in software-texture. Ridotto rumore del mantello e schiarito il pelo dopo ispezione. Seconda passata da verificare.
 
 ## Vespro 7.4 — Bestiario
-Cinque evocazioni 3D nel duello. Cervo, Falco e Corvo con superfici a sezioni, due lupi con scheletro condiviso. Test Node su entrambi i lati, 120 frame ciascuno, rimozione e fallback, qa.cjs sui tre mazzi. Mancano collaudo visivo WebGL e partita completa. Altre carte invariate.
+Cinque evocazioni 3D nel duello. Cervo, Falco e Corvo con superfici a sezioni, due lupi con scheletro condiviso. Test Node su entrambi i lati, 120 frame ciascuno, rimozione e fallback, qa.cjs sui tre mazzi. Test effects.cjs fallito su Vornakil. Mancano collaudo visivo WebGL e partita completa. Altre carte invariate.
